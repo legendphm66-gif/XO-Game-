@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>XO Classic</title>
+  <title>Mini Arcade Hub</title>
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -15,666 +15,1259 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
     body {
-      background: #121212;
-      color: #fff;
+      background: #0f172a;
+      color: #f8fafc;
       height: 100dvh;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* ============ GAME SCREEN ============ */
+    /* ================= GAME HUB SCREEN ================= */
     #game-screen {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      height: 100dvh;
-      padding: 20px;
-      background: linear-gradient(160deg, #1b1f3b, #121212);
-    }
-    .game-header {
+      height: 100%;
+      padding: 16px 18px 22px;
+      max-width: 460px;
       width: 100%;
-      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .game-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 14px;
     }
+
     .game-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.3px;
       color: #e2e8f0;
     }
-    .coin-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: 700;
-      color: #ffd700;
-      cursor: pointer;
-      user-select: none;
+
+    .coin-pill {
       display: flex;
       align-items: center;
+      gap: 7px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fbbf24;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .coin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b);
+      display: inline-block;
+    }
+
+    /* Game Switcher Tabs */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      transition: transform 0.1s;
+      background: #1e293b;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      margin-bottom: 18px;
     }
-    .coin-box:active {
-      transform: scale(0.95);
-    }
-    .game-status {
-      font-size: 16px;
+
+    .tab-btn {
+      background: transparent;
       color: #94a3b8;
-      margin-top: 10px;
+      border: none;
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #0ea5e9;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .game-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .game-panel.active {
+      display: flex;
+    }
+
+    .status-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 18px;
       min-height: 24px;
       text-align: center;
     }
+
+    .action-btn {
+      margin-top: 24px;
+      background: #0ea5e9;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+      background: #0284c7;
+    }
+
+    /* ---- 1. XO CLASSIC ---- */
     .board {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       width: 100%;
-      max-width: 320px;
+      max-width: 310px;
       aspect-ratio: 1 / 1;
     }
+
     .cell {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      font-size: 48px;
-      font-weight: 800;
-      color: #fff;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 44px;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.15s;
-    }
-    .cell:active {
-      background: rgba(255, 255, 255, 0.15);
-    }
-    .cell.x { color: #38bdf8; }
-    .cell.o { color: #f472b6; }
-    .reset-btn {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      padding: 12px 32px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
-    }
-    .reset-btn:active {
-      opacity: 0.85;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
 
-    /* ============ PIN MODAL ============ */
+    .cell:active { transform: scale(0.95); }
+    .cell.x { color: #38bdf8; }
+    .cell.o { color: #f472b6; }
+    .cell.win { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+    /* ---- 2. ROCK PAPER SCISSORS ---- */
+    .rps-arena {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 26px;
+      width: 100%;
+    }
+
+    .rps-box {
+      width: 104px;
+      height: 104px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rps-emoji { font-size: 42px; }
+    .rps-label { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+    .rps-vs { font-size: 18px; font-weight: 800; color: #38bdf8; }
+
+    .rps-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .rps-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px 8px;
+      font-size: 30px;
+      cursor: pointer;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rps-btn span { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .rps-btn:active { transform: scale(0.94); background: #334155; }
+
+    /* ---- 3. MEMORY MATCH ---- */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .mem-card.hidden-face {
+      color: #475569;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .mem-card.flipped {
+      background: #0f2942;
+      border-color: #38bdf8;
+    }
+
+    .mem-card.matched {
+      background: #14532d;
+      border-color: #22c55e;
+      pointer-events: none;
+    }
+
+    /* ---- 4. HIGH-LOW DICE ---- */
+    .dice-stage {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .die {
+      width: 78px;
+      height: 78px;
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 800;
+      color: #38bdf8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .dice-sum {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .dice-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .dice-btn {
+      padding: 15px 10px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .dice-btn.low { background: #6366f1; }
+    .dice-btn.high { background: #ec4899; }
+    .dice-btn:active { transform: scale(0.96); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #fbbf24;
+      border: 1px solid #475569;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ================= PIN MODAL ================= */
     #pin-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
+      padding: 20px;
     }
-    .pin-card {
+
+    #pin-modal.active { display: flex; }
+
+    .pin-box {
       background: #1e293b;
-      padding: 24px;
-      border-radius: 18px;
-      width: 290px;
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 310px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
-    .pin-card h3 {
-      margin-bottom: 14px;
-      font-size: 18px;
-      color: #e2e8f0;
-    }
+
+    .pin-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+
     .pin-dots {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
-    .dot {
+
+    .pin-dot {
       width: 14px;
       height: 14px;
       border-radius: 50%;
       border: 2px solid #64748b;
-      transition: background 0.15s, border-color 0.15s;
     }
-    .dot.filled {
-      background: #38bdf8;
-      border-color: #38bdf8;
+
+    .pin-dot.filled { background: #38bdf8; border-color: #38bdf8; }
+    .pin-dots.shake { animation: shake 0.3s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
     }
+
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    .key {
+
+    .key-btn {
       background: #334155;
-      color: #fff;
+      color: #f8fafc;
       border: none;
-      padding: 14px;
       border-radius: 12px;
-      font-size: 18px;
+      height: 52px;
+      font-size: 20px;
       font-weight: 600;
       cursor: pointer;
     }
-    .key:active {
-      background: #475569;
-    }
-    .key.cancel {
-      background: #ef4444;
-      font-size: 15px;
-    }
 
-    /* ============ CHAT SCREEN ============ */
+    .key-btn:active { background: #475569; }
+    .key-btn.red { background: #ef4444; font-size: 15px; }
+
+    /* ================= PRIVATE ROOM ================= */
     #chat-screen {
       display: none;
       flex-direction: column;
       height: 100dvh;
-      background: #0f172a;
+      background: #0b1120;
     }
+
+    #chat-screen.active { display: flex; }
+
     .chat-header {
-      background: #1e293b;
-      padding: 12px 16px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
     }
-    .chat-user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+
+    .chat-user { display: flex; align-items: center; gap: 10px; }
+
     .avatar {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: #38bdf8;
-      color: #0f172a;
+      background: #0ea5e9;
+      color: #fff;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
       font-size: 16px;
     }
-    .chat-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .chat-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .conn-badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 10px;
-      font-weight: 600;
-      background: rgba(239, 68, 68, 0.2);
-      color: #f87171;
-    }
-    .conn-badge.online {
-      background: rgba(34, 197, 94, 0.2);
-      color: #4ade80;
-    }
-    .chat-sub {
-      font-size: 12px;
-      color: #38bdf8;
-    }
-    .chat-actions {
-      display: flex;
-      gap: 8px;
-    }
+
+    .chat-title { font-size: 16px; font-weight: 700; }
+    .chat-sub { font-size: 12px; color: #38bdf8; cursor: pointer; }
+    .chat-sub.typing { color: #4ade80; font-weight: 600; }
+
+    .chat-actions { display: flex; align-items: center; gap: 8px; }
+
     .icon-btn {
       background: #334155;
-      color: #fff;
       border: none;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      color: #cbd5e1;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 16px;
       cursor: pointer;
     }
-    #demo-banner {
-      display: none;
-      background: #f59e0b;
-      color: #000;
-      font-size: 12px;
-      text-align: center;
-      padding: 6px;
-      font-weight: 600;
+
+    .lock-btn {
+      background: #334155;
+      border: 1px solid #475569;
+      color: #fbbf24;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .messages {
+
+    #messages {
       flex: 1;
       overflow-y: auto;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .msg {
+
+    .msg-wrap {
+      display: flex;
+      flex-direction: column;
       max-width: 78%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 14px;
+    }
+
+    .msg-wrap.me { align-self: flex-end; align-items: flex-end; }
+    .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 15px;
       line-height: 1.4;
       word-wrap: break-word;
-      position: relative;
+      cursor: pointer;
+      user-select: none;
     }
-    .msg.me {
-      align-self: flex-end;
+
+    .msg-wrap.me .msg {
       background: #2563eb;
+      color: #fff;
       border-bottom-right-radius: 4px;
     }
-    .msg.other {
-      align-self: flex-start;
+
+    .msg-wrap.other .msg {
       background: #1e293b;
+      color: #e2e8f0;
       border-bottom-left-radius: 4px;
     }
-    .msg-sender {
-      font-size: 11px;
-      color: #93c5fd;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-    .msg-time {
+
+    .msg-meta {
       font-size: 10px;
-      color: rgba(255, 255, 255, 0.6);
-      text-align: right;
+      opacity: 0.7;
       margin-top: 4px;
+      text-align: right;
     }
-    .chat-input-bar {
-      background: #1e293b;
-      padding: 10px 12px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .chat-input-bar input {
-      flex: 1;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      outline: none;
-    }
-    .send-btn {
-      background: #2563eb;
+
+    .del-single-btn {
+      display: none;
+      margin-top: 4px;
+      background: #ef4444;
       color: #fff;
       border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .msg-wrap.show-del .del-single-btn {
+      display: inline-block;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px 16px;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+    }
+
+    #msg-input {
+      flex: 1;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 11px 16px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    #send-btn {
       width: 44px;
       height: 44px;
       border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: #fff;
       font-size: 18px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
   </style>
 </head>
 <body>
 
-  <!-- ============ GAME SCREEN ============ -->
+  <!-- ================= GAME HUB SCREEN ================= -->
   <div id="game-screen">
     <div class="game-header">
-      <div class="game-title">XO Classic</div>
-      <div class="coin-box" id="secret-coin">🪙 <span id="coin-count">120</span></div>
+      <div class="game-title" id="hub-title">XO Classic</div>
+      <div class="coin-pill" id="coin-trigger">
+        <span class="coin-dot"></span>
+        <span id="coin-count">100</span>
+      </div>
     </div>
 
-    <div style="text-align:center; width:100%; display:flex; flex-direction:column; align-items:center; gap:16px;">
-      <div class="game-status" id="game-status">Your Turn (X)</div>
-      <div class="board" id="board"></div>
+    <!-- 4 Game Switcher Tabs -->
+    <div class="game-tabs">
+      <button class="tab-btn active" data-game="xo" data-title="XO Classic">XO</button>
+      <button class="tab-btn" data-game="rps" data-title="Rock Paper Scissors">RPS</button>
+      <button class="tab-btn" data-game="memory" data-title="Memory Match">Memory</button>
+      <button class="tab-btn" data-game="dice" data-title="High-Low Dice">Dice</button>
     </div>
 
-    <button class="reset-btn" onclick="resetGame()">New Match</button>
+    <!-- GAME 1: XO CLASSIC -->
+    <div class="game-panel active" id="panel-xo">
+      <div class="status-text" id="xo-status">Your Turn (X)</div>
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+      <button class="action-btn" id="xo-reset">New Match</button>
+    </div>
+
+    <!-- GAME 2: ROCK PAPER SCISSORS -->
+    <div class="game-panel" id="panel-rps">
+      <div class="status-text" id="rps-status">Pick your move!</div>
+      <div class="rps-arena">
+        <div class="rps-box">
+          <div class="rps-emoji" id="rps-you">❔</div>
+          <div class="rps-label">You</div>
+        </div>
+        <div class="rps-vs">VS</div>
+        <div class="rps-box">
+          <div class="rps-emoji" id="rps-bot">🤖</div>
+          <div class="rps-label">Bot</div>
+        </div>
+      </div>
+      <div class="rps-choices">
+        <button class="rps-btn" data-move="rock">🪨<span>Rock</span></button>
+        <button class="rps-btn" data-move="paper">📄<span>Paper</span></button>
+        <button class="rps-btn" data-move="scissors">✂️<span>Scissors</span></button>
+      </div>
+    </div>
+
+    <!-- GAME 3: MEMORY MATCH -->
+    <div class="game-panel" id="panel-memory">
+      <div class="status-text" id="mem-status">Moves left: 14</div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <button class="action-btn" id="mem-reset">Restart</button>
+    </div>
+
+    <!-- GAME 4: HIGH-LOW DICE -->
+    <div class="game-panel" id="panel-dice">
+      <div class="status-text" id="dice-status">Guess sum: Under 7 or Over 7</div>
+      <div class="dice-stage">
+        <div class="die" id="die-1">?</div>
+        <div class="die" id="die-2">?</div>
+      </div>
+      <div class="dice-sum" id="dice-sum">7 = Draw | Win +2 | Loss -1</div>
+      <div class="dice-controls">
+        <button class="dice-btn low" id="btn-under">⬇️ Under 7</button>
+        <button class="dice-btn high" id="btn-over">⬆️ Over 7</button>
+      </div>
+    </div>
   </div>
 
-  <!-- ============ PIN MODAL ============ -->
+  <!-- ================= PIN MODAL ================= -->
   <div id="pin-modal">
-    <div class="pin-card">
+    <div class="pin-box">
       <h3>Enter Code</h3>
-      <div class="pin-dots">
-        <div class="dot" id="d0"></div>
-        <div class="dot" id="d1"></div>
-        <div class="dot" id="d2"></div>
-        <div class="dot" id="d3"></div>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
       </div>
       <div class="keypad">
-        <button class="key" onclick="pressKey('1')">1</button>
-        <button class="key" onclick="pressKey('2')">2</button>
-        <button class="key" onclick="pressKey('3')">3</button>
-        <button class="key" onclick="pressKey('4')">4</button>
-        <button class="key" onclick="pressKey('5')">5</button>
-        <button class="key" onclick="pressKey('6')">6</button>
-        <button class="key" onclick="pressKey('7')">7</button>
-        <button class="key" onclick="pressKey('8')">8</button>
-        <button class="key" onclick="pressKey('9')">9</button>
-        <button class="key cancel" onclick="closePinModal()">Exit</button>
-        <button class="key" onclick="pressKey('0')">0</button>
-        <button class="key cancel" onclick="backspacePin()">⌫</button>
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <button class="key-btn red" id="pin-exit">Exit</button>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn red" id="pin-del">⌫</button>
       </div>
     </div>
   </div>
 
-  <!-- ============ CHAT SCREEN ============ -->
+  <!-- ================= PRIVATE ROOM ================= -->
   <div id="chat-screen">
     <div class="chat-header">
       <div class="chat-user">
         <div class="avatar">P</div>
         <div>
-          <div class="chat-title-row">
-            <div class="chat-title">Private Room</div>
-            <span id="conn-status" class="conn-badge">🔴 Offline</span>
-          </div>
-          <div class="chat-sub" id="current-user-label" onclick="changeName()" style="cursor:pointer;">Tap to set name</div>
+          <div class="chat-title">Private Room</div>
+          <div class="chat-sub" id="user-label">Online as: Me (tap to switch)</div>
         </div>
       </div>
       <div class="chat-actions">
-        <button class="icon-btn" onclick="clearAllChat()">🗑️</button>
-        <button class="icon-btn" onclick="lockChat()">🔒 Lock</button>
+        <button class="icon-btn" id="clear-chat-btn" title="Clear All">🗑️</button>
+        <button class="lock-btn" id="lock-btn">🔒 Lock</button>
       </div>
     </div>
 
-    <div id="demo-banner">Demo Mode: Live chat ke liye Firebase Config paste karein.</div>
-
-    <div class="messages" id="messages"></div>
+    <div id="messages"></div>
 
     <div class="chat-input-bar">
       <input type="text" id="msg-input" placeholder="Message..." autocomplete="off" />
-      <button class="send-btn" onclick="sendMessage()">➤</button>
+      <button id="send-btn">➤</button>
     </div>
   </div>
 
-<script>
-  // ==========================================
-  // 1. FIREBASE SETUP
-  // ==========================================
-  const firebaseConfig = {
-    apiKey: "AIzaSyBhFCpOp-Y76UrqAl0o440wGFxfnVvm48w",
-    authDomain: "xo-game-de22d.firebaseapp.com",
-    databaseURL: "https://xo-game-de22d-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "xo-game-de22d",
-    storageBucket: "xo-game-de22d.firebasestorage.app",
-    messagingSenderId: "901105332097",
-    appId: "1:901105332097:web:81717510919be221b18280",
-    measurementId: "G-3MQCVQ3M01"
-  };
+  <div id="toast"></div>
 
-  const SECRET_PIN = "2122";
-  let db = null;
-  let isFirebaseReady = false;
+  <script>
+    // ==========================================
+    // 1. SECRET PIN & FIREBASE CONFIG
+    // ==========================================
+    const SECRET_PIN = "9981";
 
-  if (firebaseConfig.databaseURL && firebaseConfig.databaseURL !== "YOUR_DATABASE_URL") {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.database();
-    isFirebaseReady = true;
+    // Paste your existing Firebase config here:
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "YOUR_DATABASE_URL",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-    // Live Connection Status Listener
-    const statusEl = document.getElementById("conn-status");
-    db.ref(".info/connected").on("value", (snap) => {
-      if (snap.val() === true) {
-        statusEl.innerText = "🟢 Connected";
-        statusEl.classList.add("online");
-      } else {
-        statusEl.innerText = "🔴 Offline (VPN?)";
-        statusEl.classList.remove("online");
-      }
-    });
-  } else {
-    document.getElementById("demo-banner").style.display = "block";
-  }
-
-  // ==========================================
-  // 2. TIC-TAC-TOE GAME LOGIC
-  // ==========================================
-  let board = ["", "", "", "", "", "", "", "", ""];
-  let gameActive = true;
-  let coins = parseInt(localStorage.getItem("xo_coins")) || 120;
-  document.getElementById("coin-count").innerText = coins;
-
-  const winPatterns = [
-    [0,1,2],[3,4,5],[6,7,8],
-    [0,3,6],[1,4,7],[2,5,8],
-    [0,4,8],[2,4,6]
-  ];
-
-  function renderBoard() {
-    const boardEl = document.getElementById("board");
-    boardEl.innerHTML = "";
-    board.forEach((val, idx) => {
-      const cell = document.createElement("div");
-      cell.className = "cell " + (val ? val.toLowerCase() : "");
-      cell.innerText = val;
-      cell.onclick = () => playerMove(idx);
-      boardEl.appendChild(cell);
-    });
-  }
-
-  function playerMove(idx) {
-    if (!gameActive || board[idx] !== "") return;
-    board[idx] = "X";
-    renderBoard();
-    if (checkEnd("X")) return;
-    document.getElementById("game-status").innerText = "Bot thinking...";
-    setTimeout(botMove, 350);
-  }
-
-  function botMove() {
-    if (!gameActive) return;
-    const empty = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
-    if (empty.length === 0) return;
-    const move = empty[Math.floor(Math.random() * empty.length)];
-    board[move] = "O";
-    renderBoard();
-    checkEnd("O");
-  }
-
-  function checkEnd(player) {
-    const won = winPatterns.some(p => p.every(i => board[i] === player));
-    if (won) {
-      gameActive = false;
-      if (player === "X") {
-        coins += 10;
-        localStorage.setItem("xo_coins", coins);
-        document.getElementById("coin-count").innerText = coins;
-        document.getElementById("game-status").innerText = "You Won! +10 Coins";
-      } else {
-        document.getElementById("game-status").innerText = "Bot Won!";
-      }
-      return true;
+    let db = null;
+    if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
     }
-    if (!board.includes("")) {
-      gameActive = false;
-      coins += 2;
+
+    // ==========================================
+    // 2. SHARED COIN SYSTEM (100 start, +2 win, -1 loss, 0 -> 100)
+    // ==========================================
+    let coins = parseInt(localStorage.getItem("xo_coins"), 10);
+    if (isNaN(coins) || coins <= 0) {
+      coins = 100;
       localStorage.setItem("xo_coins", coins);
-      document.getElementById("coin-count").innerText = coins;
-      document.getElementById("game-status").innerText = "Draw! +2 Coins";
-      return true;
     }
-    if (player === "O") document.getElementById("game-status").innerText = "Your Turn (X)";
-    return false;
-  }
 
-  function resetGame() {
-    board = ["", "", "", "", "", "", "", "", ""];
-    gameActive = true;
-    document.getElementById("game-status").innerText = "Your Turn (X)";
-    renderBoard();
-  }
-  renderBoard();
+    const coinCountEl = document.getElementById("coin-count");
+    const toastEl = document.getElementById("toast");
+    coinCountEl.textContent = coins;
 
-  // ==========================================
-  // 3. SECRET 5-TAP COIN TRIGGER & PIN (2122)
-  // ==========================================
-  let tapCount = 0;
-  let tapTimeout = null;
-  let enteredPin = "";
-
-  document.getElementById("secret-coin").addEventListener("click", () => {
-    tapCount++;
-    clearTimeout(tapTimeout);
-    if (tapCount >= 5) {
-      tapCount = 0;
-      openPinModal();
-    } else {
-      tapTimeout = setTimeout(() => { tapCount = 0; }, 1500);
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
-  });
 
-  function openPinModal() {
-    enteredPin = "";
-    updateDots();
-    document.getElementById("pin-modal").style.display = "flex";
-  }
-
-  function closePinModal() {
-    enteredPin = "";
-    document.getElementById("pin-modal").style.display = "none";
-  }
-
-  function pressKey(num) {
-    if (enteredPin.length >= 4) return;
-    enteredPin += num;
-    updateDots();
-    if (enteredPin.length === 4) {
-      setTimeout(() => {
-        if (enteredPin === SECRET_PIN) {
-          closePinModal();
-          openChat();
-        } else {
-          enteredPin = "";
-          updateDots();
-          closePinModal();
-        }
-      }, 120);
+    function updateCoins(change) {
+      coins += change;
+      if (coins <= 0) {
+        coins = 100;
+        showToast("Coins reached 0! Reset to 100");
+      }
+      localStorage.setItem("xo_coins", coins);
+      coinCountEl.textContent = coins;
     }
-  }
 
-  function backspacePin() {
-    enteredPin = enteredPin.slice(0, -1);
-    updateDots();
-  }
+    // ==========================================
+    // 3. GAME SWITCHER TABS
+    // ==========================================
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".game-panel");
+    const hubTitle = document.getElementById("hub-title");
 
-  function updateDots() {
-    for (let i = 0; i < 4; i++) {
-      document.getElementById("d" + i).classList.toggle("filled", i < enteredPin.length);
-    }
-  }
-
-  // ==========================================
-  // 4. PRIVATE CHAT ROOM LOGIC
-  // ==========================================
-  let myName = localStorage.getItem("secret_chat_name") || "";
-  let chatListenerAttached = false;
-
-  function openChat() {
-    if (!myName) {
-      myName = prompt("Apna nickname (sirf is phone mein save hoga):") || "Me";
-      localStorage.setItem("secret_chat_name", myName);
-    }
-    document.getElementById("current-user-label").innerText = "Online as: " + myName;
-    document.getElementById("game-screen").style.display = "none";
-    document.getElementById("chat-screen").style.display = "flex";
-
-    if (isFirebaseReady && !chatListenerAttached) {
-      attachFirebaseListener();
-    }
-  }
-
-  function lockChat() {
-    document.getElementById("chat-screen").style.display = "none";
-    document.getElementById("game-screen").style.display = "flex";
-  }
-
-  // Auto-lock: App/Browser minimize karte hi wapas Game par aa jayega
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) lockChat();
-  });
-
-  function changeName() {
-    const n = prompt("Naya nickname:", myName);
-    if (n && n.trim()) {
-      myName = n.trim();
-      localStorage.setItem("secret_chat_name", myName);
-      document.getElementById("current-user-label").innerText = "Online as: " + myName;
-    }
-  }
-
-  function attachFirebaseListener() {
-    chatListenerAttached = true;
-    const msgBox = document.getElementById("messages");
-    db.ref("private_room/messages").on("value", (snapshot) => {
-      msgBox.innerHTML = "";
-      snapshot.forEach(child => {
-        renderMessage(child.val());
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.game}`).classList.add("active");
+        hubTitle.textContent = btn.dataset.title;
       });
-      msgBox.scrollTop = msgBox.scrollHeight;
     });
-  }
 
-  function renderMessage(data) {
-    const msgBox = document.getElementById("messages");
-    const isMe = data.sender === myName;
-    const div = document.createElement("div");
-    div.className = "msg " + (isMe ? "me" : "other");
-    div.innerHTML = `
-      ${!isMe ? `<div class="msg-sender">${escapeHtml(data.sender)}</div>` : ""}
-      <div>${escapeHtml(data.text)}</div>
-      <div class="msg-time">${data.time}</div>
-    `;
-    msgBox.appendChild(div);
-    msgBox.scrollTop = msgBox.scrollHeight;
-  }
+    // ==========================================
+    // 4. GAME 1: XO CLASSIC (NO DOUBLE-TAP CHEAT)
+    // ==========================================
+    const cells = document.querySelectorAll(".cell");
+    const xoStatus = document.getElementById("xo-status");
+    const winPatterns = [
+      [0,1,2], [3,4,5], [6,7,8],
+      [0,3,6], [1,4,7], [2,5,8],
+      [0,4,8], [2,4,6]
+    ];
 
-  function sendMessage() {
-    const input = document.getElementById("msg-input");
-    const text = input.value.trim();
-    if (!text) return;
+    let board = Array(9).fill("");
+    let xoActive = true;
+    let isPlayerTurn = true;
+    let botTimer = null;
 
-    const now = new Date();
-    const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    const msgObj = { sender: myName, text: text, time: time };
-
-    if (isFirebaseReady) {
-      db.ref("private_room/messages").push(msgObj);
-    } else {
-      renderMessage(msgObj);
+    function checkWin(player) {
+      for (const p of winPatterns) {
+        if (p.every(i => board[i] === player)) return p;
+      }
+      return null;
     }
-    input.value = "";
-  }
 
-  document.getElementById("msg-input").addEventListener("keypress", (e) => {
-    if (e.key === "Enter") sendMessage();
-  });
+    function findBestMove(player) {
+      for (const [a, b, c] of winPatterns) {
+        const line = [board[a], board[b], board[c]];
+        if (line.filter(v => v === player).length === 2 && line.includes("")) {
+          return [a, b, c][line.indexOf("")];
+        }
+      }
+      return -1;
+    }
 
-  function clearAllChat() {
-    if (confirm("Sari chat hamesha ke liye delete karni hai?")) {
-      if (isFirebaseReady) {
+    function botMove() {
+      if (!xoActive) return;
+      const empty = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+      if (!empty.length) return;
+
+      let move = findBestMove("O");
+      if (move === -1 && Math.random() < 0.85) move = findBestMove("X");
+      if (move === -1 && board[4] === "" && Math.random() < 0.75) move = 4;
+      if (move === -1) {
+        const corners = [0, 2, 6, 8].filter(i => board[i] === "");
+        move = (corners.length && Math.random() < 0.7)
+          ? corners[Math.floor(Math.random() * corners.length)]
+          : empty[Math.floor(Math.random() * empty.length)];
+      }
+
+      board[move] = "O";
+      cells[move].textContent = "O";
+      cells[move].classList.add("o");
+
+      const oWin = checkWin("O");
+      if (oWin) {
+        xoActive = false;
+        oWin.forEach(i => cells[i].classList.add("win"));
+        xoStatus.textContent = "Bot Wins! (-1 Coin)";
+        updateCoins(-1);
+        return;
+      }
+      if (!board.includes("")) {
+        xoActive = false;
+        xoStatus.textContent = "It's a Draw!";
+        return;
+      }
+      isPlayerTurn = true;
+      xoStatus.textContent = "Your Turn (X)";
+    }
+
+    cells.forEach(cell => {
+      cell.addEventListener("click", e => {
+        const idx = parseInt(e.target.dataset.index, 10);
+        if (!xoActive || !isPlayerTurn || board[idx] !== "") return;
+
+        board[idx] = "X";
+        cells[idx].textContent = "X";
+        cells[idx].classList.add("x");
+        isPlayerTurn = false;
+
+        const xWin = checkWin("X");
+        if (xWin) {
+          xoActive = false;
+          xWin.forEach(i => cells[i].classList.add("win"));
+          xoStatus.textContent = "You Win! (+2 Coins)";
+          updateCoins(2);
+          return;
+        }
+        if (!board.includes("")) {
+          xoActive = false;
+          xoStatus.textContent = "It's a Draw!";
+          return;
+        }
+        xoStatus.textContent = "Bot's Turn (O)...";
+        botTimer = setTimeout(botMove, 450);
+      });
+    });
+
+    document.getElementById("xo-reset").addEventListener("click", () => {
+      clearTimeout(botTimer);
+      board = Array(9).fill("");
+      xoActive = true;
+      isPlayerTurn = true;
+      xoStatus.textContent = "Your Turn (X)";
+      cells.forEach(c => { c.textContent = ""; c.className = "cell"; });
+    });
+
+    // ==========================================
+    // 5. GAME 2: ROCK PAPER SCISSORS
+    // ==========================================
+    const rpsEmojiMap = { rock: "🪨", paper: "📄", scissors: "✂️" };
+    const rpsKeys = ["rock", "paper", "scissors"];
+    const rpsYouEl = document.getElementById("rps-you");
+    const rpsBotEl = document.getElementById("rps-bot");
+    const rpsStatus = document.getElementById("rps-status");
+    let rpsLock = false;
+
+    document.querySelectorAll(".rps-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (rpsLock) return;
+        rpsLock = true;
+        const player = btn.dataset.move;
+        const bot = rpsKeys[Math.floor(Math.random() * 3)];
+
+        rpsYouEl.textContent = rpsEmojiMap[player];
+        rpsBotEl.textContent = "⏳";
+        rpsStatus.textContent = "Bot choosing...";
+
+        setTimeout(() => {
+          rpsBotEl.textContent = rpsEmojiMap[bot];
+          if (player === bot) {
+            rpsStatus.textContent = "Draw! (0 Coins)";
+          } else if (
+            (player === "rock" && bot === "scissors") ||
+            (player === "paper" && bot === "rock") ||
+            (player === "scissors" && bot === "paper")
+          ) {
+            rpsStatus.textContent = "You Win! (+2 Coins)";
+            updateCoins(2);
+          } else {
+            rpsStatus.textContent = "Bot Wins! (-1 Coin)";
+            updateCoins(-1);
+          }
+          rpsLock = false;
+        }, 320);
+      });
+    });
+
+    // ==========================================
+    // 6. GAME 3: MEMORY CARD MATCH
+    // ==========================================
+    const memGrid = document.getElementById("memory-grid");
+    const memStatus = document.getElementById("mem-status");
+    const memEmojis = ["🔥", "⚡", "💎", "🎯", "🌙", "🍀"];
+    let memFlipped = [];
+    let memLock = false;
+    let memMoves = 14;
+    let memMatched = 0;
+
+    function initMemory() {
+      const deck = [...memEmojis, ...memEmojis].sort(() => Math.random() - 0.5);
+      memGrid.innerHTML = "";
+      memFlipped = [];
+      memLock = false;
+      memMoves = 14;
+      memMatched = 0;
+      memStatus.textContent = `Moves left: ${memMoves}`;
+
+      deck.forEach(emoji => {
+        const card = document.createElement("div");
+        card.className = "mem-card hidden-face";
+        card.dataset.emoji = emoji;
+        card.textContent = "?";
+        card.addEventListener("click", () => handleMemClick(card));
+        memGrid.appendChild(card);
+      });
+    }
+
+    function handleMemClick(card) {
+      if (memLock || card.classList.contains("flipped") || card.classList.contains("matched") || memMoves <= 0) return;
+
+      card.classList.remove("hidden-face");
+      card.classList.add("flipped");
+      card.textContent = card.dataset.emoji;
+      memFlipped.push(card);
+
+      if (memFlipped.length === 2) {
+        memLock = true;
+        memMoves--;
+        const [c1, c2] = memFlipped;
+
+        if (c1.dataset.emoji === c2.dataset.emoji) {
+          c1.classList.add("matched");
+          c2.classList.add("matched");
+          memMatched++;
+          memFlipped = [];
+          memLock = false;
+
+          if (memMatched === memEmojis.length) {
+            memStatus.textContent = "All Matched! (+2 Coins)";
+            updateCoins(2);
+          } else if (memMoves === 0) {
+            memStatus.textContent = "Out of Moves! (-1 Coin)";
+            updateCoins(-1);
+          } else {
+            memStatus.textContent = `Moves left: ${memMoves}`;
+          }
+        } else {
+          memStatus.textContent = `Moves left: ${memMoves}`;
+          setTimeout(() => {
+            c1.classList.remove("flipped");
+            c2.classList.remove("flipped");
+            c1.classList.add("hidden-face");
+            c2.classList.add("hidden-face");
+            c1.textContent = "?";
+            c2.textContent = "?";
+            memFlipped = [];
+            memLock = false;
+
+            if (memMoves === 0) {
+              memStatus.textContent = "Out of Moves! (-1 Coin)";
+              updateCoins(-1);
+            }
+          }, 650);
+        }
+      }
+    }
+
+    document.getElementById("mem-reset").addEventListener("click", initMemory);
+    initMemory();
+
+    // ==========================================
+    // 7. GAME 4: HIGH-LOW DICE
+    // ==========================================
+    const die1El = document.getElementById("die-1");
+    const die2El = document.getElementById("die-2");
+    const diceStatus = document.getElementById("dice-status");
+    const diceSumEl = document.getElementById("dice-sum");
+    let diceLock = false;
+
+    function playDice(guess) {
+      if (diceLock) return;
+      diceLock = true;
+      diceStatus.textContent = "Rolling...";
+
+      let ticks = 0;
+      const rollAnim = setInterval(() => {
+        die1El.textContent = Math.floor(Math.random() * 6) + 1;
+        die2El.textContent = Math.floor(Math.random() * 6) + 1;
+        ticks++;
+        if (ticks >= 6) {
+          clearInterval(rollAnim);
+          const d1 = Math.floor(Math.random() * 6) + 1;
+          const d2 = Math.floor(Math.random() * 6) + 1;
+          const sum = d1 + d2;
+          die1El.textContent = d1;
+          die2El.textContent = d2;
+          diceSumEl.textContent = `Total: ${sum}`;
+
+          if (sum === 7) {
+            diceStatus.textContent = "Lucky 7 — Draw!";
+          } else if ((guess === "under" && sum < 7) || (guess === "over" && sum > 7)) {
+            diceStatus.textContent = "You Win! (+2 Coins)";
+            updateCoins(2);
+          } else {
+            diceStatus.textContent = "You Lose! (-1 Coin)";
+            updateCoins(-1);
+          }
+          diceLock = false;
+        }
+      }, 65);
+    }
+
+    document.getElementById("btn-under").addEventListener("click", () => playDice("under"));
+    document.getElementById("btn-over").addEventListener("click", () => playDice("over"));
+
+    // ==========================================
+    // 8. SECRET PIN KEYPAD
+    // ==========================================
+    const pinModal = document.getElementById("pin-modal");
+    const pinDots = document.querySelectorAll(".pin-dot");
+    const pinDotsBox = document.getElementById("pin-dots");
+    const gameScreen = document.getElementById("game-screen");
+    const chatScreen = document.getElementById("chat-screen");
+
+    let enteredPin = "";
+
+    document.getElementById("coin-trigger").addEventListener("click", () => {
+      enteredPin = "";
+      updatePinDots();
+      pinModal.classList.add("active");
+    });
+
+    document.getElementById("pin-exit").addEventListener("click", () => {
+      pinModal.classList.remove("active");
+      enteredPin = "";
+    });
+
+    document.getElementById("pin-del").addEventListener("click", () => {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    });
+
+    document.querySelectorAll(".key-btn[data-key]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (enteredPin.length >= 4) return;
+        enteredPin += btn.dataset.key;
+        updatePinDots();
+
+        if (enteredPin.length === 4) {
+          if (enteredPin === SECRET_PIN) {
+            pinModal.classList.remove("active");
+            gameScreen.style.display = "none";
+            chatScreen.classList.add("active");
+            enteredPin = "";
+            scrollToBottom();
+          } else {
+            pinDotsBox.classList.add("shake");
+            setTimeout(() => {
+              pinDotsBox.classList.remove("shake");
+              enteredPin = "";
+              updatePinDots();
+            }, 320);
+          }
+        }
+      });
+    });
+
+    function updatePinDots() {
+      pinDots.forEach((dot, i) => dot.classList.toggle("filled", i < enteredPin.length));
+    }
+
+    // ==========================================
+    // 9. PRIVATE ROOM (AUTO-LOCK, TYPING, SINGLE DELETE)
+    // ==========================================
+    const messagesEl = document.getElementById("messages");
+    const msgInput = document.getElementById("msg-input");
+    const sendBtn = document.getElementById("send-btn");
+    const lockBtn = document.getElementById("lock-btn");
+    const clearChatBtn = document.getElementById("clear-chat-btn");
+    const userLabel = document.getElementById("user-label");
+
+    let currentUser = localStorage.getItem("chat_user") || "Me";
+    let typingTimeout = null;
+    let otherIsTyping = false;
+
+    function updateHeaderSub() {
+      if (otherIsTyping) {
+        const otherName = currentUser === "Me" ? "Partner" : "Me";
+        userLabel.textContent = `${otherName} is typing...`;
+        userLabel.classList.add("typing");
+      } else {
+        userLabel.textContent = `Online as: ${currentUser} (tap to switch)`;
+        userLabel.classList.remove("typing");
+      }
+    }
+    updateHeaderSub();
+
+    function setTypingState(isTyping) {
+      if (!db) return;
+      db.ref(`private_room/typing/${currentUser}`).set(isTyping);
+    }
+
+    function lockChat() {
+      setTypingState(false);
+      chatScreen.classList.remove("active");
+      pinModal.classList.remove("active");
+      gameScreen.style.display = "flex";
+    }
+
+    lockBtn.addEventListener("click", lockChat);
+
+    // Auto-Lock on Minimize / Tab Switch
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && chatScreen.classList.contains("active")) {
+        lockChat();
+      }
+    });
+
+    userLabel.addEventListener("click", () => {
+      setTypingState(false);
+      currentUser = currentUser === "Me" ? "Partner" : "Me";
+      localStorage.setItem("chat_user", currentUser);
+      updateHeaderSub();
+      if (db) {
+        loadMessages();
+        listenTyping();
+      }
+    });
+
+    msgInput.addEventListener("input", () => {
+      setTypingState(true);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => setTypingState(false), 1800);
+    });
+
+    function listenTyping() {
+      if (!db) return;
+      const otherName = currentUser === "Me" ? "Partner" : "Me";
+      db.ref("private_room/typing").off();
+      db.ref(`private_room/typing/${otherName}`).on("value", snap => {
+        otherIsTyping = !!snap.val();
+        updateHeaderSub();
+      });
+    }
+
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderMessage(data, key) {
+      const wrap = document.createElement("div");
+      const isMe = data.sender === currentUser;
+      wrap.className = `msg-wrap ${isMe ? "me" : "other"}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg";
+      bubble.innerHTML = `
+        <div>${escapeHtml(data.text)}</div>
+        <div class="msg-meta">${data.time || ""}</div>
+      `;
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "del-single-btn";
+      delBtn.textContent = "🗑️ Delete";
+
+      // Tap message to toggle single-message delete button
+      bubble.addEventListener("click", () => {
+        document.querySelectorAll(".msg-wrap.show-del").forEach(el => {
+          if (el !== wrap) el.classList.remove("show-del");
+        });
+        wrap.classList.toggle("show-del");
+      });
+
+      delBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        if (db && key) {
+          db.ref(`private_room/messages/${key}`).remove();
+        } else {
+          wrap.remove();
+        }
+      });
+
+      wrap.appendChild(bubble);
+      wrap.appendChild(delBtn);
+      messagesEl.appendChild(wrap);
+      scrollToBottom();
+    }
+
+    function loadMessages() {
+      if (!db) return;
+      const ref = db.ref("private_room/messages");
+      ref.off();
+      ref.on("value", snap => {
+        messagesEl.innerHTML = "";
+        snap.forEach(child => renderMessage(child.val(), child.key));
+      });
+    }
+
+    function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const payload = { text, sender: currentUser, time };
+
+      setTypingState(false);
+      if (db) {
+        db.ref("private_room/messages").push(payload);
+      } else {
+        renderMessage(payload, null);
+      }
+      msgInput.value = "";
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    msgInput.addEventListener("keypress", e => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    clearChatBtn.addEventListener("click", () => {
+      if (!confirm("Clear all messages?")) return;
+      if (db) {
         db.ref("private_room/messages").remove();
       } else {
-        document.getElementById("messages").innerHTML = "";
+        messagesEl.innerHTML = "";
       }
-    }
-  }
+    });
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-  }
-</script>
+    if (db) {
+      loadMessages();
+      listenTyping();
+    }
+  </script>
 </body>
 </html>
