@@ -206,9 +206,26 @@
       font-weight: 800;
       font-size: 16px;
     }
+    .chat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .chat-title {
       font-weight: 700;
       font-size: 15px;
+    }
+    .conn-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+    .conn-badge.online {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
     }
     .chat-sub {
       font-size: 12px;
@@ -358,7 +375,10 @@
       <div class="chat-user">
         <div class="avatar">P</div>
         <div>
-          <div class="chat-title">Private Room</div>
+          <div class="chat-title-row">
+            <div class="chat-title">Private Room</div>
+            <span id="conn-status" class="conn-badge">🔴 Offline</span>
+          </div>
           <div class="chat-sub" id="current-user-label" onclick="changeName()" style="cursor:pointer;">Tap to set name</div>
         </div>
       </div>
@@ -401,6 +421,18 @@
     firebase.initializeApp(firebaseConfig);
     db = firebase.database();
     isFirebaseReady = true;
+
+    // Live Connection Status Listener
+    const statusEl = document.getElementById("conn-status");
+    db.ref(".info/connected").on("value", (snap) => {
+      if (snap.val() === true) {
+        statusEl.innerText = "🟢 Connected";
+        statusEl.classList.add("online");
+      } else {
+        statusEl.innerText = "🔴 Offline (VPN?)";
+        statusEl.classList.remove("online");
+      }
+    });
   } else {
     document.getElementById("demo-banner").style.display = "block";
   }
@@ -525,7 +557,7 @@
         } else {
           enteredPin = "";
           updateDots();
-          closePinModal(); // Galat PIN par chupchap band ho jayega
+          closePinModal();
         }
       }, 120);
     }
@@ -619,7 +651,7 @@
     if (isFirebaseReady) {
       db.ref("private_room/messages").push(msgObj);
     } else {
-      renderMessage(msgObj); // Demo mode fallback
+      renderMessage(msgObj);
     }
     input.value = "";
   }
