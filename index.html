@@ -3,206 +3,488 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mini Arcade Hub</title>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <title>Mini Game Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #0f172a; color: #f8fafc; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+    :root {
+      --bg: #05060b;
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shine: inset 0 1px 1px rgba(255, 255, 255, 0.32), inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --danger: #ff3b5c;
+      --win: #34d399;
+      --text: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.52);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    /* GAME HUB */
-    #game-screen { display: flex; flex-direction: column; height: 100%; padding: 16px 18px 22px; max-width: 460px; width: 100%; margin: 0 auto; }
-    .game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .game-title { font-size: 20px; font-weight: 800; color: #e2e8f0; }
-    .coin-pill { display: flex; align-items: center; gap: 7px; background: #1e293b; border: 1px solid #334155; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; color: #fbbf24; cursor: pointer; user-select: none; }
-    .coin-dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b); display: inline-block; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    .game-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #1e293b; padding: 5px; border-radius: 14px; border: 1px solid #334155; margin-bottom: 18px; }
-    .tab-btn { background: transparent; color: #94a3b8; border: none; padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: #0ea5e9; color: #fff; }
-    .game-panel { display: none; flex: 1; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
-    .game-panel.active { display: flex; }
-    .status-text { font-size: 16px; font-weight: 600; color: #94a3b8; margin-bottom: 18px; min-height: 24px; text-align: center; }
-    .action-btn { margin-top: 24px; background: #0ea5e9; color: #fff; border: none; padding: 12px 30px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      user-select: none;
+    }
 
-    /* XO */
-    .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 310px; aspect-ratio: 1 / 1; }
-    .cell { background: #1e293b; border: 1px solid #334155; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; cursor: pointer; user-select: none; }
-    .cell.x { color: #38bdf8; } .cell.o { color: #f472b6; } .cell.win { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+    /* ANIMATED LIQUID AURORA BACKDROP */
+    .liquid-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.48; will-change: transform; }
+    .blob-1 { width: 320px; height: 320px; background: radial-gradient(circle, #0ea5e9, transparent 70%); top: -80px; left: -60px; animation: float1 14s ease-in-out infinite alternate; }
+    .blob-2 { width: 360px; height: 360px; background: radial-gradient(circle, #7c3aed, transparent 70%); bottom: -100px; right: -80px; animation: float2 17s ease-in-out infinite alternate; }
+    .blob-3 { width: 240px; height: 240px; background: radial-gradient(circle, #06b6d4, transparent 70%); top: 42%; left: 55%; opacity: 0.28; animation: float3 12s ease-in-out infinite alternate; }
+    @keyframes float1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(55px, 65px) scale(1.18); } }
+    @keyframes float2 { 0% { transform: translate(0, 0) scale(1.05); } 100% { transform: translate(-60px, -55px) scale(0.92); } }
+    @keyframes float3 { 0% { transform: translate(-20px, 10px) scale(0.95); } 100% { transform: translate(-70px, -45px) scale(1.15); } }
 
-    /* RPS */
-    .rps-arena { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 26px; width: 100%; }
-    .rps-box { width: 104px; height: 104px; background: #1e293b; border: 1px solid #334155; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-    .rps-emoji { font-size: 42px; } .rps-label { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; } .rps-vs { font-size: 18px; font-weight: 800; color: #38bdf8; }
-    .rps-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 320px; }
-    .rps-btn { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 16px 8px; font-size: 30px; cursor: pointer; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .rps-btn span { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft), var(--glass-shine);
+    }
 
-    /* MEMORY */
-    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 320px; }
-    .mem-card { aspect-ratio: 1 / 1; background: #1e293b; border: 1px solid #334155; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; user-select: none; }
-    .mem-card.hidden-face { color: #475569; font-size: 20px; font-weight: 800; }
-    .mem-card.flipped { background: #0f2942; border-color: #38bdf8; }
-    .mem-card.matched { background: #14532d; border-color: #22c55e; pointer-events: none; }
+    /* GAME SCREEN */
+    #game-screen {
+      position: relative; z-index: 1; display: flex; flex-direction: column;
+      height: 100%; width: 100%; max-width: 460px; margin: 0 auto; padding: 16px 0 20px;
+    }
 
-    /* DICE */
-    .dice-stage { display: flex; gap: 18px; margin-bottom: 14px; }
-    .die { width: 78px; height: 78px; background: #1e293b; border: 2px solid #334155; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: #38bdf8; }
-    .dice-sum { font-size: 14px; color: #cbd5e1; margin-bottom: 24px; font-weight: 600; }
-    .dice-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 300px; }
-    .dice-btn { padding: 15px 10px; border-radius: 14px; border: none; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; }
-    .dice-btn.low { background: #6366f1; } .dice-btn.high { background: #ec4899; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 0 16px 6px; padding: 10px 16px; border-radius: 22px;
+    }
 
-    #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px); background: #1e293b; color: #fbbf24; border: 1px solid #475569; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; transition: all 0.25s ease; z-index: 999; pointer-events: none; white-space: nowrap; }
+    #hub-title {
+      font-size: 19px; font-weight: 800; letter-spacing: -0.3px;
+      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 60%, #c4b5fd 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    #coin-trigger {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(245, 158, 11, 0.16);
+      color: #fde68a; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      transition: transform 0.2s var(--spring);
+    }
+    #coin-trigger:active { transform: scale(0.92); }
+
+    /* SCORE PILL */
+    .score-pill {
+      display: flex; align-items: center; gap: 14px;
+      padding: 6px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.4px; color: var(--muted);
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .score-pill b { color: #fff; font-variant-numeric: tabular-nums; }
+    .score-pill .sc-you b { color: #7dd3fc; }
+    .score-pill .sc-bot b { color: #fda4af; }
+
+    /* TRUE 1:1 SWIPE VIEWPORT */
+    .games-viewport { flex: 1; width: 100%; overflow: hidden; touch-action: pan-y; position: relative; display: flex; align-items: stretch; }
+    .games-track { display: flex; width: 100%; height: 100%; will-change: transform; transition: transform 0.42s var(--spring); }
+    .games-track.dragging { transition: none; }
+    .game-panel { flex: 0 0 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 8px 16px; }
+
+    /* REAL iOS CAMERA SLIDING MODE WHEEL */
+    .camera-dial-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 16px 0; touch-action: none; }
+    .dial-dot { width: 5px; height: 5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 10px #facc15; }
+    .camera-dial-viewport { position: relative; width: 100%; max-width: 310px; height: 44px; border-radius: 999px; overflow: hidden; cursor: grab; }
+    .camera-dial-viewport:active { cursor: grabbing; }
+    .camera-dial-mask { position: relative; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+    .dial-track { position: absolute; top: 0; left: 50%; height: 100%; display: flex; align-items: center; will-change: transform; transition: transform 0.42s var(--spring); }
+    .dial-track.dragging { transition: none; }
+    .dial-item { flex: 0 0 84px; width: 84px; background: transparent; border: none; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; text-align: center; padding: 8px 0; cursor: pointer; transition: color 0.25s, transform 0.25s var(--spring), text-shadow 0.25s; transform: scale(0.9); }
+    .dial-item.active { color: #fde047; text-shadow: 0 0 14px rgba(250, 204, 21, 0.65); transform: scale(1.08); }
+
+    .status-text {
+      font-size: 14px; font-weight: 600; color: #f1f5f9; min-height: 24px; text-align: center;
+      padding: 8px 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.22); transition: all 0.25s;
+    }
+    .status-text.win-badge { border-color: rgba(52, 211, 153, 0.6); color: #6ee7b7; background: rgba(16, 185, 129, 0.15); }
+    .status-text.lose-badge { border-color: rgba(251, 113, 133, 0.6); color: #fda4af; background: rgba(244, 63, 94, 0.15); }
+
+    .action-btn {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(129, 140, 248, 0.85));
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); padding: 11px 26px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 24px rgba(56, 189, 248, 0.28);
+      transition: transform 0.2s var(--spring);
+    }
+    .action-btn:active { transform: scale(0.93); }
+
+    /* ===== 1. XO CLASSIC (ANIMATED NEON SVG) ===== */
+    .xo-board { display: grid; grid-template-columns: repeat(3, 90px); gap: 11px; padding: 15px; border-radius: 30px; }
+    .cell {
+      width: 90px; height: 90px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      border-radius: 22px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.2s var(--spring), background 0.25s, border-color 0.25s;
+    }
+    .cell:active { transform: scale(0.91); }
+    .cell svg { width: 46px; height: 46px; overflow: visible; }
+    .cell .svg-x line {
+      stroke: #38bdf8; stroke-width: 7; stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+      stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawStroke 0.24s var(--spring) forwards;
+    }
+    .cell .svg-x line:nth-child(2) { animation-delay: 0.08s; }
+    .cell .svg-o circle {
+      stroke: #fb7185; stroke-width: 7; fill: none; stroke-linecap: round;
+      filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.8));
+      stroke-dasharray: 160; stroke-dashoffset: 160; animation: drawStroke 0.3s var(--spring) forwards;
+    }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+    .cell.win {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(129, 140, 248, 0.18));
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.5), 0 0 24px rgba(56, 189, 248, 0.4);
+      animation: winPulse 0.7s ease;
+    }
+    @keyframes winPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+
+    /* ===== 2. RPS (SHAKE & GLOW ARENA) ===== */
+    .rps-arena {
+      display: flex; align-items: center; justify-content: center; gap: 26px;
+      padding: 26px 36px; border-radius: 30px; transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .rps-arena.arena-win { border-color: rgba(52, 211, 153, 0.7); box-shadow: 0 0 32px rgba(16, 185, 129, 0.28), var(--glass-shine); }
+    .rps-arena.arena-lose { border-color: rgba(251, 113, 133, 0.7); box-shadow: 0 0 32px rgba(244, 63, 94, 0.25), var(--glass-shine); }
+    .rps-hand { font-size: 54px; display: inline-block; transition: transform 0.2s; }
+    .rps-hand.shaking { animation: rpsShake 0.36s ease-in-out infinite; }
+    @keyframes rpsShake { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-10px) rotate(-10deg)} }
+    .rps-vs { font-size: 12px; font-weight: 800; color: #bae6fd; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.28); padding: 6px 11px; border-radius: 999px; }
+    .rps-controls { display: flex; gap: 14px; }
+    .rps-btn {
+      width: 78px; height: 78px; border-radius: 24px; font-size: 30px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      transition: transform 0.22s var(--spring), border-color 0.2s;
+    }
+    .rps-btn span { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .rps-btn:active { transform: scale(0.88); border-color: var(--accent); }
+
+    /* ===== 3. MEMORY MATCH (TRUE 3D FLIP CARDS) ===== */
+    #memory-grid { display: grid; grid-template-columns: repeat(4, 72px); gap: 10px; padding: 14px; border-radius: 28px; perspective: 800px; }
+    .mem-card {
+      width: 72px; height: 72px; position: relative; cursor: pointer;
+      transform-style: preserve-3d; transition: transform 0.45s var(--spring);
+    }
+    .mem-card.flipped, .mem-card.matched { transform: rotateY(180deg); }
+    .mem-face {
+      position: absolute; inset: 0; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    .mem-back {
+      background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.28);
+      color: rgba(125, 211, 252, 0.45); font-size: 20px; font-weight: 800;
+    }
+    .mem-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18));
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+      font-size: 28px;
+    }
+    .mem-card.matched .mem-front {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(52, 211, 153, 0.14));
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+
+    /* ===== 4. LUCKY 7 DICE (REALISTIC 3D PIPS) ===== */
+    .dice-box { display: flex; gap: 22px; perspective: 600px; }
+    .die {
+      width: 92px; height: 92px; border-radius: 24px; padding: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 8px rgba(0,0,0,0.35), 0 14px 28px rgba(0,0,0,0.4);
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      place-items: center; transition: transform 0.2s;
+    }
+    .die.rolling { animation: dieTumble 0.22s linear infinite; }
+    @keyframes dieTumble {
+      0% { transform: rotate(0deg) scale(1.04); }
+      25% { transform: rotate(12deg) translateY(-4px) scale(0.96); }
+      50% { transform: rotate(-10deg) translateY(2px) scale(1.05); }
+      75% { transform: rotate(8deg) translateY(-3px) scale(0.98); }
+      100% { transform: rotate(0deg) scale(1.04); }
+    }
+    .pip {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8), inset 0 -2px 3px rgba(0,0,0,0.35);
+      opacity: 0; transform: scale(0.4); transition: all 0.12s;
+    }
+    .pip.on { opacity: 1; transform: scale(1); }
+    .dice-btns { display: flex; gap: 12px; }
+    .dice-choice-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 10px 22px; min-width: 126px;
+    }
+    .dice-choice-btn small { font-size: 10px; opacity: 0.8; font-weight: 600; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: rgba(15, 23, 42, 0.72); color: #fff; padding: 11px 22px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255,255,255,0.28);
+      opacity: 0; transition: all 0.32s var(--spring); pointer-events: none; z-index: 999;
+    }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* PIN MODAL */
-    #pin-modal { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
-    #pin-modal.active { display: flex; }
-    .pin-box { background: #1e293b; border: 1px solid #334155; border-radius: 22px; padding: 24px 20px; width: 100%; max-width: 310px; text-align: center; }
-    .pin-box h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
-    .pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; }
-    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #64748b; }
-    .pin-dot.filled { background: #38bdf8; border-color: #38bdf8; }
-    .pin-dots.shake { animation: shake 0.3s ease; }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .key-btn { background: #334155; color: #f8fafc; border: none; border-radius: 12px; height: 52px; font-size: 20px; font-weight: 600; cursor: pointer; }
-    .key-btn.red { background: #ef4444; font-size: 15px; }
+    /* LIQUID PIN MODAL */
+    #pin-modal {
+      position: fixed; inset: 0; background: rgba(5, 6, 11, 0.62);
+      backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%);
+      display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
+    }
+    #pin-modal.active { display: flex; animation: liquidIn 0.26s var(--spring); }
+    @keyframes liquidIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .pin-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px; }
+    #pin-dots { display: flex; gap: 18px; margin-bottom: 38px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.04); transition: all 0.2s var(--spring); }
+    .pin-dot.filled { background: #fff; border-color: #fff; box-shadow: 0 0 14px rgba(125, 211, 252, 0.9); transform: scale(1.18); }
+    #pin-dots.shake { animation: shake 0.3s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+    .keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 16px; }
+    .key-btn {
+      width: 76px; height: 76px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.32), 0 8px 20px rgba(0,0,0,0.3);
+      color: #fff; font-size: 24px; font-weight: 600; cursor: pointer;
+      transition: transform 0.16s var(--spring), background 0.16s;
+    }
+    .key-btn:active { background: rgba(255, 255, 255, 0.28); transform: scale(0.9); }
 
-    /* PRIVATE ROOM */
-    #chat-screen { display: none; flex-direction: column; height: 100dvh; background: #0b1120; }
-    #chat-screen.active { display: flex; }
-    .chat-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #1e293b; border-bottom: 1px solid #334155; }
-    .chat-user { display: flex; align-items: center; gap: 10px; }
-    .avatar-wrap { position: relative; }
-    .avatar { width: 38px; height: 38px; border-radius: 50%; background: #0ea5e9; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    /* GREEN / RED CONNECTION LIGHT */
-    #conn-dot { position: absolute; bottom: 0; right: 0; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; border: 2px solid #1e293b; transition: background 0.3s ease; }
-    #conn-dot.online { background: #22c55e; }
-    .chat-title { font-size: 16px; font-weight: 700; }
-    .chat-sub { font-size: 12px; color: #38bdf8; cursor: pointer; }
-    .chat-sub.typing { color: #4ade80; font-weight: 600; }
-    .chat-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn { background: #334155; border: none; color: #cbd5e1; width: 36px; height: 36px; border-radius: 10px; font-size: 16px; cursor: pointer; }
-    .lock-btn { background: #334155; border: 1px solid #475569; color: #fbbf24; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    #messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .msg-wrap { display: flex; flex-direction: column; max-width: 78%; }
+    /* CHAT SCREEN */
+    #chat-screen {
+      position: relative; z-index: 2; display: none; flex-direction: column;
+      height: 100%; width: 100%; max-width: 480px; margin: 0 auto; padding: 12px 12px 14px; gap: 10px;
+      user-select: text;
+    }
+    #chat-screen.active { display: flex; animation: liquidIn 0.3s var(--spring); }
+    .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 24px; z-index: 10; }
+    .chat-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .chat-title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+    #conn-dot { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; transition: 0.3s; }
+    #conn-dot.online { background: #34d399; box-shadow: 0 0 12px #34d399; }
+    #user-label { font-size: 12px; color: var(--muted); cursor: pointer; }
+    #user-label.typing { color: #7dd3fc; font-weight: 600; }
+    .chat-actions { display: flex; gap: 6px; }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25); padding: 8px 11px; border-radius: 14px;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.18s var(--spring);
+    }
+    .hdr-btn:active { transform: scale(0.91); }
+
+    #messages { flex: 1; overflow-y: auto; padding: 8px 4px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+    #messages::-webkit-scrollbar { width: 0; }
+    .msg-wrap { display: flex; flex-direction: column; max-width: 82%; animation: msgPop 0.24s var(--spring); }
+    @keyframes msgPop { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .msg-wrap.me { align-self: flex-end; align-items: flex-end; }
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
-    .msg { padding: 10px 13px; border-radius: 16px; font-size: 15px; line-height: 1.4; word-wrap: break-word; cursor: pointer; user-select: none; }
-    .msg-wrap.me .msg { background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
-    .msg-wrap.other .msg { background: #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px; }
-    .msg-meta { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: right; }
-    .del-single-btn { display: none; margin-top: 4px; background: #ef4444; color: #fff; border: none; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .msg-wrap.show-del .del-single-btn { display: inline-block; }
-    .chat-input-bar { display: flex; gap: 10px; padding: 10px 12px 16px; background: #0f172a; border-top: 1px solid #1e293b; }
-    #msg-input { flex: 1; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 11px 16px; color: #fff; font-size: 15px; outline: none; }
-    #send-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: #2563eb; color: #fff; font-size: 18px; cursor: pointer; }
+    .msg {
+      padding: 11px 16px; border-radius: 22px; font-size: 14.5px; line-height: 1.45; word-break: break-word; cursor: pointer;
+      backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+    }
+    .msg-wrap.me .msg {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), rgba(124, 58, 237, 0.65));
+      border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), 0 8px 20px rgba(56, 189, 248, 0.18);
+      color: #fff; border-bottom-right-radius: 6px;
+    }
+    .msg-wrap.other .msg {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
+      color: #f8fafc; border-bottom-left-radius: 6px;
+    }
+    .msg-meta { font-size: 10px; opacity: 0.72; margin-top: 4px; text-align: right; }
+    .del-single-btn {
+      display: none; margin-top: 6px; background: rgba(239, 68, 68, 0.18); color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.35); backdrop-filter: blur(12px);
+      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .msg-wrap.show-del .del-single-btn { display: inline-block; animation: liquidIn 0.2s var(--spring); }
+
+    .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; }
+    #msg-input { flex: 1; background: transparent; border: none; color: #fff; padding: 8px 4px; font-size: 14.5px; outline: none; }
+    #msg-input::placeholder { color: rgba(226, 232, 240, 0.45); }
+    #send-btn {
+      background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 6px 16px rgba(56, 189, 248, 0.32); transition: transform 0.18s var(--spring);
+    }
+    #send-btn:active { transform: scale(0.92); }
+    #mic-btn {
+      background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.28); border-radius: 50%; width: 40px; height: 40px;
+      font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.22s var(--spring);
+    }
+    #mic-btn:active { transform: scale(0.9); }
+    #mic-btn.recording { background: var(--danger); border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 0 20px rgba(255, 59, 92, 0.8); animation: pulseMic 1s infinite; }
+    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    .voice-msg { width: 210px; height: 36px; margin-top: 2px; border-radius: 20px; }
   </style>
 </head>
 <body>
+
+  <div class="liquid-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- GAME SCREEN -->
   <div id="game-screen">
-    <div class="game-header">
-      <div class="game-title" id="hub-title">XO Classic</div>
-      <div class="coin-pill" id="coin-trigger">
-        <span class="coin-dot"></span>
-        <span id="coin-count">100</span>
+    <div class="top-bar glass">
+      <div id="hub-title">XO Classic</div>
+      <div id="coin-trigger">🪙 <span id="coin-count">100</span></div>
+    </div>
+
+    <!-- 1:1 SWIPEABLE GAMES VIEWPORT -->
+    <div class="games-viewport" id="games-viewport">
+      <div class="games-track" id="games-track">
+        <!-- 1. XO CLASSIC -->
+        <div class="game-panel" data-title="XO Classic">
+          <div class="score-pill">
+            <span class="sc-you">YOU <b id="xo-sc-you">0</b></span>
+            <span>•</span>
+            <span class="sc-bot">BOT <b id="xo-sc-bot">0</b></span>
+          </div>
+          <div id="xo-status" class="status-text">Your Turn (X)</div>
+          <div class="xo-board glass">
+            <div class="cell" data-index="0"></div><div class="cell" data-index="1"></div><div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div><div class="cell" data-index="4"></div><div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div><div class="cell" data-index="7"></div><div class="cell" data-index="8"></div>
+          </div>
+          <button id="xo-reset" class="action-btn">New Round</button>
+        </div>
+
+        <!-- 2. RPS -->
+        <div class="game-panel" data-title="Rock Paper">
+          <div class="score-pill">
+            <span class="sc-you">YOU <b id="rps-sc-you">0</b></span>
+            <span>•</span>
+            <span class="sc-bot">BOT <b id="rps-sc-bot">0</b></span>
+          </div>
+          <div id="rps-status" class="status-text">Choose your move</div>
+          <div class="rps-arena glass" id="rps-arena">
+            <span id="rps-you" class="rps-hand">✊</span>
+            <span class="rps-vs">VS</span>
+            <span id="rps-bot" class="rps-hand">🤖</span>
+          </div>
+          <div class="rps-controls">
+            <button class="rps-btn glass" data-move="rock">✊<span>Rock</span></button>
+            <button class="rps-btn glass" data-move="paper">✋<span>Paper</span></button>
+            <button class="rps-btn glass" data-move="scissors">✌️<span>Scissors</span></button>
+          </div>
+        </div>
+
+        <!-- 3. MEMORY MATCH -->
+        <div class="game-panel" data-title="Memory Match">
+          <div id="mem-status" class="status-text">Moves left: 14</div>
+          <div id="memory-grid" class="glass"></div>
+          <button id="mem-reset" class="action-btn">Shuffle Board</button>
+        </div>
+
+        <!-- 4. LUCKY 7 DICE -->
+        <div class="game-panel" data-title="Lucky 7 Dice">
+          <div id="dice-status" class="status-text">Predict Under 7 or Over 7</div>
+          <div class="dice-box">
+            <div id="die-1" class="die"></div>
+            <div id="die-2" class="die"></div>
+          </div>
+          <div id="dice-sum" class="status-text">Total: 7</div>
+          <div class="dice-btns">
+            <button id="btn-under" class="action-btn dice-choice-btn">Under 7<small>2 – 6 (+2 🪙)</small></button>
+            <button id="btn-over" class="action-btn dice-choice-btn">Over 7<small>8 – 12 (+2 🪙)</small></button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="game-tabs">
-      <button class="tab-btn active" data-game="xo" data-title="XO Classic">XO</button>
-      <button class="tab-btn" data-game="rps" data-title="Rock Paper Scissors">RPS</button>
-      <button class="tab-btn" data-game="memory" data-title="Memory Match">Memory</button>
-      <button class="tab-btn" data-game="dice" data-title="High-Low Dice">Dice</button>
-    </div>
-
-    <div class="game-panel active" id="panel-xo">
-      <div class="status-text" id="xo-status">Your Turn (X)</div>
-      <div class="board" id="board">
-        <div class="cell" data-index="0"></div><div class="cell" data-index="1"></div><div class="cell" data-index="2"></div>
-        <div class="cell" data-index="3"></div><div class="cell" data-index="4"></div><div class="cell" data-index="5"></div>
-        <div class="cell" data-index="6"></div><div class="cell" data-index="7"></div><div class="cell" data-index="8"></div>
-      </div>
-      <button class="action-btn" id="xo-reset">New Match</button>
-    </div>
-
-    <div class="game-panel" id="panel-rps">
-      <div class="status-text" id="rps-status">Pick your move!</div>
-      <div class="rps-arena">
-        <div class="rps-box"><div class="rps-emoji" id="rps-you">❔</div><div class="rps-label">You</div></div>
-        <div class="rps-vs">VS</div>
-        <div class="rps-box"><div class="rps-emoji" id="rps-bot">🤖</div><div class="rps-label">Bot</div></div>
-      </div>
-      <div class="rps-choices">
-        <button class="rps-btn" data-move="rock">🪨<span>Rock</span></button>
-        <button class="rps-btn" data-move="paper">📄<span>Paper</span></button>
-        <button class="rps-btn" data-move="scissors">✂️<span>Scissors</span></button>
-      </div>
-    </div>
-
-    <div class="game-panel" id="panel-memory">
-      <div class="status-text" id="mem-status">Moves left: 14</div>
-      <div class="memory-grid" id="memory-grid"></div>
-      <button class="action-btn" id="mem-reset">Restart</button>
-    </div>
-
-    <div class="game-panel" id="panel-dice">
-      <div class="status-text" id="dice-status">Guess sum: Under 7 or Over 7</div>
-      <div class="dice-stage">
-        <div class="die" id="die-1">?</div>
-        <div class="die" id="die-2">?</div>
-      </div>
-      <div class="dice-sum" id="dice-sum">7 = Draw | Win +2 | Loss -1</div>
-      <div class="dice-controls">
-        <button class="dice-btn low" id="btn-under">⬇️ Under 7</button>
-        <button class="dice-btn high" id="btn-over">⬆️ Over 7</button>
+    <!-- REAL iOS CAMERA SLIDING MODE WHEEL -->
+    <div class="camera-dial-wrap" id="dial-area">
+      <div class="dial-dot"></div>
+      <div class="camera-dial-viewport glass">
+        <div class="camera-dial-mask">
+          <div class="dial-track" id="dial-track">
+            <button class="dial-item active" data-index="0">XO</button>
+            <button class="dial-item" data-index="1">RPS</button>
+            <button class="dial-item" data-index="2">MEMORY</button>
+            <button class="dial-item" data-index="3">DICE</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- PIN MODAL -->
   <div id="pin-modal">
-    <div class="pin-box">
-      <h3>Enter Code</h3>
-      <div class="pin-dots" id="pin-dots">
-        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-      </div>
-      <div class="keypad">
-        <button class="key-btn" data-key="1">1</button><button class="key-btn" data-key="2">2</button><button class="key-btn" data-key="3">3</button>
-        <button class="key-btn" data-key="4">4</button><button class="key-btn" data-key="5">5</button><button class="key-btn" data-key="6">6</button>
-        <button class="key-btn" data-key="7">7</button><button class="key-btn" data-key="8">8</button><button class="key-btn" data-key="9">9</button>
-        <button class="key-btn red" id="pin-exit">Exit</button><button class="key-btn" data-key="0">0</button><button class="key-btn red" id="pin-del">⌫</button>
-      </div>
+    <div class="pin-title">Enter Passcode</div>
+    <div id="pin-dots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="keypad">
+      <button class="key-btn" data-key="1">1</button><button class="key-btn" data-key="2">2</button><button class="key-btn" data-key="3">3</button>
+      <button class="key-btn" data-key="4">4</button><button class="key-btn" data-key="5">5</button><button class="key-btn" data-key="6">6</button>
+      <button class="key-btn" data-key="7">7</button><button class="key-btn" data-key="8">8</button><button class="key-btn" data-key="9">9</button>
+      <button class="key-btn" id="pin-exit">✕</button><button class="key-btn" data-key="0">0</button><button class="key-btn" id="pin-del">⌫</button>
     </div>
   </div>
 
+  <!-- CHAT SCREEN -->
   <div id="chat-screen">
-    <div class="chat-header">
-      <div class="chat-user">
-        <div class="avatar-wrap">
-          <div class="avatar">P</div>
-          <div id="conn-dot" title="Connection Status"></div>
-        </div>
-        <div>
-          <div class="chat-title">Private Room</div>
-          <div class="chat-sub" id="user-label">Online as: Me (tap to switch)</div>
-        </div>
+    <div class="chat-header glass">
+      <div class="chat-title-wrap">
+        <div class="chat-title-row"><span id="conn-dot"></span> Private Room</div>
+        <div id="user-label">Online as: Me (tap to switch)</div>
       </div>
       <div class="chat-actions">
-        <button class="icon-btn" id="clear-chat-btn" title="Clear All">🗑️</button>
-        <button class="lock-btn" id="lock-btn">🔒 Lock</button>
+        <button id="sound-toggle-btn" class="hdr-btn" title="Sound">🔊</button>
+        <button id="clear-chat-btn" class="hdr-btn">🗑️</button>
+        <button id="lock-btn" class="hdr-btn">🔒 Lock</button>
       </div>
     </div>
+
     <div id="messages"></div>
-    <div class="chat-input-bar">
-      <input type="text" id="msg-input" placeholder="Message..." autocomplete="off" />
-      <button id="send-btn">➤</button>
+
+    <div class="chat-input-bar glass">
+      <input id="msg-input" type="text" placeholder="Message..." autocomplete="off" />
+      <button id="mic-btn" type="button">🎤</button>
+      <button id="send-btn" type="button">Send</button>
     </div>
   </div>
 
   <div id="toast"></div>
-    <script>
+
+  <script>
     const SECRET_PIN = "9981";
     const firebaseConfig = {
       apiKey: "AIzaSyBhFCpOp-Y76UrqAl0o440wGFxfnVvm48w",
@@ -211,6 +493,98 @@
     };
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+
+    // iOS HAPTIC & PREMIUM GAME AUDIO ENGINE
+    let soundEnabled = localStorage.getItem("ios_sound") !== "off";
+    const soundToggleBtn = document.getElementById("sound-toggle-btn");
+    if (soundToggleBtn) soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playIosClick(type = "key") {
+      if (navigator.vibrate) {
+        if (type === "win") navigator.vibrate([15, 40, 25]);
+        else if (type === "lose") navigator.vibrate([30]);
+        else navigator.vibrate(type === "del" ? 12 : 7);
+      }
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === "win") {
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(freq, now + i * 0.06);
+          g.gain.setValueAtTime(0.08, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.24);
+        });
+        return;
+      }
+
+      if (type === "lose") {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(220, now);
+        o.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+        g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.22);
+        return;
+      }
+
+      if (type === "send") {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.045);
+        gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.06);
+        return;
+      }
+
+      const bufSize = Math.floor(ctx.sampleRate * 0.014);
+      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+      const noise = ctx.createBufferSource(); noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter(); filter.type = "bandpass";
+      filter.frequency.value = type === "del" ? 950 : type === "dice" ? 1500 : 2100;
+      filter.Q.value = 1.6;
+
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(type === "del" ? 0.22 : 0.16, now);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.014);
+      noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination);
+      noise.start(now);
+
+      const osc = ctx.createOscillator(), oGain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(type === "del" ? 420 : type === "flip" ? 640 : 880, now);
+      osc.frequency.exponentialRampToValueAtTime(type === "del" ? 140 : 260, now + 0.018);
+      oGain.gain.setValueAtTime(0.1, now); oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+      osc.connect(oGain); oGain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.022);
+    }
+
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem("ios_sound", soundEnabled ? "on" : "off");
+        soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
+        if (soundEnabled) playIosClick("key");
+      });
+    }
 
     // COINS
     let coins = parseInt(localStorage.getItem("xo_coins"), 10);
@@ -230,18 +604,108 @@
       coinCountEl.textContent = coins;
     }
 
-    // TABS
-    const tabBtns = document.querySelectorAll(".tab-btn"), panels = document.querySelectorAll(".game-panel"), hubTitle = document.getElementById("hub-title");
-    tabBtns.forEach(btn => btn.addEventListener("click", () => {
-      tabBtns.forEach(b => b.classList.remove("active")); panels.forEach(p => p.classList.remove("active"));
-      btn.classList.add("active"); document.getElementById(`panel-${btn.dataset.game}`).classList.add("active");
-      hubTitle.textContent = btn.dataset.title;
-    }));
+    // 1:1 iOS CAMERA SWIPE ENGINE
+    const viewport = document.getElementById("games-viewport");
+    const gamesTrack = document.getElementById("games-track");
+    const dialArea = document.getElementById("dial-area");
+    const dialTrack = document.getElementById("dial-track");
+    const panels = document.querySelectorAll(".game-panel");
+    const dialItems = document.querySelectorAll(".dial-item");
+    const hubTitle = document.getElementById("hub-title");
 
-    // XO CLASSIC
+    const TOTAL_GAMES = panels.length;
+    const DIAL_ITEM_W = 84;
+    let activeIdx = 0;
+
+    function applyTransforms(gameOffsetPx = 0, dialOffsetPx = 0) {
+      const vw = viewport.clientWidth || 1;
+      gamesTrack.style.transform = `translate3d(${-activeIdx * vw + gameOffsetPx}px, 0, 0)`;
+      dialTrack.style.transform = `translate3d(${-(activeIdx * DIAL_ITEM_W + DIAL_ITEM_W / 2) + dialOffsetPx}px, 0, 0)`;
+    }
+
+    function goToGame(idx, vibrate = true) {
+      const clamped = Math.max(0, Math.min(TOTAL_GAMES - 1, idx));
+      const changed = clamped !== activeIdx;
+      activeIdx = clamped;
+      gamesTrack.classList.remove("dragging");
+      dialTrack.classList.remove("dragging");
+      applyTransforms(0, 0);
+      dialItems.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+      hubTitle.textContent = panels[activeIdx].dataset.title;
+      if (changed && vibrate && navigator.vibrate) navigator.vibrate(10);
+    }
+
+    goToGame(0, false);
+    window.addEventListener("resize", () => applyTransforms(0, 0));
+
+    let blockClick = false;
+    document.addEventListener("click", e => {
+      if (blockClick) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+
+    function attachSwipe(el, isDial) {
+      let startX = 0, startY = 0, startTime = 0, lastDx = 0;
+      let pointerActive = false, horizontalLocked = false;
+
+      el.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        pointerActive = true; horizontalLocked = false;
+        startX = e.clientX; startY = e.clientY; startTime = Date.now(); lastDx = 0;
+      });
+
+      window.addEventListener("pointermove", e => {
+        if (!pointerActive) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (!horizontalLocked) {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            horizontalLocked = true;
+            gamesTrack.classList.add("dragging"); dialTrack.classList.add("dragging");
+          } else if (Math.abs(dy) > 14) { pointerActive = false; return; }
+          else return;
+        }
+        lastDx = dx;
+        const vw = viewport.clientWidth || 1;
+        let resistDx = dx;
+        if ((activeIdx === 0 && dx > 0) || (activeIdx === TOTAL_GAMES - 1 && dx < 0)) resistDx = dx * 0.28;
+        if (isDial) applyTransforms((resistDx / DIAL_ITEM_W) * vw, resistDx);
+        else applyTransforms(resistDx, (resistDx / vw) * DIAL_ITEM_W);
+      });
+
+      function endDrag() {
+        if (!pointerActive) return;
+        pointerActive = false;
+        if (!horizontalLocked) return;
+        blockClick = true; setTimeout(() => { blockClick = false; }, 60);
+        const dt = Math.max(1, Date.now() - startTime);
+        const velocity = Math.abs(lastDx) / dt;
+        const threshold = isDial ? 28 : 48;
+        let targetIdx = activeIdx;
+        if (Math.abs(lastDx) > threshold || velocity > 0.35) {
+          if (isDial) {
+            const steps = Math.max(1, Math.round(Math.abs(lastDx) / DIAL_ITEM_W));
+            targetIdx = lastDx < 0 ? activeIdx + steps : activeIdx - steps;
+          } else {
+            targetIdx = lastDx < 0 ? activeIdx + 1 : activeIdx - 1;
+          }
+        }
+        goToGame(targetIdx, true);
+      }
+
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+    }
+
+    attachSwipe(viewport, false);
+    attachSwipe(dialArea, true);
+    dialItems.forEach(item => item.addEventListener("click", () => goToGame(parseInt(item.dataset.index, 10), true)));
+
+    // ===== 1. XO CLASSIC (ANIMATED SVG + SCOREBOARD) =====
+    const SVG_X = `<svg class="svg-x" viewBox="0 0 50 50"><line x1="10" y1="10" x2="40" y2="40"/><line x1="40" y1="10" x2="10" y2="40"/></svg>`;
+    const SVG_O = `<svg class="svg-o" viewBox="0 0 50 50"><circle cx="25" cy="25" r="17"/></svg>`;
     const cells = document.querySelectorAll(".cell"), xoStatus = document.getElementById("xo-status");
+    const xoScYouEl = document.getElementById("xo-sc-you"), xoScBotEl = document.getElementById("xo-sc-bot");
     const winPatterns = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    let board = Array(9).fill(""), xoActive = true, isPlayerTurn = true, botTimer = null;
+    let board = Array(9).fill(""), xoActive = true, isPlayerTurn = true, botTimer = null, xoYou = 0, xoBot = 0;
 
     const checkWin = p => winPatterns.find(pat => pat.every(i => board[i] === p)) || null;
     const findBest = p => {
@@ -263,124 +727,201 @@
         const corners = [0,2,6,8].filter(i => board[i] === "");
         m = (corners.length && Math.random() < 0.7) ? corners[Math.floor(Math.random()*corners.length)] : empty[Math.floor(Math.random()*empty.length)];
       }
-      board[m] = "O"; cells[m].textContent = "O"; cells[m].classList.add("o");
+      board[m] = "O"; cells[m].innerHTML = SVG_O; playIosClick("flip");
       const oWin = checkWin("O");
-      if (oWin) { xoActive = false; oWin.forEach(i => cells[i].classList.add("win")); xoStatus.textContent = "Bot Wins! (-1 Coin)"; updateCoins(-1); return; }
+      if (oWin) {
+        xoActive = false; xoBot++; xoScBotEl.textContent = xoBot;
+        oWin.forEach(i => cells[i].classList.add("win"));
+        xoStatus.textContent = "Bot Wins! (-1 Coin)"; xoStatus.className = "status-text lose-badge";
+        playIosClick("lose"); updateCoins(-1); return;
+      }
       if (!board.includes("")) { xoActive = false; xoStatus.textContent = "It's a Draw!"; return; }
       isPlayerTurn = true; xoStatus.textContent = "Your Turn (X)";
     }
 
     cells.forEach(cell => cell.addEventListener("click", e => {
-      const idx = parseInt(e.target.dataset.index, 10);
+      const idx = parseInt(cell.dataset.index, 10);
       if (!xoActive || !isPlayerTurn || board[idx] !== "") return;
-      board[idx] = "X"; cells[idx].textContent = "X"; cells[idx].classList.add("x"); isPlayerTurn = false;
+      board[idx] = "X"; cell.innerHTML = SVG_X; isPlayerTurn = false; playIosClick("key");
       const xWin = checkWin("X");
-      if (xWin) { xoActive = false; xWin.forEach(i => cells[i].classList.add("win")); xoStatus.textContent = "You Win! (+2 Coins)"; updateCoins(2); return; }
+      if (xWin) {
+        xoActive = false; xoYou++; xoScYouEl.textContent = xoYou;
+        xWin.forEach(i => cells[i].classList.add("win"));
+        xoStatus.textContent = "You Win! (+2 Coins)"; xoStatus.className = "status-text win-badge";
+        playIosClick("win"); updateCoins(2); return;
+      }
       if (!board.includes("")) { xoActive = false; xoStatus.textContent = "It's a Draw!"; return; }
-      xoStatus.textContent = "Bot's Turn (O)..."; botTimer = setTimeout(botMove, 450);
+      xoStatus.textContent = "Bot thinking..."; botTimer = setTimeout(botMove, 450);
     }));
 
     document.getElementById("xo-reset").addEventListener("click", () => {
       clearTimeout(botTimer); board = Array(9).fill(""); xoActive = true; isPlayerTurn = true;
-      xoStatus.textContent = "Your Turn (X)"; cells.forEach(c => { c.textContent = ""; c.className = "cell"; });
+      xoStatus.textContent = "Your Turn (X)"; xoStatus.className = "status-text";
+      cells.forEach(c => { c.innerHTML = ""; c.className = "cell"; });
+      playIosClick("key");
     });
 
-    // RPS
-    const rpsMap = { rock: "🪨", paper: "📄", scissors: "✂️" }, rpsKeys = ["rock","paper","scissors"];
-    let rpsLock = false;
+    // ===== 2. RPS (SHAKE ANIMATION + ARENA GLOW) =====
+    const rpsMap = { rock: "✊", paper: "✋", scissors: "✌️" }, rpsKeys = ["rock","paper","scissors"];
+    const rpsYouEl = document.getElementById("rps-you"), rpsBotEl = document.getElementById("rps-bot");
+    const rpsArena = document.getElementById("rps-arena"), rpsStatus = document.getElementById("rps-status");
+    const rpsScYouEl = document.getElementById("rps-sc-you"), rpsScBotEl = document.getElementById("rps-sc-bot");
+    let rpsLock = false, rpsYou = 0, rpsBot = 0;
+
     document.querySelectorAll(".rps-btn").forEach(btn => btn.addEventListener("click", () => {
       if (rpsLock) return; rpsLock = true;
+      playIosClick("key");
       const p = btn.dataset.move, b = rpsKeys[Math.floor(Math.random()*3)];
-      document.getElementById("rps-you").textContent = rpsMap[p]; document.getElementById("rps-bot").textContent = "⏳";
-      document.getElementById("rps-status").textContent = "Bot choosing...";
+      rpsArena.className = "rps-arena glass";
+      rpsStatus.className = "status-text";
+      rpsStatus.textContent = "Rock... Paper... Scissors!";
+      rpsYouEl.textContent = "✊"; rpsBotEl.textContent = "✊";
+      rpsYouEl.classList.add("shaking"); rpsBotEl.classList.add("shaking");
+
       setTimeout(() => {
-        document.getElementById("rps-bot").textContent = rpsMap[b];
-        if (p === b) document.getElementById("rps-status").textContent = "Draw! (0 Coins)";
-        else if ((p==="rock"&&b==="scissors")||(p==="paper"&&b==="rock")||(p==="scissors"&&b==="paper")) { document.getElementById("rps-status").textContent = "You Win! (+2 Coins)"; updateCoins(2); }
-        else { document.getElementById("rps-status").textContent = "Bot Wins! (-1 Coin)"; updateCoins(-1); }
+        rpsYouEl.classList.remove("shaking"); rpsBotEl.classList.remove("shaking");
+        rpsYouEl.textContent = rpsMap[p]; rpsBotEl.textContent = rpsMap[b];
+        if (p === b) {
+          rpsStatus.textContent = "Draw! (0 Coins)";
+          playIosClick("flip");
+        } else if ((p==="rock"&&b==="scissors")||(p==="paper"&&b==="rock")||(p==="scissors"&&b==="paper")) {
+          rpsYou++; rpsScYouEl.textContent = rpsYou;
+          rpsStatus.textContent = "You Win! (+2 Coins)"; rpsStatus.className = "status-text win-badge";
+          rpsArena.classList.add("arena-win"); playIosClick("win"); updateCoins(2);
+        } else {
+          rpsBot++; rpsScBotEl.textContent = rpsBot;
+          rpsStatus.textContent = "Bot Wins! (-1 Coin)"; rpsStatus.className = "status-text lose-badge";
+          rpsArena.classList.add("arena-lose"); playIosClick("lose"); updateCoins(-1);
+        }
         rpsLock = false;
-      }, 320);
+      }, 480);
     }));
 
-    // MEMORY
-    const memGrid = document.getElementById("memory-grid"), memStatus = document.getElementById("mem-status"), memEmojis = ["🔥","⚡","💎","🎯","🌙","🍀"];
+    // ===== 3. MEMORY MATCH (3D FLIP CARDS) =====
+    const memGrid = document.getElementById("memory-grid"), memStatus = document.getElementById("mem-status");
+    const memEmojis = ["🔥","⚡","💎","🎯","🌙","🍀"];
     let memFlipped = [], memLock = false, memMoves = 14, memMatched = 0;
+
     function initMemory() {
       const deck = [...memEmojis, ...memEmojis].sort(() => Math.random() - 0.5);
       memGrid.innerHTML = ""; memFlipped = []; memLock = false; memMoves = 14; memMatched = 0;
-      memStatus.textContent = `Moves left: ${memMoves}`;
+      memStatus.textContent = `Moves left: ${memMoves}`; memStatus.className = "status-text";
       deck.forEach(emoji => {
-        const card = document.createElement("div"); card.className = "mem-card hidden-face"; card.dataset.emoji = emoji; card.textContent = "?";
+        const card = document.createElement("div");
+        card.className = "mem-card"; card.dataset.emoji = emoji;
+        card.innerHTML = `<div class="mem-face mem-back">✦</div><div class="mem-face mem-front">${emoji}</div>`;
         card.addEventListener("click", () => {
           if (memLock || card.classList.contains("flipped") || card.classList.contains("matched") || memMoves <= 0) return;
-          card.classList.remove("hidden-face"); card.classList.add("flipped"); card.textContent = card.dataset.emoji; memFlipped.push(card);
+          playIosClick("flip");
+          card.classList.add("flipped"); memFlipped.push(card);
           if (memFlipped.length === 2) {
             memLock = true; memMoves--; const [c1, c2] = memFlipped;
             if (c1.dataset.emoji === c2.dataset.emoji) {
               c1.classList.add("matched"); c2.classList.add("matched"); memMatched++; memFlipped = []; memLock = false;
-              if (memMatched === memEmojis.length) { memStatus.textContent = "All Matched! (+2 Coins)"; updateCoins(2); }
-              else if (memMoves === 0) { memStatus.textContent = "Out of Moves! (-1 Coin)"; updateCoins(-1); }
-              else memStatus.textContent = `Moves left: ${memMoves}`;
+              if (memMatched === memEmojis.length) {
+                memStatus.textContent = "All Matched! (+2 Coins)"; memStatus.className = "status-text win-badge";
+                playIosClick("win"); updateCoins(2);
+              } else if (memMoves === 0) {
+                memStatus.textContent = "Out of Moves! (-1 Coin)"; memStatus.className = "status-text lose-badge";
+                playIosClick("lose"); updateCoins(-1);
+              } else { playIosClick("send"); memStatus.textContent = `Moves left: ${memMoves}`; }
             } else {
               memStatus.textContent = `Moves left: ${memMoves}`;
               setTimeout(() => {
-                [c1,c2].forEach(c => { c.classList.remove("flipped"); c.classList.add("hidden-face"); c.textContent = "?"; });
+                c1.classList.remove("flipped"); c2.classList.remove("flipped");
                 memFlipped = []; memLock = false;
-                if (memMoves === 0) { memStatus.textContent = "Out of Moves! (-1 Coin)"; updateCoins(-1); }
-              }, 650);
+                if (memMoves === 0) {
+                  memStatus.textContent = "Out of Moves! (-1 Coin)"; memStatus.className = "status-text lose-badge";
+                  playIosClick("lose"); updateCoins(-1);
+                }
+              }, 680);
             }
           }
         });
         memGrid.appendChild(card);
       });
     }
-    document.getElementById("mem-reset").addEventListener("click", initMemory); initMemory();
+    document.getElementById("mem-reset").addEventListener("click", () => { playIosClick("key"); initMemory(); });
+    initMemory();
 
-    // DICE
+    // ===== 4. LUCKY 7 DICE (REALISTIC 3D PIPS) =====
+    const PIP_MAP = {
+      1: [4],
+      2: [0, 8],
+      3: [0, 4, 8],
+      4: [0, 2, 6, 8],
+      5: [0, 2, 4, 6, 8],
+      6: [0, 2, 3, 5, 6, 8]
+    };
+    const die1El = document.getElementById("die-1"), die2El = document.getElementById("die-2");
+    const diceStatus = document.getElementById("dice-status"), diceSumEl = document.getElementById("dice-sum");
+
+    function buildDie(el, val) {
+      el.innerHTML = "";
+      for (let i = 0; i < 9; i++) {
+        const p = document.createElement("span");
+        p.className = "pip" + (PIP_MAP[val].includes(i) ? " on" : "");
+        el.appendChild(p);
+      }
+    }
+    buildDie(die1El, 3); buildDie(die2El, 4);
+
     let diceLock = false;
     function playDice(guess) {
-      if (diceLock) return; diceLock = true; document.getElementById("dice-status").textContent = "Rolling...";
+      if (diceLock) return; diceLock = true;
+      diceStatus.className = "status-text"; diceStatus.textContent = "Rolling...";
+      die1El.classList.add("rolling"); die2El.classList.add("rolling");
       let ticks = 0;
       const anim = setInterval(() => {
-        document.getElementById("die-1").textContent = Math.floor(Math.random()*6)+1;
-        document.getElementById("die-2").textContent = Math.floor(Math.random()*6)+1;
-        if (++ticks >= 6) {
+        playIosClick("dice");
+        buildDie(die1El, Math.floor(Math.random()*6)+1);
+        buildDie(die2El, Math.floor(Math.random()*6)+1);
+        if (++ticks >= 7) {
           clearInterval(anim);
+          die1El.classList.remove("rolling"); die2El.classList.remove("rolling");
           const d1 = Math.floor(Math.random()*6)+1, d2 = Math.floor(Math.random()*6)+1, sum = d1+d2;
-          document.getElementById("die-1").textContent = d1; document.getElementById("die-2").textContent = d2;
-          document.getElementById("dice-sum").textContent = `Total: ${sum}`;
-          if (sum === 7) document.getElementById("dice-status").textContent = "Lucky 7 — Draw!";
-          else if ((guess==="under"&&sum<7)||(guess==="over"&&sum>7)) { document.getElementById("dice-status").textContent = "You Win! (+2 Coins)"; updateCoins(2); }
-          else { document.getElementById("dice-status").textContent = "You Lose! (-1 Coin)"; updateCoins(-1); }
+          buildDie(die1El, d1); buildDie(die2El, d2);
+          diceSumEl.textContent = `Total: ${sum}`;
+          if (sum === 7) {
+            diceStatus.textContent = "Lucky 7 — Draw!";
+          } else if ((guess==="under"&&sum<7)||(guess==="over"&&sum>7)) {
+            diceStatus.textContent = "You Win! (+2 Coins)"; diceStatus.className = "status-text win-badge";
+            playIosClick("win"); updateCoins(2);
+          } else {
+            diceStatus.textContent = "You Lose! (-1 Coin)"; diceStatus.className = "status-text lose-badge";
+            playIosClick("lose"); updateCoins(-1);
+          }
           diceLock = false;
         }
-      }, 65);
+      }, 75);
     }
     document.getElementById("btn-under").addEventListener("click", () => playDice("under"));
     document.getElementById("btn-over").addEventListener("click", () => playDice("over"));
 
-    // PIN KEYPAD
+    // ===== PIN KEYPAD =====
     const pinModal = document.getElementById("pin-modal"), pinDots = document.querySelectorAll(".pin-dot"), pinDotsBox = document.getElementById("pin-dots");
     const gameScreen = document.getElementById("game-screen"), chatScreen = document.getElementById("chat-screen");
     let enteredPin = "";
     const updateDots = () => pinDots.forEach((d,i) => d.classList.toggle("filled", i < enteredPin.length));
 
     document.getElementById("coin-trigger").addEventListener("click", () => { enteredPin = ""; updateDots(); pinModal.classList.add("active"); });
-    document.getElementById("pin-exit").addEventListener("click", () => { pinModal.classList.remove("active"); enteredPin = ""; });
-    document.getElementById("pin-del").addEventListener("click", () => { enteredPin = enteredPin.slice(0,-1); updateDots(); });
+    document.getElementById("pin-exit").addEventListener("click", () => { playIosClick("del"); pinModal.classList.remove("active"); enteredPin = ""; });
+    document.getElementById("pin-del").addEventListener("click", () => { playIosClick("del"); enteredPin = enteredPin.slice(0,-1); updateDots(); });
     document.querySelectorAll(".key-btn[data-key]").forEach(btn => btn.addEventListener("click", () => {
       if (enteredPin.length >= 4) return;
-      enteredPin += btn.dataset.key; updateDots();
+      playIosClick("key"); enteredPin += btn.dataset.key; updateDots();
       if (enteredPin.length === 4) {
         if (enteredPin === SECRET_PIN) { pinModal.classList.remove("active"); gameScreen.style.display = "none"; chatScreen.classList.add("active"); enteredPin = ""; scrollToBottom(); }
-        else { pinDotsBox.classList.add("shake"); setTimeout(() => { pinDotsBox.classList.remove("shake"); enteredPin = ""; updateDots(); }, 320); }
+        else { pinDotsBox.classList.add("shake"); playIosClick("lose"); setTimeout(() => { pinDotsBox.classList.remove("shake"); enteredPin = ""; updateDots(); }, 320); }
       }
     }));
 
-    // PRIVATE ROOM + LIVE GREEN/RED CONNECTION LIGHT
+    // ===== PRIVATE ROOM + VOICE NOTES + iOS KEYBOARD SOUND =====
     const messagesEl = document.getElementById("messages"), msgInput = document.getElementById("msg-input");
     const userLabel = document.getElementById("user-label"), connDot = document.getElementById("conn-dot");
+    const micBtn = document.getElementById("mic-btn");
     let currentUser = localStorage.getItem("chat_user") || "Me", typingTimeout = null, otherIsTyping = false;
+    let mediaRecorder = null, audioChunks = [], isRecording = false, recordTimer = null, micStream = null;
 
     db.ref(".info/connected").on("value", snap => connDot.classList.toggle("online", snap.val() === true));
 
@@ -391,7 +932,22 @@
     updateHeaderSub();
 
     const setTyping = s => db.ref(`private_room/typing/${currentUser}`).set(s);
-    function lockChat() { setTyping(false); chatScreen.classList.remove("active"); pinModal.classList.remove("active"); gameScreen.style.display = "flex"; }
+    function stopRecording(cancel = false) {
+      clearTimeout(recordTimer);
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        if (cancel) mediaRecorder.onstop = null;
+        mediaRecorder.stop();
+      }
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      isRecording = false;
+      if (micBtn) { micBtn.classList.remove("recording"); micBtn.textContent = "🎤"; }
+    }
+
+    function lockChat() {
+      stopRecording(true); setTyping(false);
+      chatScreen.classList.remove("active"); pinModal.classList.remove("active");
+      gameScreen.style.display = "flex"; applyTransforms(0, 0);
+    }
     document.getElementById("lock-btn").addEventListener("click", lockChat);
     document.addEventListener("visibilitychange", () => { if (document.hidden && chatScreen.classList.contains("active")) lockChat(); });
 
@@ -400,7 +956,14 @@
       localStorage.setItem("chat_user", currentUser); updateHeaderSub(); loadMessages(); listenTyping();
     });
 
-    msgInput.addEventListener("input", () => { setTyping(true); clearTimeout(typingTimeout); typingTimeout = setTimeout(() => setTyping(false), 1800); });
+    let prevInputLen = 0;
+    msgInput.addEventListener("input", () => {
+      const len = msgInput.value.length;
+      playIosClick(len < prevInputLen ? "del" : "key");
+      prevInputLen = len;
+      setTyping(true); clearTimeout(typingTimeout); typingTimeout = setTimeout(() => setTyping(false), 1800);
+    });
+
     function listenTyping() {
       const other = currentUser === "Me" ? "Partner" : "Me";
       db.ref("private_room/typing").off();
@@ -418,9 +981,17 @@
           const data = child.val(), key = child.key;
           const wrap = document.createElement("div"); wrap.className = `msg-wrap ${data.sender === currentUser ? "me" : "other"}`;
           const bubble = document.createElement("div"); bubble.className = "msg";
-          bubble.innerHTML = `<div>${escapeHtml(data.text)}</div><div class="msg-meta">${data.time || ""}</div>`;
+          if (data.audio) {
+            bubble.innerHTML = `<audio controls class="voice-msg" src="${data.audio}"></audio><div class="msg-meta">${data.time || ""}</div>`;
+          } else {
+            bubble.innerHTML = `<div>${escapeHtml(data.text || "")}</div><div class="msg-meta">${data.time || ""}</div>`;
+          }
           const delBtn = document.createElement("button"); delBtn.className = "del-single-btn"; delBtn.textContent = "🗑️ Delete";
-          bubble.addEventListener("click", () => { document.querySelectorAll(".msg-wrap.show-del").forEach(el => { if (el !== wrap) el.classList.remove("show-del"); }); wrap.classList.toggle("show-del"); });
+          bubble.addEventListener("click", e => {
+            if (e.target.tagName === "AUDIO") return;
+            document.querySelectorAll(".msg-wrap.show-del").forEach(el => { if (el !== wrap) el.classList.remove("show-del"); });
+            wrap.classList.toggle("show-del");
+          });
           delBtn.addEventListener("click", e => { e.stopPropagation(); if (key) db.ref(`private_room/messages/${key}`).remove(); });
           wrap.appendChild(bubble); wrap.appendChild(delBtn); messagesEl.appendChild(wrap);
         });
@@ -430,9 +1001,40 @@
 
     function sendMessage() {
       const text = msgInput.value.trim(); if (!text) return;
+      playIosClick("send");
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      setTyping(false); db.ref("private_room/messages").push({ text, sender: currentUser, time }); msgInput.value = "";
+      setTyping(false); db.ref("private_room/messages").push({ text, sender: currentUser, time });
+      msgInput.value = ""; prevInputLen = 0;
     }
+
+    if (micBtn) {
+      micBtn.addEventListener("click", async () => {
+        if (isRecording) { stopRecording(false); return; }
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+            ? "audio/webm;codecs=opus"
+            : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
+          mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            if (!audioChunks.length) return;
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              db.ref("private_room/messages").push({ audio: reader.result, sender: currentUser, time });
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start(); isRecording = true;
+          micBtn.classList.add("recording"); micBtn.textContent = "⏹️";
+          recordTimer = setTimeout(() => stopRecording(false), 30000);
+        } catch (err) { showToast("Mic permission denied!"); }
+      });
+    }
+
     document.getElementById("send-btn").addEventListener("click", sendMessage);
     msgInput.addEventListener("keypress", e => { if (e.key === "Enter") sendMessage(); });
     document.getElementById("clear-chat-btn").addEventListener("click", () => { if (confirm("Clear all messages?")) db.ref("private_room/messages").remove(); });
