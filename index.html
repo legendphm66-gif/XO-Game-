@@ -16,11 +16,36 @@
       --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.45);
       --accent: #38bdf8;
       --accent-2: #818cf8;
+      --blob-1: #0ea5e9;
+      --blob-2: #7c3aed;
+      --blob-3: #06b6d4;
       --danger: #ff3b5c;
       --win: #34d399;
       --text: #f8fafc;
       --muted: rgba(226, 232, 240, 0.52);
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.theme-sunset {
+      --accent: #fb923c;
+      --accent-2: #f43f5e;
+      --blob-1: #f97316;
+      --blob-2: #e11d48;
+      --blob-3: #f59e0b;
+    }
+    body.theme-emerald {
+      --accent: #34d399;
+      --accent-2: #06b6d4;
+      --blob-1: #10b981;
+      --blob-2: #0284c7;
+      --blob-3: #14b8a6;
+    }
+    body.theme-rose {
+      --accent: #f472b6;
+      --accent-2: #a855f7;
+      --blob-1: #ec4899;
+      --blob-2: #9333ea;
+      --blob-3: #fb7185;
     }
 
     * {
@@ -41,13 +66,11 @@
       position: relative;
       user-select: none;
     }
-
-    /* ANIMATED LIQUID AURORA BACKDROP */
     .liquid-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .blob { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.48; will-change: transform; }
-    .blob-1 { width: 320px; height: 320px; background: radial-gradient(circle, #0ea5e9, transparent 70%); top: -80px; left: -60px; animation: float1 14s ease-in-out infinite alternate; }
-    .blob-2 { width: 360px; height: 360px; background: radial-gradient(circle, #7c3aed, transparent 70%); bottom: -100px; right: -80px; animation: float2 17s ease-in-out infinite alternate; }
-    .blob-3 { width: 240px; height: 240px; background: radial-gradient(circle, #06b6d4, transparent 70%); top: 42%; left: 55%; opacity: 0.28; animation: float3 12s ease-in-out infinite alternate; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.48; will-change: transform; transition: background 0.6s ease; }
+    .blob-1 { width: 320px; height: 320px; background: radial-gradient(circle, var(--blob-1), transparent 70%); top: -80px; left: -60px; animation: float1 14s ease-in-out infinite alternate; }
+    .blob-2 { width: 360px; height: 360px; background: radial-gradient(circle, var(--blob-2), transparent 70%); bottom: -100px; right: -80px; animation: float2 17s ease-in-out infinite alternate; }
+    .blob-3 { width: 240px; height: 240px; background: radial-gradient(circle, var(--blob-3), transparent 70%); top: 42%; left: 55%; opacity: 0.28; animation: float3 12s ease-in-out infinite alternate; }
     @keyframes float1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(55px, 65px) scale(1.18); } }
     @keyframes float2 { 0% { transform: translate(0, 0) scale(1.05); } 100% { transform: translate(-60px, -55px) scale(0.92); } }
     @keyframes float3 { 0% { transform: translate(-20px, 10px) scale(0.95); } 100% { transform: translate(-70px, -45px) scale(1.15); } }
@@ -60,7 +83,6 @@
       box-shadow: var(--shadow-soft), var(--glass-shine);
     }
 
-    /* GAME SCREEN */
     #game-screen {
       position: relative; z-index: 1; display: flex; flex-direction: column;
       height: 100%; width: 100%; max-width: 460px; margin: 0 auto; padding: 16px 0 20px;
@@ -68,43 +90,59 @@
 
     .top-bar {
       display: flex; justify-content: space-between; align-items: center;
-      margin: 0 16px 6px; padding: 10px 16px; border-radius: 22px;
+      margin: 0 16px 6px; padding: 10px 14px; border-radius: 22px; gap: 8px;
     }
 
     #hub-title {
-      font-size: 19px; font-weight: 800; letter-spacing: -0.3px;
-      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 60%, #c4b5fd 100%);
+      font-size: 18px; font-weight: 800; letter-spacing: -0.3px;
+      background: linear-gradient(120deg, #ffffff 10%, var(--accent) 60%, var(--accent-2) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      white-space: nowrap;
     }
 
+    .top-right-controls { display: flex; align-items: center; gap: 6px; }
+
+    .mini-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      color: #fff; width: 34px; height: 34px; border-radius: 50%;
+      font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s var(--spring), background 0.2s;
+    }
+    .mini-pill-btn:active { transform: scale(0.9); }
+    .mini-pill-btn.bonus-ready {
+      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(16, 185, 129, 0.2);
+      animation: bonusPulse 1.8s infinite;
+    }
+    @keyframes bonusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); } }
     #coin-trigger {
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.06));
       border: 1px solid rgba(253, 224, 71, 0.35);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(245, 158, 11, 0.16);
-      color: #fde68a; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 14px;
-      font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      color: #fde68a; padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: 13.5px;
+      font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: 5px;
       transition: transform 0.2s var(--spring);
     }
     #coin-trigger:active { transform: scale(0.92); }
 
-    /* SCORE PILL */
     .score-pill {
-      display: flex; align-items: center; gap: 14px;
-      padding: 6px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      display: flex; align-items: center; gap: 12px;
+      padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
       letter-spacing: 0.4px; color: var(--muted);
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
     }
     .score-pill b { color: #fff; font-variant-numeric: tabular-nums; }
-    .score-pill .sc-you b { color: #7dd3fc; }
+    .score-pill .sc-you b { color: var(--accent); }
     .score-pill .sc-bot b { color: #fda4af; }
+    .score-pill .sc-best b { color: #fde047; }
 
-    /* TRUE 1:1 SWIPE VIEWPORT */
     .games-viewport { flex: 1; width: 100%; overflow: hidden; touch-action: pan-y; position: relative; display: flex; align-items: stretch; }
     .games-track { display: flex; width: 100%; height: 100%; will-change: transform; transition: transform 0.42s var(--spring); }
     .games-track.dragging { transition: none; }
-    .game-panel { flex: 0 0 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 8px 16px; }
+    .game-panel { flex: 0 0 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 8px 16px; }
 
-    /* REAL iOS CAMERA SLIDING MODE WHEEL */
     .camera-dial-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 16px 0; touch-action: none; }
     .dial-dot { width: 5px; height: 5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 10px #facc15; }
     .camera-dial-viewport { position: relative; width: 100%; max-width: 310px; height: 44px; border-radius: 999px; overflow: hidden; cursor: grab; }
@@ -125,15 +163,14 @@
     .status-text.lose-badge { border-color: rgba(251, 113, 133, 0.6); color: #fda4af; background: rgba(244, 63, 94, 0.15); }
 
     .action-btn {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(129, 140, 248, 0.85));
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); padding: 11px 26px; border-radius: 999px;
       font-size: 13.5px; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 24px rgba(56, 189, 248, 0.28);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 24px rgba(0, 0, 0, 0.28);
       transition: transform 0.2s var(--spring);
     }
     .action-btn:active { transform: scale(0.93); }
 
-    /* ===== 1. XO CLASSIC (ANIMATED NEON SVG) ===== */
     .xo-board { display: grid; grid-template-columns: repeat(3, 90px); gap: 11px; padding: 15px; border-radius: 30px; }
     .cell {
       width: 90px; height: 90px;
@@ -145,7 +182,7 @@
     .cell:active { transform: scale(0.91); }
     .cell svg { width: 46px; height: 46px; overflow: visible; }
     .cell .svg-x line {
-      stroke: #38bdf8; stroke-width: 7; stroke-linecap: round;
+      stroke: var(--accent); stroke-width: 7; stroke-linecap: round;
       filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
       stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawStroke 0.24s var(--spring) forwards;
     }
@@ -164,7 +201,6 @@
     }
     @keyframes winPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
 
-    /* ===== 2. RPS (SHAKE & GLOW ARENA) ===== */
     .rps-arena {
       display: flex; align-items: center; justify-content: center; gap: 26px;
       padding: 26px 36px; border-radius: 30px; transition: border-color 0.3s, box-shadow 0.3s;
@@ -183,9 +219,7 @@
     }
     .rps-btn span { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .rps-btn:active { transform: scale(0.88); border-color: var(--accent); }
-
-    /* ===== 3. MEMORY MATCH (TRUE 3D FLIP CARDS) ===== */
-    #memory-grid { display: grid; grid-template-columns: repeat(4, 72px); gap: 10px; padding: 14px; border-radius: 28px; perspective: 800px; }
+      #memory-grid { display: grid; grid-template-columns: repeat(4, 72px); gap: 10px; padding: 14px; border-radius: 28px; perspective: 800px; }
     .mem-card {
       width: 72px; height: 72px; position: relative; cursor: pointer;
       transform-style: preserve-3d; transition: transform 0.45s var(--spring);
@@ -215,7 +249,6 @@
       box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.45);
     }
 
-    /* ===== 4. LUCKY 7 DICE (REALISTIC 3D PIPS) ===== */
     .dice-box { display: flex; gap: 22px; perspective: 600px; }
     .die {
       width: 92px; height: 92px; border-radius: 24px; padding: 14px;
@@ -247,17 +280,15 @@
     }
     .dice-choice-btn small { font-size: 10px; opacity: 0.8; font-weight: 600; }
 
-    /* TOAST */
     #toast {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(90px);
-      background: rgba(15, 23, 42, 0.72); color: #fff; padding: 11px 22px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78); color: #fff; padding: 11px 22px; border-radius: 999px;
       font-size: 13px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255,255,255,0.28);
       opacity: 0; transition: all 0.32s var(--spring); pointer-events: none; z-index: 999;
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* LIQUID PIN MODAL */
     #pin-modal {
       position: fixed; inset: 0; background: rgba(5, 6, 11, 0.62);
       backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%);
@@ -281,7 +312,6 @@
     }
     .key-btn:active { background: rgba(255, 255, 255, 0.28); transform: scale(0.9); }
 
-    /* CHAT SCREEN */
     #chat-screen {
       position: relative; z-index: 2; display: none; flex-direction: column;
       height: 100%; width: 100%; max-width: 480px; margin: 0 auto; padding: 12px 12px 14px; gap: 10px;
@@ -294,24 +324,76 @@
     #conn-dot { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; transition: 0.3s; }
     #conn-dot.online { background: #34d399; box-shadow: 0 0 12px #34d399; }
     #user-label { font-size: 12px; color: var(--muted); cursor: pointer; }
-    #user-label.typing { color: #7dd3fc; font-weight: 600; }
+    #user-label.typing { color: var(--accent); font-weight: 600; }
     .chat-actions { display: flex; gap: 6px; }
     .hdr-btn {
       background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.25); padding: 8px 11px; border-radius: 14px;
-      font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.18s var(--spring);
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.18s var(--spring), background 0.25s, border-color 0.25s;
+      display: flex; align-items: center; justify-content: center;
     }
     .hdr-btn:active { transform: scale(0.91); }
 
-    #messages { flex: 1; overflow-y: auto; padding: 8px 4px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+    #sound-toggle-btn { width: 38px; height: 36px; padding: 0; position: relative; }
+    #sound-toggle-btn svg { width: 18px; height: 18px; overflow: visible; }
+    #sound-toggle-btn .bell-body { transform-origin: 12px 4px; transition: stroke 0.25s; }
+    #sound-toggle-btn.ringing .bell-body { animation: iosBellRing 0.55s var(--spring); }
+    @keyframes iosBellRing {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(18deg); }
+      40% { transform: rotate(-15deg); }
+      60% { transform: rotate(10deg); }
+      80% { transform: rotate(-6deg); }
+      100% { transform: rotate(0deg); }
+    }
+    #sound-toggle-btn .mute-slash {
+      stroke: #ff3b5c; stroke-width: 2.3; stroke-linecap: round;
+      stroke-dasharray: 28; stroke-dashoffset: 28;
+      transition: stroke-dashoffset 0.32s var(--spring);
+    }
+    #sound-toggle-btn.muted {
+      background: rgba(255, 59, 92, 0.16);
+      border-color: rgba(255, 59, 92, 0.42);
+    }
+    #sound-toggle-btn.muted .bell-body { stroke: rgba(248, 250, 252, 0.55); }
+    #sound-toggle-btn.muted .mute-slash { stroke-dashoffset: 0; }
+          .messages-wrap { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    #messages { flex: 1; overflow-y: auto; padding: 8px 4px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; overflow-x: hidden; }
     #messages::-webkit-scrollbar { width: 0; }
-    .msg-wrap { display: flex; flex-direction: column; max-width: 82%; animation: msgPop 0.24s var(--spring); }
+
+    #scroll-bottom-btn {
+      position: absolute; right: 10px; bottom: 12px; z-index: 15;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.82); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      transition: transform 0.2s var(--spring);
+    }
+    #scroll-bottom-btn.show { display: flex; animation: liquidIn 0.2s var(--spring); }
+    #scroll-bottom-btn:active { transform: scale(0.9); }
+
+    .msg-wrap {
+      display: flex; flex-direction: column; max-width: 82%; position: relative;
+      animation: msgPop 0.24s var(--spring); touch-action: pan-y; will-change: transform;
+    }
     @keyframes msgPop { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .msg-wrap.me { align-self: flex-end; align-items: flex-end; }
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
+
+    .swipe-reply-hint {
+      position: absolute; left: -34px; top: 50%; transform: translateY(-50%) scale(0.5);
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.25); border: 1px solid rgba(125, 211, 252, 0.5);
+      color: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; opacity: 0; transition: opacity 0.15s, transform 0.15s; pointer-events: none;
+    }
+
     .msg {
       padding: 11px 16px; border-radius: 22px; font-size: 14.5px; line-height: 1.45; word-break: break-word; cursor: pointer;
       backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+      position: relative;
     }
     .msg-wrap.me .msg {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), rgba(124, 58, 237, 0.65));
@@ -323,36 +405,108 @@
       border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
       color: #f8fafc; border-bottom-left-radius: 6px;
     }
-    .msg-meta { font-size: 10px; opacity: 0.72; margin-top: 4px; text-align: right; }
-    .del-single-btn {
-      display: none; margin-top: 6px; background: rgba(239, 68, 68, 0.18); color: #fecaca;
-      border: 1px solid rgba(248, 113, 113, 0.35); backdrop-filter: blur(12px);
-      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+
+    .quoted-box {
+      background: rgba(5, 6, 11, 0.34);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
     }
-    .msg-wrap.show-del .del-single-btn { display: inline-block; animation: liquidIn 0.2s var(--spring); }
+    .quoted-sender { font-weight: 700; color: var(--accent); font-size: 11px; margin-bottom: 1px; }
+    .quoted-text { color: rgba(248, 250, 252, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+
+    .msg-meta { font-size: 10px; opacity: 0.78; margin-top: 4px; text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+    .msg-ticks { color: #7dd3fc; font-weight: 700; }
+    .edited-tag { font-style: italic; opacity: 0.85; }
+    .chat-photo { max-width: 210px; max-height: 240px; border-radius: 14px; display: block; object-fit: cover; margin-bottom: 4px; cursor: zoom-in; }
+    .msg-reaction {
+      margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 13px;
+      background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-block; animation: msgPop 0.2s var(--spring);
+    }
+
+    .emoji-picker-bar {
+      display: none; gap: 6px; margin-top: 6px; padding: 6px 10px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(20px); box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .msg-wrap.show-actions .emoji-picker-bar { display: flex; animation: liquidIn 0.2s var(--spring); }
+    .emoji-opt {
+      background: transparent; border: none; font-size: 18px; cursor: pointer;
+      padding: 2px 4px; border-radius: 50%; transition: transform 0.16s var(--spring);
+    }
+    .emoji-opt:active { transform: scale(1.3); }
+
+    .msg-action-row { display: none; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+    .msg-wrap.show-actions .msg-action-row { display: flex; animation: liquidIn 0.2s var(--spring); }
+    .mini-act-btn {
+      background: rgba(255, 255, 255, 0.1); color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(12px);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .mini-act-btn.del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(248, 113, 113, 0.35); }
+
+    #typing-bubble {
+      display: none; align-self: flex-start; padding: 10px 15px; border-radius: 20px; border-bottom-left-radius: 6px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 5px; align-items: center; margin-top: 2px;
+    }
+    #typing-bubble.active { display: flex; animation: msgPop 0.22s var(--spring); }
+    .t-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .t-dot:nth-child(2) { animation-delay: 0.18s; }
+    .t-dot:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+    #reply-preview-bar {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 8px 14px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 3px solid var(--accent);
+    }
+    #reply-preview-bar.active { display: flex; animation: liquidIn 0.2s var(--spring); }
+    .reply-prev-info { display: flex; flex-direction: column; overflow: hidden; padding-right: 10px; }
+    #reply-prev-sender { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    #reply-prev-text { font-size: 12.5px; color: rgba(248, 250, 252, 0.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #cancel-reply-btn {
+      background: rgba(255,255,255,0.1); border: none; color: #cbd5e1; width: 24px; height: 24px;
+      border-radius: 50%; font-size: 12px; cursor: pointer; flex-shrink: 0;
+    }
 
     .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; }
     #msg-input { flex: 1; background: transparent; border: none; color: #fff; padding: 8px 4px; font-size: 14.5px; outline: none; }
     #msg-input::placeholder { color: rgba(226, 232, 240, 0.45); }
     #send-btn {
-      background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer;
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 6px 16px rgba(56, 189, 248, 0.32); transition: transform 0.18s var(--spring);
     }
     #send-btn:active { transform: scale(0.92); }
-    #mic-btn {
+    #photo-btn, #mic-btn {
       background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.28); border-radius: 50%; width: 40px; height: 40px;
       font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       transition: all 0.22s var(--spring);
     }
-    #mic-btn:active { transform: scale(0.9); }
+    #photo-btn:active, #mic-btn:active { transform: scale(0.9); }
     #mic-btn.recording { background: var(--danger); border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 0 20px rgba(255, 59, 92, 0.8); animation: pulseMic 1s infinite; }
     @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
     .voice-msg { width: 210px; height: 36px; margin-top: 2px; border-radius: 20px; }
+
+    #lightbox-modal {
+      position: fixed; inset: 0; z-index: 250; background: rgba(5, 6, 11, 0.88);
+      backdrop-filter: blur(26px); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    #lightbox-modal.active { display: flex; animation: liquidIn 0.24s var(--spring); }
+    #lightbox-img { max-width: 94vw; max-height: 76vh; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); object-fit: contain; }
+    .lightbox-bar { display: flex; gap: 12px; margin-top: 18px; }
   </style>
 </head>
-<body>
+    <body>
 
   <div class="liquid-bg">
     <div class="blob blob-1"></div>
@@ -360,22 +514,25 @@
     <div class="blob blob-3"></div>
   </div>
 
-  <!-- GAME SCREEN -->
   <div id="game-screen">
     <div class="top-bar glass">
       <div id="hub-title">XO Classic</div>
-      <div id="coin-trigger">🪙 <span id="coin-count">100</span></div>
+      <div class="top-right-controls">
+        <button id="theme-btn" class="mini-pill-btn" title="Switch Theme">🎨</button>
+        <button id="daily-btn" class="mini-pill-btn" title="Daily Bonus">🎁</button>
+        <div id="coin-trigger">🪙 <span id="coin-count">100</span></div>
+      </div>
     </div>
 
-    <!-- 1:1 SWIPEABLE GAMES VIEWPORT -->
     <div class="games-viewport" id="games-viewport">
       <div class="games-track" id="games-track">
-        <!-- 1. XO CLASSIC -->
         <div class="game-panel" data-title="XO Classic">
           <div class="score-pill">
             <span class="sc-you">YOU <b id="xo-sc-you">0</b></span>
             <span>•</span>
             <span class="sc-bot">BOT <b id="xo-sc-bot">0</b></span>
+            <span>•</span>
+            <span class="sc-best">🔥 <b id="xo-best">0</b></span>
           </div>
           <div id="xo-status" class="status-text">Your Turn (X)</div>
           <div class="xo-board glass">
@@ -386,12 +543,13 @@
           <button id="xo-reset" class="action-btn">New Round</button>
         </div>
 
-        <!-- 2. RPS -->
         <div class="game-panel" data-title="Rock Paper">
           <div class="score-pill">
             <span class="sc-you">YOU <b id="rps-sc-you">0</b></span>
             <span>•</span>
             <span class="sc-bot">BOT <b id="rps-sc-bot">0</b></span>
+            <span>•</span>
+            <span class="sc-best">🔥 <b id="rps-best">0</b></span>
           </div>
           <div id="rps-status" class="status-text">Choose your move</div>
           <div class="rps-arena glass" id="rps-arena">
@@ -406,15 +564,23 @@
           </div>
         </div>
 
-        <!-- 3. MEMORY MATCH -->
         <div class="game-panel" data-title="Memory Match">
+          <div class="score-pill">
+            <span class="sc-you">WINS <b id="mem-wins">0</b></span>
+            <span>•</span>
+            <span class="sc-best">🔥 BEST <b id="mem-best">0</b></span>
+          </div>
           <div id="mem-status" class="status-text">Moves left: 14</div>
           <div id="memory-grid" class="glass"></div>
           <button id="mem-reset" class="action-btn">Shuffle Board</button>
         </div>
 
-        <!-- 4. LUCKY 7 DICE -->
         <div class="game-panel" data-title="Lucky 7 Dice">
+          <div class="score-pill">
+            <span class="sc-you">STREAK <b id="dice-streak">0</b></span>
+            <span>•</span>
+            <span class="sc-best">🔥 BEST <b id="dice-best">0</b></span>
+          </div>
           <div id="dice-status" class="status-text">Predict Under 7 or Over 7</div>
           <div class="dice-box">
             <div id="die-1" class="die"></div>
@@ -429,7 +595,6 @@
       </div>
     </div>
 
-    <!-- REAL iOS CAMERA SLIDING MODE WHEEL -->
     <div class="camera-dial-wrap" id="dial-area">
       <div class="dial-dot"></div>
       <div class="camera-dial-viewport glass">
@@ -445,7 +610,6 @@
     </div>
   </div>
 
-  <!-- PIN MODAL -->
   <div id="pin-modal">
     <div class="pin-title">Enter Passcode</div>
     <div id="pin-dots">
@@ -459,7 +623,6 @@
     </div>
   </div>
 
-  <!-- CHAT SCREEN -->
   <div id="chat-screen">
     <div class="chat-header glass">
       <div class="chat-title-wrap">
@@ -467,18 +630,47 @@
         <div id="user-label">Online as: Me (tap to switch)</div>
       </div>
       <div class="chat-actions">
-        <button id="sound-toggle-btn" class="hdr-btn" title="Sound">🔊</button>
+        <button id="sound-toggle-btn" class="hdr-btn" title="Sound & Haptics">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path class="bell-body" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line class="mute-slash" x1="3" y1="3" x2="21" y2="21" />
+          </svg>
+        </button>
         <button id="clear-chat-btn" class="hdr-btn">🗑️</button>
         <button id="lock-btn" class="hdr-btn">🔒 Lock</button>
       </div>
     </div>
 
-    <div id="messages"></div>
+    <div class="messages-wrap">
+      <div id="messages"></div>
+      <div id="typing-bubble">
+        <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
+      </div>
+      <button id="scroll-bottom-btn" type="button" title="Scroll to bottom">↓</button>
+    </div>
+
+    <div id="reply-preview-bar">
+      <div class="reply-prev-info">
+        <span id="reply-prev-sender">Replying to Me</span>
+        <span id="reply-prev-text">Message text</span>
+      </div>
+      <button id="cancel-reply-btn" type="button">✕</button>
+    </div>
 
     <div class="chat-input-bar glass">
+      <input id="photo-input" type="file" accept="image/*" style="display:none;" />
+      <button id="photo-btn" type="button" title="Send Photo">📷</button>
       <input id="msg-input" type="text" placeholder="Message..." autocomplete="off" />
       <button id="mic-btn" type="button">🎤</button>
       <button id="send-btn" type="button">Send</button>
+    </div>
+  </div>
+
+  <div id="lightbox-modal">
+    <img id="lightbox-img" src="" alt="Fullscreen" />
+    <div class="lightbox-bar">
+      <a id="lightbox-download" class="action-btn" download="chat-photo.png" style="text-decoration:none;">⬇️ Save</a>
+      <button id="lightbox-close" class="action-btn" type="button" style="background:rgba(255,255,255,0.14);">✕ Close</button>
     </div>
   </div>
 
@@ -494,10 +686,27 @@
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // iOS HAPTIC & PREMIUM GAME AUDIO ENGINE
+    const themes = ["", "theme-sunset", "theme-emerald", "theme-rose"];
+    const themeNames = ["Aurora Blue", "Sunset Coral", "Emerald Mint", "Neon Rose"];
+    let themeIdx = parseInt(localStorage.getItem("hub_theme_idx") || "0", 10) % themes.length;
+    if (themes[themeIdx]) document.body.classList.add(themes[themeIdx]);
+
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      if (themes[themeIdx]) document.body.classList.remove(themes[themeIdx]);
+      themeIdx = (themeIdx + 1) % themes.length;
+      if (themes[themeIdx]) document.body.classList.add(themes[themeIdx]);
+      localStorage.setItem("hub_theme_idx", themeIdx);
+      playIosClick("key");
+      showToast(`Theme: ${themeNames[themeIdx]}`);
+    });
+
     let soundEnabled = localStorage.getItem("ios_sound") !== "off";
     const soundToggleBtn = document.getElementById("sound-toggle-btn");
-    if (soundToggleBtn) soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
+    function syncBellUI() {
+      if (!soundToggleBtn) return;
+      soundToggleBtn.classList.toggle("muted", !soundEnabled);
+    }
+    syncBellUI();
 
     let audioCtx = null;
     function getAudioCtx() {
@@ -509,13 +718,29 @@
       return audioCtx;
     }
 
+    function playPopSound() {
+      if (!soundEnabled) return;
+      if (navigator.vibrate) navigator.vibrate(10);
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(550, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.11);
+    }
+
     function playIosClick(type = "key") {
+      if (!soundEnabled) return;
       if (navigator.vibrate) {
         if (type === "win") navigator.vibrate([15, 40, 25]);
         else if (type === "lose") navigator.vibrate([30]);
         else navigator.vibrate(type === "del" ? 12 : 7);
       }
-      if (!soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
@@ -542,15 +767,7 @@
         return;
       }
 
-      if (type === "send") {
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(980, now + 0.045);
-        gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 0.06);
-        return;
-      }
+      if (type === "send") { playPopSound(); return; }
 
       const bufSize = Math.floor(ctx.sampleRate * 0.014);
       const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
@@ -581,16 +798,24 @@
       soundToggleBtn.addEventListener("click", () => {
         soundEnabled = !soundEnabled;
         localStorage.setItem("ios_sound", soundEnabled ? "on" : "off");
-        soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
-        if (soundEnabled) playIosClick("key");
+        syncBellUI();
+        if (soundEnabled) {
+          soundToggleBtn.classList.remove("ringing");
+          void soundToggleBtn.offsetWidth;
+          soundToggleBtn.classList.add("ringing");
+          playIosClick("key");
+          showToast("Sound & Haptics ON");
+        } else {
+          showToast("Muted (Silent Mode)");
+        }
       });
     }
 
-    // COINS
     let coins = parseInt(localStorage.getItem("xo_coins"), 10);
     if (isNaN(coins) || coins <= 0) { coins = 100; localStorage.setItem("xo_coins", coins); }
     const coinCountEl = document.getElementById("coin-count");
     const toastEl = document.getElementById("toast");
+    const dailyBtn = document.getElementById("daily-btn");
     coinCountEl.textContent = coins;
 
     function showToast(msg) {
@@ -604,7 +829,27 @@
       coinCountEl.textContent = coins;
     }
 
-    // 1:1 iOS CAMERA SWIPE ENGINE
+    function checkDailyReady() {
+      const today = new Date().toDateString();
+      const claimed = localStorage.getItem("hub_daily_date") === today;
+      dailyBtn.classList.toggle("bonus-ready", !claimed);
+      return !claimed;
+    }
+    checkDailyReady();
+
+    dailyBtn.addEventListener("click", () => {
+      if (checkDailyReady()) {
+        localStorage.setItem("hub_daily_date", new Date().toDateString());
+        updateCoins(50);
+        playIosClick("win");
+        checkDailyReady();
+        showToast("🎁 Daily Bonus: +50 Coins!");
+      } else {
+        playIosClick("key");
+        showToast("Daily bonus already claimed today!");
+      }
+    });
+
     const viewport = document.getElementById("games-viewport");
     const gamesTrack = document.getElementById("games-track");
     const dialArea = document.getElementById("dial-area");
@@ -632,7 +877,7 @@
       applyTransforms(0, 0);
       dialItems.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
       hubTitle.textContent = panels[activeIdx].dataset.title;
-      if (changed && vibrate && navigator.vibrate) navigator.vibrate(10);
+      if (changed && vibrate && soundEnabled && navigator.vibrate) navigator.vibrate(10);
     }
 
     goToGame(0, false);
@@ -698,14 +943,14 @@
     attachSwipe(viewport, false);
     attachSwipe(dialArea, true);
     dialItems.forEach(item => item.addEventListener("click", () => goToGame(parseInt(item.dataset.index, 10), true)));
-
-    // ===== 1. XO CLASSIC (ANIMATED SVG + SCOREBOARD) =====
-    const SVG_X = `<svg class="svg-x" viewBox="0 0 50 50"><line x1="10" y1="10" x2="40" y2="40"/><line x1="40" y1="10" x2="10" y2="40"/></svg>`;
+        const SVG_X = `<svg class="svg-x" viewBox="0 0 50 50"><line x1="10" y1="10" x2="40" y2="40"/><line x1="40" y1="10" x2="10" y2="40"/></svg>`;
     const SVG_O = `<svg class="svg-o" viewBox="0 0 50 50"><circle cx="25" cy="25" r="17"/></svg>`;
     const cells = document.querySelectorAll(".cell"), xoStatus = document.getElementById("xo-status");
-    const xoScYouEl = document.getElementById("xo-sc-you"), xoScBotEl = document.getElementById("xo-sc-bot");
+    const xoScYouEl = document.getElementById("xo-sc-you"), xoScBotEl = document.getElementById("xo-sc-bot"), xoBestEl = document.getElementById("xo-best");
     const winPatterns = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    let board = Array(9).fill(""), xoActive = true, isPlayerTurn = true, botTimer = null, xoYou = 0, xoBot = 0;
+    let board = Array(9).fill(""), xoActive = true, isPlayerTurn = true, botTimer = null;
+    let xoYou = 0, xoBot = 0, xoStreak = 0, xoBest = parseInt(localStorage.getItem("best_xo") || "0", 10);
+    xoBestEl.textContent = xoBest;
 
     const checkWin = p => winPatterns.find(pat => pat.every(i => board[i] === p)) || null;
     const findBest = p => {
@@ -730,7 +975,7 @@
       board[m] = "O"; cells[m].innerHTML = SVG_O; playIosClick("flip");
       const oWin = checkWin("O");
       if (oWin) {
-        xoActive = false; xoBot++; xoScBotEl.textContent = xoBot;
+        xoActive = false; xoBot++; xoScBotEl.textContent = xoBot; xoStreak = 0;
         oWin.forEach(i => cells[i].classList.add("win"));
         xoStatus.textContent = "Bot Wins! (-1 Coin)"; xoStatus.className = "status-text lose-badge";
         playIosClick("lose"); updateCoins(-1); return;
@@ -739,13 +984,14 @@
       isPlayerTurn = true; xoStatus.textContent = "Your Turn (X)";
     }
 
-    cells.forEach(cell => cell.addEventListener("click", e => {
+    cells.forEach(cell => cell.addEventListener("click", () => {
       const idx = parseInt(cell.dataset.index, 10);
       if (!xoActive || !isPlayerTurn || board[idx] !== "") return;
       board[idx] = "X"; cell.innerHTML = SVG_X; isPlayerTurn = false; playIosClick("key");
       const xWin = checkWin("X");
       if (xWin) {
-        xoActive = false; xoYou++; xoScYouEl.textContent = xoYou;
+        xoActive = false; xoYou++; xoScYouEl.textContent = xoYou; xoStreak++;
+        if (xoStreak > xoBest) { xoBest = xoStreak; localStorage.setItem("best_xo", xoBest); xoBestEl.textContent = xoBest; }
         xWin.forEach(i => cells[i].classList.add("win"));
         xoStatus.textContent = "You Win! (+2 Coins)"; xoStatus.className = "status-text win-badge";
         playIosClick("win"); updateCoins(2); return;
@@ -761,12 +1007,12 @@
       playIosClick("key");
     });
 
-    // ===== 2. RPS (SHAKE ANIMATION + ARENA GLOW) =====
     const rpsMap = { rock: "✊", paper: "✋", scissors: "✌️" }, rpsKeys = ["rock","paper","scissors"];
     const rpsYouEl = document.getElementById("rps-you"), rpsBotEl = document.getElementById("rps-bot");
     const rpsArena = document.getElementById("rps-arena"), rpsStatus = document.getElementById("rps-status");
-    const rpsScYouEl = document.getElementById("rps-sc-you"), rpsScBotEl = document.getElementById("rps-sc-bot");
-    let rpsLock = false, rpsYou = 0, rpsBot = 0;
+    const rpsScYouEl = document.getElementById("rps-sc-you"), rpsScBotEl = document.getElementById("rps-sc-bot"), rpsBestEl = document.getElementById("rps-best");
+    let rpsLock = false, rpsYou = 0, rpsBot = 0, rpsStreak = 0, rpsBest = parseInt(localStorage.getItem("best_rps") || "0", 10);
+    rpsBestEl.textContent = rpsBest;
 
     document.querySelectorAll(".rps-btn").forEach(btn => btn.addEventListener("click", () => {
       if (rpsLock) return; rpsLock = true;
@@ -785,11 +1031,12 @@
           rpsStatus.textContent = "Draw! (0 Coins)";
           playIosClick("flip");
         } else if ((p==="rock"&&b==="scissors")||(p==="paper"&&b==="rock")||(p==="scissors"&&b==="paper")) {
-          rpsYou++; rpsScYouEl.textContent = rpsYou;
+          rpsYou++; rpsScYouEl.textContent = rpsYou; rpsStreak++;
+          if (rpsStreak > rpsBest) { rpsBest = rpsStreak; localStorage.setItem("best_rps", rpsBest); rpsBestEl.textContent = rpsBest; }
           rpsStatus.textContent = "You Win! (+2 Coins)"; rpsStatus.className = "status-text win-badge";
           rpsArena.classList.add("arena-win"); playIosClick("win"); updateCoins(2);
         } else {
-          rpsBot++; rpsScBotEl.textContent = rpsBot;
+          rpsBot++; rpsScBotEl.textContent = rpsBot; rpsStreak = 0;
           rpsStatus.textContent = "Bot Wins! (-1 Coin)"; rpsStatus.className = "status-text lose-badge";
           rpsArena.classList.add("arena-lose"); playIosClick("lose"); updateCoins(-1);
         }
@@ -797,10 +1044,12 @@
       }, 480);
     }));
 
-    // ===== 3. MEMORY MATCH (3D FLIP CARDS) =====
     const memGrid = document.getElementById("memory-grid"), memStatus = document.getElementById("mem-status");
+    const memWinsEl = document.getElementById("mem-wins"), memBestEl = document.getElementById("mem-best");
     const memEmojis = ["🔥","⚡","💎","🎯","🌙","🍀"];
     let memFlipped = [], memLock = false, memMoves = 14, memMatched = 0;
+    let memWins = 0, memBest = parseInt(localStorage.getItem("best_mem") || "0", 10);
+    memBestEl.textContent = memBest;
 
     function initMemory() {
       const deck = [...memEmojis, ...memEmojis].sort(() => Math.random() - 0.5);
@@ -819,6 +1068,9 @@
             if (c1.dataset.emoji === c2.dataset.emoji) {
               c1.classList.add("matched"); c2.classList.add("matched"); memMatched++; memFlipped = []; memLock = false;
               if (memMatched === memEmojis.length) {
+                memWins++; memWinsEl.textContent = memWins;
+                const score = memMoves + 1;
+                if (score > memBest) { memBest = score; localStorage.setItem("best_mem", memBest); memBestEl.textContent = memBest; }
                 memStatus.textContent = "All Matched! (+2 Coins)"; memStatus.className = "status-text win-badge";
                 playIosClick("win"); updateCoins(2);
               } else if (memMoves === 0) {
@@ -844,17 +1096,15 @@
     document.getElementById("mem-reset").addEventListener("click", () => { playIosClick("key"); initMemory(); });
     initMemory();
 
-    // ===== 4. LUCKY 7 DICE (REALISTIC 3D PIPS) =====
     const PIP_MAP = {
-      1: [4],
-      2: [0, 8],
-      3: [0, 4, 8],
-      4: [0, 2, 6, 8],
-      5: [0, 2, 4, 6, 8],
-      6: [0, 2, 3, 5, 6, 8]
+      1: [4], 2: [0, 8], 3: [0, 4, 8],
+      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
     };
     const die1El = document.getElementById("die-1"), die2El = document.getElementById("die-2");
     const diceStatus = document.getElementById("dice-status"), diceSumEl = document.getElementById("dice-sum");
+    const diceStreakEl = document.getElementById("dice-streak"), diceBestEl = document.getElementById("dice-best");
+    let diceStreak = 0, diceBest = parseInt(localStorage.getItem("best_dice") || "0", 10);
+    diceBestEl.textContent = diceBest;
 
     function buildDie(el, val) {
       el.innerHTML = "";
@@ -885,9 +1135,12 @@
           if (sum === 7) {
             diceStatus.textContent = "Lucky 7 — Draw!";
           } else if ((guess==="under"&&sum<7)||(guess==="over"&&sum>7)) {
+            diceStreak++; diceStreakEl.textContent = diceStreak;
+            if (diceStreak > diceBest) { diceBest = diceStreak; localStorage.setItem("best_dice", diceBest); diceBestEl.textContent = diceBest; }
             diceStatus.textContent = "You Win! (+2 Coins)"; diceStatus.className = "status-text win-badge";
             playIosClick("win"); updateCoins(2);
           } else {
+            diceStreak = 0; diceStreakEl.textContent = 0;
             diceStatus.textContent = "You Lose! (-1 Coin)"; diceStatus.className = "status-text lose-badge";
             playIosClick("lose"); updateCoins(-1);
           }
@@ -898,7 +1151,6 @@
     document.getElementById("btn-under").addEventListener("click", () => playDice("under"));
     document.getElementById("btn-over").addEventListener("click", () => playDice("over"));
 
-    // ===== PIN KEYPAD =====
     const pinModal = document.getElementById("pin-modal"), pinDots = document.querySelectorAll(".pin-dot"), pinDotsBox = document.getElementById("pin-dots");
     const gameScreen = document.getElementById("game-screen"), chatScreen = document.getElementById("chat-screen");
     let enteredPin = "";
@@ -911,25 +1163,73 @@
       if (enteredPin.length >= 4) return;
       playIosClick("key"); enteredPin += btn.dataset.key; updateDots();
       if (enteredPin.length === 4) {
-        if (enteredPin === SECRET_PIN) { pinModal.classList.remove("active"); gameScreen.style.display = "none"; chatScreen.classList.add("active"); enteredPin = ""; scrollToBottom(); }
+        if (enteredPin === SECRET_PIN) { pinModal.classList.remove("active"); gameScreen.style.display = "none"; chatScreen.classList.add("active"); enteredPin = ""; scrollToBottom(true); }
         else { pinDotsBox.classList.add("shake"); playIosClick("lose"); setTimeout(() => { pinDotsBox.classList.remove("shake"); enteredPin = ""; updateDots(); }, 320); }
       }
     }));
 
-    // ===== PRIVATE ROOM + VOICE NOTES + iOS KEYBOARD SOUND =====
     const messagesEl = document.getElementById("messages"), msgInput = document.getElementById("msg-input");
     const userLabel = document.getElementById("user-label"), connDot = document.getElementById("conn-dot");
-    const micBtn = document.getElementById("mic-btn");
+    const micBtn = document.getElementById("mic-btn"), photoBtn = document.getElementById("photo-btn"), photoInput = document.getElementById("photo-input");
+    const replyBar = document.getElementById("reply-preview-bar"), replyPrevSender = document.getElementById("reply-prev-sender"), replyPrevText = document.getElementById("reply-prev-text");
+    const typingBubble = document.getElementById("typing-bubble"), scrollBottomBtn = document.getElementById("scroll-bottom-btn");
+    const lightboxModal = document.getElementById("lightbox-modal"), lightboxImg = document.getElementById("lightbox-img"), lightboxDownload = document.getElementById("lightbox-download");
+
     let currentUser = localStorage.getItem("chat_user") || "Me", typingTimeout = null, otherIsTyping = false;
     let mediaRecorder = null, audioChunks = [], isRecording = false, recordTimer = null, micStream = null;
+    let replyingTo = null, editingKey = null;
+    const customEmojis = ["❤️", "👍", "😂", "🔥", "😮", "😢"];
 
     db.ref(".info/connected").on("value", snap => connDot.classList.toggle("online", snap.val() === true));
 
     function updateHeaderSub() {
-      if (otherIsTyping) { userLabel.textContent = `${currentUser==="Me"?"Partner":"Me"} is typing...`; userLabel.classList.add("typing"); }
-      else { userLabel.textContent = `Online as: ${currentUser} (tap to switch)`; userLabel.classList.remove("typing"); }
+      if (otherIsTyping) {
+        userLabel.textContent = `${currentUser==="Me"?"Partner":"Me"} is typing...`;
+        userLabel.classList.add("typing");
+        typingBubble.classList.add("active");
+        scrollToBottom(false);
+      } else {
+        userLabel.textContent = `Online as: ${currentUser} (tap to switch)`;
+        userLabel.classList.remove("typing");
+        typingBubble.classList.remove("active");
+      }
     }
     updateHeaderSub();
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxDownload.href = src;
+      lightboxModal.classList.add("active");
+    }
+    document.getElementById("lightbox-close").addEventListener("click", () => lightboxModal.classList.remove("active"));
+    lightboxModal.addEventListener("click", e => { if (e.target === lightboxModal) lightboxModal.classList.remove("active"); });
+
+    function startReply(sender, text) {
+      editingKey = null;
+      replyingTo = { sender, text };
+      replyPrevSender.textContent = `Replying to ${sender}`;
+      replyPrevText.textContent = text;
+      replyBar.classList.add("active");
+      if (soundEnabled && navigator.vibrate) navigator.vibrate(14);
+      msgInput.focus();
+    }
+
+    function startEdit(key, oldText) {
+      replyingTo = null;
+      editingKey = key;
+      replyPrevSender.textContent = "Editing message";
+      replyPrevText.textContent = oldText;
+      replyBar.classList.add("active");
+      msgInput.value = oldText;
+      msgInput.focus();
+    }
+
+    function clearReply() {
+      replyingTo = null;
+      if (editingKey) { editingKey = null; msgInput.value = ""; }
+      replyBar.classList.remove("active");
+    }
+    document.getElementById("cancel-reply-btn").addEventListener("click", clearReply);
 
     const setTyping = s => db.ref(`private_room/typing/${currentUser}`).set(s);
     function stopRecording(cancel = false) {
@@ -944,7 +1244,8 @@
     }
 
     function lockChat() {
-      stopRecording(true); setTyping(false);
+      stopRecording(true); setTyping(false); clearReply();
+      lightboxModal.classList.remove("active");
       chatScreen.classList.remove("active"); pinModal.classList.remove("active");
       gameScreen.style.display = "flex"; applyTransforms(0, 0);
     }
@@ -970,8 +1271,58 @@
       db.ref(`private_room/typing/${other}`).on("value", snap => { otherIsTyping = !!snap.val(); updateHeaderSub(); });
     }
 
-    const scrollToBottom = () => { messagesEl.scrollTop = messagesEl.scrollHeight; };
+    const scrollToBottom = (force = true) => {
+      const nearBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 140;
+      if (force || nearBottom) messagesEl.scrollTop = messagesEl.scrollHeight;
+    };
+
+    messagesEl.addEventListener("scroll", () => {
+      const distFromBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight;
+      scrollBottomBtn.classList.toggle("show", distFromBottom > 160);
+    });
+    scrollBottomBtn.addEventListener("click", () => { playIosClick("key"); scrollToBottom(true); });
+
     const escapeHtml = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+    function attachSwipeToReply(wrap, hintEl, sender, previewText) {
+      let sx = 0, sy = 0, dx = 0, active = false, triggered = false;
+      wrap.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        dx = 0; active = true; triggered = false;
+        wrap.style.transition = "none";
+      }, { passive: true });
+
+      wrap.addEventListener("touchmove", e => {
+        if (!active) return;
+        const cx = e.touches[0].clientX - sx;
+        const cy = e.touches[0].clientY - sy;
+        if (Math.abs(cy) > Math.abs(cx) && cx < 12) { active = false; return; }
+        if (cx > 0) {
+          dx = Math.min(cx * 0.65, 68);
+          wrap.style.transform = `translateX(${dx}px)`;
+          const ratio = Math.min(dx / 48, 1);
+          hintEl.style.opacity = ratio;
+          hintEl.style.transform = `translateY(-50%) scale(${0.5 + ratio * 0.5})`;
+          if (dx >= 48 && !triggered) {
+            triggered = true;
+            if (soundEnabled && navigator.vibrate) navigator.vibrate(15);
+ }
+
+}
+ }, { passive: true });
+
+
+      wrap.addEventListener("touchend", () => {
+        if (!active) return;
+        active = false;
+        wrap.style.transition = "transform 0.25s var(--spring)";
+        wrap.style.transform = "translateX(0px)";
+        hintEl.style.opacity = "0";
+        hintEl.style.transform = "translateY(-50%) scale(0.5)";
+        if (dx >= 48) startReply(sender, previewText);
+      });
+    }
 
     function loadMessages() {
       const ref = db.ref("private_room/messages"); ref.off();
@@ -979,32 +1330,166 @@
         messagesEl.innerHTML = "";
         snap.forEach(child => {
           const data = child.val(), key = child.key;
-          const wrap = document.createElement("div"); wrap.className = `msg-wrap ${data.sender === currentUser ? "me" : "other"}`;
+          const isMe = data.sender === currentUser;
+          const wrap = document.createElement("div"); wrap.className = `msg-wrap ${isMe ? "me" : "other"}`;
+
+          const hint = document.createElement("div");
+          hint.className = "swipe-reply-hint";
+          hint.textContent = "↩";
+          wrap.appendChild(hint);
+
           const bubble = document.createElement("div"); bubble.className = "msg";
-          if (data.audio) {
-            bubble.innerHTML = `<audio controls class="voice-msg" src="${data.audio}"></audio><div class="msg-meta">${data.time || ""}</div>`;
-          } else {
-            bubble.innerHTML = `<div>${escapeHtml(data.text || "")}</div><div class="msg-meta">${data.time || ""}</div>`;
+          const ticksHtml = isMe ? `<span class="msg-ticks">✓✓</span>` : "";
+          const editedHtml = data.edited ? `<span class="edited-tag">(edited)</span>` : "";
+
+          let quoteHtml = "";
+          if (data.replyTo && data.replyTo.text) {
+            quoteHtml = `<div class="quoted-box"><div class="quoted-sender">${escapeHtml(data.replyTo.sender || "")}</div><div class="quoted-text">${escapeHtml(data.replyTo.text)}</div></div>`;
           }
-          const delBtn = document.createElement("button"); delBtn.className = "del-single-btn"; delBtn.textContent = "🗑️ Delete";
-          bubble.addEventListener("click", e => {
-            if (e.target.tagName === "AUDIO") return;
-            document.querySelectorAll(".msg-wrap.show-del").forEach(el => { if (el !== wrap) el.classList.remove("show-del"); });
-            wrap.classList.toggle("show-del");
+
+          let previewLabel = data.text || (data.image ? "📷 Photo" : data.audio ? "🎤 Voice message" : "Message");
+
+          if (data.image) {
+            bubble.innerHTML = `${quoteHtml}<img class="chat-photo" src="${data.image}" alt="photo" /><div class="msg-meta">${data.time || ""} ${ticksHtml}</div>`;
+            const imgEl = bubble.querySelector(".chat-photo");
+            imgEl.addEventListener("click", e => { e.stopPropagation(); openLightbox(data.image); });
+          } else if (data.audio) {
+            bubble.innerHTML = `${quoteHtml}<audio controls class="voice-msg" src="${data.audio}"></audio><div class="msg-meta">${data.time || ""} ${ticksHtml}</div>`;
+          } else {
+            bubble.innerHTML = `${quoteHtml}<div>${escapeHtml(data.text || "")}</div><div class="msg-meta">${editedHtml} ${data.time || ""} ${ticksHtml}</div>`;
+          }
+
+          if (data.reaction) {
+            const rx = document.createElement("div");
+            rx.className = "msg-reaction";
+            rx.textContent = data.reaction;
+            bubble.appendChild(rx);
+          }
+
+          const picker = document.createElement("div");
+          picker.className = "emoji-picker-bar";
+          customEmojis.forEach(em => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "emoji-opt";
+            btn.textContent = em;
+            btn.addEventListener("click", e => {
+              e.stopPropagation();
+              if (!key) return;
+              const newRx = data.reaction === em ? null : em;
+              playPopSound();
+              db.ref(`private_room/messages/${key}/reaction`).set(newRx);
+              wrap.classList.remove("show-actions");
+            });
+            picker.appendChild(btn);
           });
-          delBtn.addEventListener("click", e => { e.stopPropagation(); if (key) db.ref(`private_room/messages/${key}`).remove(); });
-          wrap.appendChild(bubble); wrap.appendChild(delBtn); messagesEl.appendChild(wrap);
+
+          const actRow = document.createElement("div");
+          actRow.className = "msg-action-row";
+
+          const repBtn = document.createElement("button");
+          repBtn.type = "button";
+          repBtn.className = "mini-act-btn";
+          repBtn.textContent = "↩ Reply";
+          repBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            wrap.classList.remove("show-actions");
+            startReply(data.sender || "User", previewLabel);
+          });
+          actRow.appendChild(repBtn);
+
+          if (data.text) {
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "mini-act-btn";
+            copyBtn.textContent = "📋 Copy";
+            copyBtn.addEventListener("click", e => {
+              e.stopPropagation();
+              if (navigator.clipboard) navigator.clipboard.writeText(data.text);
+              wrap.classList.remove("show-actions");
+              showToast("Copied!");
+            });
+            actRow.appendChild(copyBtn);
+
+            if (isMe && key) {
+              const editBtn = document.createElement("button");
+              editBtn.type = "button";
+              editBtn.className = "mini-act-btn";
+              editBtn.textContent = "✏️ Edit";
+              editBtn.addEventListener("click", e => {
+                e.stopPropagation();
+                wrap.classList.remove("show-actions");
+                startEdit(key, data.text);
+              });
+              actRow.appendChild(editBtn);
+            }
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mini-act-btn del";
+          delBtn.textContent = "🗑️ Delete";
+          delBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            if (key) db.ref(`private_room/messages/${key}`).remove();
+          });
+          actRow.appendChild(delBtn);
+
+          bubble.addEventListener("click", e => {
+            if (e.target.tagName === "AUDIO" || e.target.tagName === "IMG") return;
+            document.querySelectorAll(".msg-wrap.show-actions").forEach(el => { if (el !== wrap) el.classList.remove("show-actions"); });
+            wrap.classList.toggle("show-actions");
+          });
+
+          attachSwipeToReply(wrap, hint, data.sender || "User", previewLabel);
+
+          wrap.appendChild(bubble);
+          wrap.appendChild(picker);
+          wrap.appendChild(actRow);
+          messagesEl.appendChild(wrap);
         });
-        scrollToBottom();
+        scrollToBottom(false);
       });
     }
 
     function sendMessage() {
       const text = msgInput.value.trim(); if (!text) return;
       playIosClick("send");
+      setTyping(false);
+
+      if (editingKey) {
+        db.ref(`private_room/messages/${editingKey}`).update({ text, edited: true });
+        editingKey = null;
+        msgInput.value = ""; prevInputLen = 0; clearReply();
+        return;
+      }
+
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      setTyping(false); db.ref("private_room/messages").push({ text, sender: currentUser, time });
-      msgInput.value = ""; prevInputLen = 0;
+      const payload = { text, sender: currentUser, time };
+      if (replyingTo) payload.replyTo = replyingTo;
+      db.ref("private_room/messages").push(payload);
+      msgInput.value = ""; prevInputLen = 0; clearReply();
+      scrollToBottom(true);
+    }
+
+    if (photoBtn && photoInput) {
+      photoBtn.addEventListener("click", () => photoInput.click());
+      photoInput.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = event => {
+          playIosClick("send");
+          const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const payload = { image: event.target.result, sender: currentUser, time };
+          if (replyingTo) payload.replyTo = replyingTo;
+          db.ref("private_room/messages").push(payload);
+          clearReply();
+          scrollToBottom(true);
+        };
+        reader.readAsDataURL(file);
+        photoInput.value = "";
+      });
     }
 
     if (micBtn) {
@@ -1023,8 +1508,13 @@
             const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
             const reader = new FileReader();
             reader.onloadend = () => {
+              playIosClick("send");
               const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-              db.ref("private_room/messages").push({ audio: reader.result, sender: currentUser, time });
+              const payload = { audio: reader.result, sender: currentUser, time };
+              if (replyingTo) payload.replyTo = replyingTo;
+              db.ref("private_room/messages").push(payload);
+              clearReply();
+              scrollToBottom(true);
             };
             reader.readAsDataURL(blob);
           };
