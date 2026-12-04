@@ -23,49 +23,21 @@
       --win: #34d399;
       --text: #f8fafc;
       --muted: rgba(226, 232, 240, 0.52);
+      --chat-blur: 20px;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    body.theme-sunset {
-      --accent: #fb923c;
-      --accent-2: #f43f5e;
-      --blob-1: #f97316;
-      --blob-2: #e11d48;
-      --blob-3: #f59e0b;
-    }
-    body.theme-emerald {
-      --accent: #34d399;
-      --accent-2: #06b6d4;
-      --blob-1: #10b981;
-      --blob-2: #0284c7;
-      --blob-3: #14b8a6;
-    }
-    body.theme-rose {
-      --accent: #f472b6;
-      --accent-2: #a855f7;
-      --blob-1: #ec4899;
-      --blob-2: #9333ea;
-      --blob-3: #fb7185;
-    }
+    body.theme-sunset { --accent: #fb923c; --accent-2: #f43f5e; --blob-1: #f97316; --blob-2: #e11d48; --blob-3: #f59e0b; }
+    body.theme-emerald { --accent: #34d399; --accent-2: #06b6d4; --blob-1: #10b981; --blob-2: #0284c7; --blob-3: #14b8a6; }
+    body.theme-rose { --accent: #f472b6; --accent-2: #a855f7; --blob-1: #ec4899; --blob-2: #9333ea; --blob-3: #fb7185; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      user-select: none;
+      background: var(--bg); color: var(--text); height: 100dvh; overflow: hidden;
+      display: flex; flex-direction: column; position: relative; user-select: none;
     }
+
     .liquid-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .blob { position: absolute; border-radius: 50%; filter: blur(85px); opacity: 0.48; will-change: transform; transition: background 0.6s ease; }
     .blob-1 { width: 320px; height: 320px; background: radial-gradient(circle, var(--blob-1), transparent 70%); top: -80px; left: -60px; animation: float1 14s ease-in-out infinite alternate; }
@@ -77,60 +49,41 @@
 
     .glass {
       background: linear-gradient(135deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-soft), var(--glass-shine);
+      backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft), var(--glass-shine);
     }
-
-    #game-screen {
+        #game-screen {
       position: relative; z-index: 1; display: flex; flex-direction: column;
       height: 100%; width: 100%; max-width: 460px; margin: 0 auto; padding: 16px 0 20px;
     }
-
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin: 0 16px 6px; padding: 10px 14px; border-radius: 22px; gap: 8px;
-    }
-
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin: 0 16px 6px; padding: 10px 14px; border-radius: 22px; gap: 8px; }
     #hub-title {
       font-size: 18px; font-weight: 800; letter-spacing: -0.3px;
       background: linear-gradient(120deg, #ffffff 10%, var(--accent) 60%, var(--accent-2) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      white-space: nowrap;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap;
     }
-
     .top-right-controls { display: flex; align-items: center; gap: 6px; }
-
     .mini-pill-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-      color: #fff; width: 34px; height: 34px; border-radius: 50%;
-      font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s var(--spring), background 0.2s;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25); color: #fff;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.2s var(--spring), background 0.2s;
     }
-    .mini-pill-btn:active { transform: scale(0.9); }
-    .mini-pill-btn.bonus-ready {
-      border-color: rgba(52, 211, 153, 0.65);
-      background: rgba(16, 185, 129, 0.2);
-      animation: bonusPulse 1.8s infinite;
-    }
+    .mini-pill-btn:active { transform: scale(0.88); }
+    .mini-pill-btn.bonus-ready { border-color: rgba(52, 211, 153, 0.65); background: rgba(16, 185, 129, 0.2); animation: bonusPulse 1.8s infinite; }
     @keyframes bonusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); } }
+
     #coin-trigger {
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.06));
-      border: 1px solid rgba(253, 224, 71, 0.35);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(253, 224, 71, 0.35); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(245, 158, 11, 0.16);
       color: #fde68a; padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: 13.5px;
-      font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: 5px;
-      transition: transform 0.2s var(--spring);
+      font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: transform 0.2s var(--spring);
     }
-    #coin-trigger:active { transform: scale(0.92); }
+    #coin-trigger:active { transform: scale(0.91); }
 
     .score-pill {
-      display: flex; align-items: center; gap: 12px;
-      padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.4px; color: var(--muted);
+      display: flex; align-items: center; gap: 12px; padding: 6px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.4px; color: var(--muted);
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
     }
     .score-pill b { color: #fff; font-variant-numeric: tabular-nums; }
@@ -145,12 +98,11 @@
 
     .camera-dial-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 16px 0; touch-action: none; }
     .dial-dot { width: 5px; height: 5px; border-radius: 50%; background: #facc15; box-shadow: 0 0 10px #facc15; }
-    .camera-dial-viewport { position: relative; width: 100%; max-width: 310px; height: 44px; border-radius: 999px; overflow: hidden; cursor: grab; }
-    .camera-dial-viewport:active { cursor: grabbing; }
-    .camera-dial-mask { position: relative; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+    .camera-dial-viewport { position: relative; width: 100%; max-width: 320px; height: 44px; border-radius: 999px; overflow: hidden; cursor: grab; }
+    .camera-dial-mask { position: relative; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%); }
     .dial-track { position: absolute; top: 0; left: 50%; height: 100%; display: flex; align-items: center; will-change: transform; transition: transform 0.42s var(--spring); }
     .dial-track.dragging { transition: none; }
-    .dial-item { flex: 0 0 84px; width: 84px; background: transparent; border: none; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; text-align: center; padding: 8px 0; cursor: pointer; transition: color 0.25s, transform 0.25s var(--spring), text-shadow 0.25s; transform: scale(0.9); }
+    .dial-item { flex: 0 0 80px; width: 80px; background: transparent; border: none; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-align: center; padding: 8px 0; cursor: pointer; transition: color 0.25s, transform 0.25s var(--spring), text-shadow 0.25s; transform: scale(0.9); }
     .dial-item.active { color: #fde047; text-shadow: 0 0 14px rgba(250, 204, 21, 0.65); transform: scale(1.08); }
 
     .status-text {
@@ -163,48 +115,30 @@
     .status-text.lose-badge { border-color: rgba(251, 113, 133, 0.6); color: #fda4af; background: rgba(244, 63, 94, 0.15); }
 
     .action-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); padding: 11px 26px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35); padding: 11px 26px; border-radius: 999px;
       font-size: 13.5px; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 24px rgba(0, 0, 0, 0.28);
       transition: transform 0.2s var(--spring);
     }
-    .action-btn:active { transform: scale(0.93); }
-
-    .xo-board { display: grid; grid-template-columns: repeat(3, 90px); gap: 11px; padding: 15px; border-radius: 30px; }
+    .action-btn:active { transform: scale(0.92); }
+        .xo-board { display: grid; grid-template-columns: repeat(3, 90px); gap: 11px; padding: 15px; border-radius: 30px; }
     .cell {
-      width: 90px; height: 90px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      width: 90px; height: 90px; background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
       border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
       border-radius: 22px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: transform 0.2s var(--spring), background 0.25s, border-color 0.25s;
     }
-    .cell:active { transform: scale(0.91); }
+    .cell:active { transform: scale(0.9); }
     .cell svg { width: 46px; height: 46px; overflow: visible; }
-    .cell .svg-x line {
-      stroke: var(--accent); stroke-width: 7; stroke-linecap: round;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
-      stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawStroke 0.24s var(--spring) forwards;
-    }
+    .cell .svg-x line { stroke: var(--accent); stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8)); stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawStroke 0.24s var(--spring) forwards; }
     .cell .svg-x line:nth-child(2) { animation-delay: 0.08s; }
-    .cell .svg-o circle {
-      stroke: #fb7185; stroke-width: 7; fill: none; stroke-linecap: round;
-      filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.8));
-      stroke-dasharray: 160; stroke-dashoffset: 160; animation: drawStroke 0.3s var(--spring) forwards;
-    }
+    .cell .svg-o circle { stroke: #fb7185; stroke-width: 7; fill: none; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.8)); stroke-dasharray: 160; stroke-dashoffset: 160; animation: drawStroke 0.3s var(--spring) forwards; }
     @keyframes drawStroke { to { stroke-dashoffset: 0; } }
-    .cell.win {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(129, 140, 248, 0.18));
-      border-color: rgba(125, 211, 252, 0.85);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.5), 0 0 24px rgba(56, 189, 248, 0.4);
-      animation: winPulse 0.7s ease;
-    }
+    .cell.win { background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(129, 140, 248, 0.18)); border-color: rgba(125, 211, 252, 0.85); animation: winPulse 0.7s ease; }
     @keyframes winPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
 
-    .rps-arena {
-      display: flex; align-items: center; justify-content: center; gap: 26px;
-      padding: 26px 36px; border-radius: 30px; transition: border-color 0.3s, box-shadow 0.3s;
-    }
+    .rps-arena { display: flex; align-items: center; justify-content: center; gap: 26px; padding: 26px 36px; border-radius: 30px; transition: border-color 0.3s, box-shadow 0.3s; }
     .rps-arena.arena-win { border-color: rgba(52, 211, 153, 0.7); box-shadow: 0 0 32px rgba(16, 185, 129, 0.28), var(--glass-shine); }
     .rps-arena.arena-lose { border-color: rgba(251, 113, 133, 0.7); box-shadow: 0 0 32px rgba(244, 63, 94, 0.25), var(--glass-shine); }
     .rps-hand { font-size: 54px; display: inline-block; transition: transform 0.2s; }
@@ -212,89 +146,48 @@
     @keyframes rpsShake { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-10px) rotate(-10deg)} }
     .rps-vs { font-size: 12px; font-weight: 800; color: #bae6fd; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.28); padding: 6px 11px; border-radius: 999px; }
     .rps-controls { display: flex; gap: 14px; }
-    .rps-btn {
-      width: 78px; height: 78px; border-radius: 24px; font-size: 30px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      transition: transform 0.22s var(--spring), border-color 0.2s;
-    }
+    .rps-btn { width: 78px; height: 78px; border-radius: 24px; font-size: 30px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform 0.22s var(--spring), border-color 0.2s; }
     .rps-btn span { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .rps-btn:active { transform: scale(0.88); border-color: var(--accent); }
-      #memory-grid { display: grid; grid-template-columns: repeat(4, 72px); gap: 10px; padding: 14px; border-radius: 28px; perspective: 800px; }
-    .mem-card {
-      width: 72px; height: 72px; position: relative; cursor: pointer;
-      transform-style: preserve-3d; transition: transform 0.45s var(--spring);
-    }
+    .rps-btn:active { transform: scale(0.87); border-color: var(--accent); }
+
+    #memory-grid { display: grid; grid-template-columns: repeat(4, 72px); gap: 10px; padding: 14px; border-radius: 28px; perspective: 800px; }
+    .mem-card { width: 72px; height: 72px; position: relative; cursor: pointer; transform-style: preserve-3d; transition: transform 0.45s var(--spring); }
     .mem-card.flipped, .mem-card.matched { transform: rotateY(180deg); }
-    .mem-face {
-      position: absolute; inset: 0; border-radius: 18px;
-      display: flex; align-items: center; justify-content: center;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    }
-    .mem-back {
-      background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.28);
-      color: rgba(125, 211, 252, 0.45); font-size: 20px; font-weight: 800;
-    }
-    .mem-front {
-      transform: rotateY(180deg);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18));
-      border: 1px solid rgba(125, 211, 252, 0.65);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
-      font-size: 28px;
-    }
-    .mem-card.matched .mem-front {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(52, 211, 153, 0.14));
-      border-color: rgba(52, 211, 153, 0.8);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.45);
-    }
+    .mem-face { position: absolute; inset: 0; border-radius: 18px; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .mem-back { background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02)); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 1px rgba(255,255,255,0.28); color: rgba(125, 211, 252, 0.45); font-size: 20px; font-weight: 800; }
+    .mem-front { transform: rotateY(180deg); background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.18)); border: 1px solid rgba(125, 211, 252, 0.65); box-shadow: inset 0 1px 1px rgba(255,255,255,0.4); font-size: 28px; }
+    .mem-card.matched .mem-front { background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(52, 211, 153, 0.14)); border-color: rgba(52, 211, 153, 0.8); box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.45); }
 
     .dice-box { display: flex; gap: 22px; perspective: 600px; }
-    .die {
-      width: 92px; height: 92px; border-radius: 24px; padding: 14px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 8px rgba(0,0,0,0.35), 0 14px 28px rgba(0,0,0,0.4);
-      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-      place-items: center; transition: transform 0.2s;
-    }
+    .die { width: 92px; height: 92px; border-radius: 24px; padding: 14px; background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05)); border: 1.5px solid rgba(255, 255, 255, 0.28); box-shadow: inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -4px 8px rgba(0,0,0,0.35), 0 14px 28px rgba(0,0,0,0.4); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; transition: transform 0.2s; }
     .die.rolling { animation: dieTumble 0.22s linear infinite; }
-    @keyframes dieTumble {
-      0% { transform: rotate(0deg) scale(1.04); }
-      25% { transform: rotate(12deg) translateY(-4px) scale(0.96); }
-      50% { transform: rotate(-10deg) translateY(2px) scale(1.05); }
-      75% { transform: rotate(8deg) translateY(-3px) scale(0.98); }
-      100% { transform: rotate(0deg) scale(1.04); }
-    }
-    .pip {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: #f8fafc;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8), inset 0 -2px 3px rgba(0,0,0,0.35);
-      opacity: 0; transform: scale(0.4); transition: all 0.12s;
-    }
+    @keyframes dieTumble { 0% { transform: rotate(0deg) scale(1.04); } 25% { transform: rotate(12deg) translateY(-4px) scale(0.96); } 50% { transform: rotate(-10deg) translateY(2px) scale(1.05); } 75% { transform: rotate(8deg) translateY(-3px) scale(0.98); } 100% { transform: rotate(0deg) scale(1.04); } }
+    .pip { width: 14px; height: 14px; border-radius: 50%; background: #f8fafc; box-shadow: 0 0 10px rgba(56, 189, 248, 0.8), inset 0 -2px 3px rgba(0,0,0,0.35); opacity: 0; transform: scale(0.4); transition: all 0.12s; }
     .pip.on { opacity: 1; transform: scale(1); }
     .dice-btns { display: flex; gap: 12px; }
-    .dice-choice-btn {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 10px 22px; min-width: 126px;
-    }
+    .dice-choice-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 22px; min-width: 126px; }
     .dice-choice-btn small { font-size: 10px; opacity: 0.8; font-weight: 600; }
 
-    #toast {
+    /* 5th Game: Speed Tap */
+    .tap-arena { width: 164px; height: 164px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.16)); border: 2px solid rgba(255, 255, 255, 0.28); transition: transform 0.12s var(--spring), box-shadow 0.2s; }
+    .tap-arena:active { transform: scale(0.9); box-shadow: 0 0 28px rgba(56, 189, 248, 0.45); }
+    #tap-count-big { font-size: 40px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    #tap-timer-label { font-size: 12px; font-weight: 700; color: #fde047; }
+        #toast {
       position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(90px);
-      background: rgba(15, 23, 42, 0.78); color: #fff; padding: 11px 22px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82); color: #fff; padding: 11px 22px; border-radius: 999px;
       font-size: 13px; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255,255,255,0.28);
       opacity: 0; transition: all 0.32s var(--spring); pointer-events: none; z-index: 999;
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    #pin-modal {
-      position: fixed; inset: 0; background: rgba(5, 6, 11, 0.62);
+    #pin-modal, #pin-change-modal {
+      position: fixed; inset: 0; background: rgba(5, 6, 11, 0.72);
       backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%);
-      display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
+      display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 120; padding: 20px;
     }
-    #pin-modal.active { display: flex; animation: liquidIn 0.26s var(--spring); }
+    #pin-modal.active, #pin-change-modal.active { display: flex; animation: liquidIn 0.26s var(--spring); }
     @keyframes liquidIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
     .pin-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px; }
     #pin-dots { display: flex; gap: 18px; margin-bottom: 38px; }
@@ -303,117 +196,82 @@
     #pin-dots.shake { animation: shake 0.3s; }
     @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
     .keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 16px; }
-    .key-btn {
-      width: 76px; height: 76px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16);
-      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.32), 0 8px 20px rgba(0,0,0,0.3);
-      color: #fff; font-size: 24px; font-weight: 600; cursor: pointer;
-      transition: transform 0.16s var(--spring), background 0.16s;
-    }
+    .key-btn { width: 76px; height: 76px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03)); box-shadow: inset 0 1px 1px rgba(255,255,255,0.32), 0 8px 20px rgba(0,0,0,0.3); color: #fff; font-size: 24px; font-weight: 600; cursor: pointer; transition: transform 0.16s var(--spring), background 0.16s; }
     .key-btn:active { background: rgba(255, 255, 255, 0.28); transform: scale(0.9); }
 
-    #chat-screen {
+    .pin-changer-card { width: 100%; max-width: 340px; padding: 22px; border-radius: 26px; display: flex; flex-direction: column; gap: 14px; }
+    .pin-changer-card h3 { font-size: 17px; font-weight: 800; text-align: center; }
+    .pin-input { width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #fff; font-size: 16px; text-align: center; letter-spacing: 6px; outline: none; }
+    .modal-btn-row { display: flex; gap: 10px; justify-content: center; }
+        #chat-screen {
       position: relative; z-index: 2; display: none; flex-direction: column;
-      height: 100%; width: 100%; max-width: 480px; margin: 0 auto; padding: 12px 12px 14px; gap: 10px;
-      user-select: text;
+      height: 100%; width: 100%; max-width: 480px; margin: 0 auto; padding: 12px 12px 14px; gap: 8px;
+      user-select: text; background-size: cover; background-position: center;
     }
     #chat-screen.active { display: flex; animation: liquidIn 0.3s var(--spring); }
-    .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 24px; z-index: 10; }
-    .chat-title-wrap { display: flex; flex-direction: column; gap: 2px; }
-    .chat-title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
-    #conn-dot { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; transition: 0.3s; }
+    .chat-header { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 24px; z-index: 10; gap: 6px; }
+    .chat-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .chat-title-row { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; }
+    #conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444; transition: 0.3s; flex-shrink: 0; }
     #conn-dot.online { background: #34d399; box-shadow: 0 0 12px #34d399; }
-    #user-label { font-size: 12px; color: var(--muted); cursor: pointer; }
+    #presence-sub { font-size: 10.5px; color: #86efac; font-weight: 600; }
+    #user-label { font-size: 11.5px; color: var(--muted); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     #user-label.typing { color: var(--accent); font-weight: 600; }
-    .chat-actions { display: flex; gap: 6px; }
+    .chat-actions { display: flex; gap: 5px; flex-shrink: 0; }
     .hdr-btn {
       background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25); padding: 8px 11px; border-radius: 14px;
-      font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.18s var(--spring), background 0.25s, border-color 0.25s;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25); padding: 7px 9px; border-radius: 13px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform 0.18s var(--spring), background 0.25s;
       display: flex; align-items: center; justify-content: center;
     }
-    .hdr-btn:active { transform: scale(0.91); }
+    .hdr-btn:active { transform: scale(0.9); }
 
-    #sound-toggle-btn { width: 38px; height: 36px; padding: 0; position: relative; }
-    #sound-toggle-btn svg { width: 18px; height: 18px; overflow: visible; }
+    #search-bar-wrap { display: none; padding: 6px 12px; border-radius: 18px; align-items: center; gap: 8px; }
+    #search-bar-wrap.active { display: flex; animation: liquidIn 0.2s var(--spring); }
+    #chat-search-input { flex: 1; background: transparent; border: none; color: #fff; font-size: 13.5px; outline: none; }
+
+    #wallpaper-bar-wrap { display: none; padding: 8px 12px; border-radius: 18px; flex-direction: column; gap: 8px; }
+    #wallpaper-bar-wrap.active { display: flex; animation: liquidIn 0.2s var(--spring); }
+    .wp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    #blur-slider { flex: 1; accent-color: var(--accent); }
+
+    #sound-toggle-btn { width: 34px; height: 34px; padding: 0; position: relative; }
+    #sound-toggle-btn svg { width: 17px; height: 17px; overflow: visible; }
     #sound-toggle-btn .bell-body { transform-origin: 12px 4px; transition: stroke 0.25s; }
     #sound-toggle-btn.ringing .bell-body { animation: iosBellRing 0.55s var(--spring); }
-    @keyframes iosBellRing {
-      0% { transform: rotate(0deg); }
-      20% { transform: rotate(18deg); }
-      40% { transform: rotate(-15deg); }
-      60% { transform: rotate(10deg); }
-      80% { transform: rotate(-6deg); }
-      100% { transform: rotate(0deg); }
-    }
-    #sound-toggle-btn .mute-slash {
-      stroke: #ff3b5c; stroke-width: 2.3; stroke-linecap: round;
-      stroke-dasharray: 28; stroke-dashoffset: 28;
-      transition: stroke-dashoffset 0.32s var(--spring);
-    }
-    #sound-toggle-btn.muted {
-      background: rgba(255, 59, 92, 0.16);
-      border-color: rgba(255, 59, 92, 0.42);
-    }
+    @keyframes iosBellRing { 0% { transform: rotate(0deg); } 20% { transform: rotate(18deg); } 40% { transform: rotate(-15deg); } 60% { transform: rotate(10deg); } 80% { transform: rotate(-6deg); } 100% { transform: rotate(0deg); } }
+    #sound-toggle-btn .mute-slash { stroke: #ff3b5c; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 28; stroke-dashoffset: 28; transition: stroke-dashoffset 0.32s var(--spring); }
+    #sound-toggle-btn.muted { background: rgba(255, 59, 92, 0.16); border-color: rgba(255, 59, 92, 0.42); }
     #sound-toggle-btn.muted .bell-body { stroke: rgba(248, 250, 252, 0.55); }
     #sound-toggle-btn.muted .mute-slash { stroke-dashoffset: 0; }
-          .messages-wrap { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .messages-wrap { position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
     #messages { flex: 1; overflow-y: auto; padding: 8px 4px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; overflow-x: hidden; }
     #messages::-webkit-scrollbar { width: 0; }
 
     #scroll-bottom-btn {
-      position: absolute; right: 10px; bottom: 12px; z-index: 15;
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.82); color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(18px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      font-size: 16px; font-weight: 700; cursor: pointer;
-      display: none; align-items: center; justify-content: center;
-      transition: transform 0.2s var(--spring);
+      position: absolute; right: 10px; bottom: 12px; z-index: 15; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(18px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); font-size: 16px; font-weight: 700;
+      cursor: pointer; display: none; align-items: center; justify-content: center; transition: transform 0.2s var(--spring);
     }
     #scroll-bottom-btn.show { display: flex; animation: liquidIn 0.2s var(--spring); }
     #scroll-bottom-btn:active { transform: scale(0.9); }
 
-    .msg-wrap {
-      display: flex; flex-direction: column; max-width: 82%; position: relative;
-      animation: msgPop 0.24s var(--spring); touch-action: pan-y; will-change: transform;
-    }
+    .msg-wrap { display: flex; flex-direction: column; max-width: 82%; position: relative; animation: msgPop 0.24s var(--spring); touch-action: pan-y; will-change: transform; }
     @keyframes msgPop { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .msg-wrap.me { align-self: flex-end; align-items: flex-end; }
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
 
-    .swipe-reply-hint {
-      position: absolute; left: -34px; top: 50%; transform: translateY(-50%) scale(0.5);
-      width: 26px; height: 26px; border-radius: 50%;
-      background: rgba(56, 189, 248, 0.25); border: 1px solid rgba(125, 211, 252, 0.5);
-      color: var(--accent); display: flex; align-items: center; justify-content: center;
-      font-size: 13px; opacity: 0; transition: opacity 0.15s, transform 0.15s; pointer-events: none;
-    }
+    .swipe-reply-hint { position: absolute; left: -34px; top: 50%; transform: translateY(-50%) scale(0.5); width: 26px; height: 26px; border-radius: 50%; background: rgba(56, 189, 248, 0.25); border: 1px solid rgba(125, 211, 252, 0.5); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; opacity: 0; transition: opacity 0.15s, transform 0.15s; pointer-events: none; }
 
     .msg {
       padding: 11px 16px; border-radius: 22px; font-size: 14.5px; line-height: 1.45; word-break: break-word; cursor: pointer;
-      backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
-      position: relative;
+      backdrop-filter: blur(var(--chat-blur)) saturate(160%); -webkit-backdrop-filter: blur(var(--chat-blur)) saturate(160%); position: relative;
     }
-    .msg-wrap.me .msg {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.58), rgba(124, 58, 237, 0.65));
-      border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), 0 8px 20px rgba(56, 189, 248, 0.18);
-      color: #fff; border-bottom-right-radius: 6px;
-    }
-    .msg-wrap.other .msg {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
-      border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
-      color: #f8fafc; border-bottom-left-radius: 6px;
-    }
+    .msg-wrap.me .msg { background: linear-gradient(135deg, rgba(56, 189, 248, 0.62), rgba(124, 58, 237, 0.68)); border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), 0 8px 20px rgba(56, 189, 248, 0.18); color: #fff; border-bottom-right-radius: 6px; }
+    .msg-wrap.other .msg { background: linear-gradient(135deg, rgba(15, 23, 42, 0.65), rgba(30, 41, 59, 0.45)); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25); color: #f8fafc; border-bottom-left-radius: 6px; }
 
-    .quoted-box {
-      background: rgba(5, 6, 11, 0.34);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
+    .quoted-box { background: rgba(5, 6, 11, 0.34); border-left: 3px solid var(--accent); border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; font-size: 12px; }
     .quoted-sender { font-weight: 700; color: var(--accent); font-size: 11px; margin-bottom: 1px; }
     .quoted-text { color: rgba(248, 250, 252, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
 
@@ -421,93 +279,50 @@
     .msg-ticks { color: #7dd3fc; font-weight: 700; }
     .edited-tag { font-style: italic; opacity: 0.85; }
     .chat-photo { max-width: 210px; max-height: 240px; border-radius: 14px; display: block; object-fit: cover; margin-bottom: 4px; cursor: zoom-in; }
-    .msg-reaction {
-      margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 13px;
-      background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.22);
-      display: inline-block; animation: msgPop 0.2s var(--spring);
-    }
+    .msg-reaction { margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 13px; background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.22); display: inline-block; animation: msgPop 0.2s var(--spring); }
 
-    .emoji-picker-bar {
-      display: none; gap: 6px; margin-top: 6px; padding: 6px 10px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(20px); box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    }
+    .emoji-picker-bar { display: none; gap: 6px; margin-top: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(20px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
     .msg-wrap.show-actions .emoji-picker-bar { display: flex; animation: liquidIn 0.2s var(--spring); }
-    .emoji-opt {
-      background: transparent; border: none; font-size: 18px; cursor: pointer;
-      padding: 2px 4px; border-radius: 50%; transition: transform 0.16s var(--spring);
-    }
+    .emoji-opt { background: transparent; border: none; font-size: 18px; cursor: pointer; padding: 2px 4px; border-radius: 50%; transition: transform 0.16s var(--spring); }
     .emoji-opt:active { transform: scale(1.3); }
 
     .msg-action-row { display: none; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
     .msg-wrap.show-actions .msg-action-row { display: flex; animation: liquidIn 0.2s var(--spring); }
-    .mini-act-btn {
-      background: rgba(255, 255, 255, 0.1); color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(12px);
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-    .mini-act-btn.del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(248, 113, 113, 0.35); }
+    .mini-act-btn { background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(12px); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .mini-act-btn.del { background: rgba(239, 68, 68, 0.25); color: #fecaca; border-color: rgba(248, 113, 113, 0.35); }
 
-    #typing-bubble {
-      display: none; align-self: flex-start; padding: 10px 15px; border-radius: 20px; border-bottom-left-radius: 6px;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
-      gap: 5px; align-items: center; margin-top: 2px;
-    }
+    #typing-bubble { display: none; align-self: flex-start; padding: 10px 15px; border-radius: 20px; border-bottom-left-radius: 6px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.14); gap: 5px; align-items: center; margin-top: 2px; }
     #typing-bubble.active { display: flex; animation: msgPop 0.22s var(--spring); }
-    .t-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-      animation: typingBounce 1.2s infinite ease-in-out;
-    }
+    .t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: typingBounce 1.2s infinite ease-in-out; }
     .t-dot:nth-child(2) { animation-delay: 0.18s; }
     .t-dot:nth-child(3) { animation-delay: 0.36s; }
     @keyframes typingBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-5px); opacity: 1; } }
 
-    #reply-preview-bar {
-      display: none; align-items: center; justify-content: space-between;
-      padding: 8px 14px; border-radius: 18px;
-      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(56, 189, 248, 0.35);
-      border-left: 3px solid var(--accent);
-    }
+    #reply-preview-bar { display: none; align-items: center; justify-content: space-between; padding: 8px 14px; border-radius: 18px; background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(56, 189, 248, 0.35); border-left: 3px solid var(--accent); }
     #reply-preview-bar.active { display: flex; animation: liquidIn 0.2s var(--spring); }
     .reply-prev-info { display: flex; flex-direction: column; overflow: hidden; padding-right: 10px; }
     #reply-prev-sender { font-size: 11.5px; font-weight: 700; color: var(--accent); }
     #reply-prev-text { font-size: 12.5px; color: rgba(248, 250, 252, 0.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #cancel-reply-btn {
-      background: rgba(255,255,255,0.1); border: none; color: #cbd5e1; width: 24px; height: 24px;
-      border-radius: 50%; font-size: 12px; cursor: pointer; flex-shrink: 0;
-    }
+    #cancel-reply-btn { background: rgba(255,255,255,0.1); border: none; color: #cbd5e1; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; cursor: pointer; flex-shrink: 0; }
 
-    .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; }
-    #msg-input { flex: 1; background: transparent; border: none; color: #fff; padding: 8px 4px; font-size: 14.5px; outline: none; }
+    .chat-input-bar { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 10px; border-radius: 999px; width: 100%; overflow: hidden; }
+    #msg-input { flex: 1; min-width: 0; width: 100%; background: transparent; border: none; color: #fff; padding: 8px 4px; font-size: 14.5px; outline: none; }
     #msg-input::placeholder { color: rgba(226, 232, 240, 0.45); }
-    #send-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 6px 16px rgba(56, 189, 248, 0.32); transition: transform 0.18s var(--spring);
-    }
-    #send-btn:active { transform: scale(0.92); }
-    #photo-btn, #mic-btn {
-      background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.28); border-radius: 50%; width: 40px; height: 40px;
-      font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: all 0.22s var(--spring);
-    }
-    #photo-btn:active, #mic-btn:active { transform: scale(0.9); }
+    #send-btn { flex-shrink: 0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); padding: 9px 15px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 6px 16px rgba(56, 189, 248, 0.32); transition: transform 0.18s var(--spring); }
+    #send-btn:active { transform: scale(0.9); }
+    #photo-btn, #mic-btn { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 1px rgba(255,255,255,0.28); border-radius: 50%; width: 38px; height: 38px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.22s var(--spring); }
+    #photo-btn:active, #mic-btn:active { transform: scale(0.88); }
     #mic-btn.recording { background: var(--danger); border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 0 20px rgba(255, 59, 92, 0.8); animation: pulseMic 1s infinite; }
     @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-    .voice-msg { width: 210px; height: 36px; margin-top: 2px; border-radius: 20px; }
+    .voice-msg { width: 195px; height: 36px; margin-top: 2px; border-radius: 20px; }
 
-    #lightbox-modal {
-      position: fixed; inset: 0; z-index: 250; background: rgba(5, 6, 11, 0.88);
-      backdrop-filter: blur(26px); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
-    }
+    #lightbox-modal { position: fixed; inset: 0; z-index: 250; background: rgba(5, 6, 11, 0.88); backdrop-filter: blur(26px); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
     #lightbox-modal.active { display: flex; animation: liquidIn 0.24s var(--spring); }
     #lightbox-img { max-width: 94vw; max-height: 76vh; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); object-fit: contain; }
     .lightbox-bar { display: flex; gap: 12px; margin-top: 18px; }
   </style>
 </head>
-    <body>
-
+<body>
   <div class="liquid-bg">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -528,10 +343,8 @@
       <div class="games-track" id="games-track">
         <div class="game-panel" data-title="XO Classic">
           <div class="score-pill">
-            <span class="sc-you">YOU <b id="xo-sc-you">0</b></span>
-            <span>•</span>
-            <span class="sc-bot">BOT <b id="xo-sc-bot">0</b></span>
-            <span>•</span>
+            <span class="sc-you">YOU <b id="xo-sc-you">0</b></span><span>•</span>
+            <span class="sc-bot">BOT <b id="xo-sc-bot">0</b></span><span>•</span>
             <span class="sc-best">🔥 <b id="xo-best">0</b></span>
           </div>
           <div id="xo-status" class="status-text">Your Turn (X)</div>
@@ -545,17 +358,13 @@
 
         <div class="game-panel" data-title="Rock Paper">
           <div class="score-pill">
-            <span class="sc-you">YOU <b id="rps-sc-you">0</b></span>
-            <span>•</span>
-            <span class="sc-bot">BOT <b id="rps-sc-bot">0</b></span>
-            <span>•</span>
+            <span class="sc-you">YOU <b id="rps-sc-you">0</b></span><span>•</span>
+            <span class="sc-bot">BOT <b id="rps-sc-bot">0</b></span><span>•</span>
             <span class="sc-best">🔥 <b id="rps-best">0</b></span>
           </div>
           <div id="rps-status" class="status-text">Choose your move</div>
           <div class="rps-arena glass" id="rps-arena">
-            <span id="rps-you" class="rps-hand">✊</span>
-            <span class="rps-vs">VS</span>
-            <span id="rps-bot" class="rps-hand">🤖</span>
+            <span id="rps-you" class="rps-hand">✊</span><span class="rps-vs">VS</span><span id="rps-bot" class="rps-hand">🤖</span>
           </div>
           <div class="rps-controls">
             <button class="rps-btn glass" data-move="rock">✊<span>Rock</span></button>
@@ -563,11 +372,9 @@
             <button class="rps-btn glass" data-move="scissors">✌️<span>Scissors</span></button>
           </div>
         </div>
-
-        <div class="game-panel" data-title="Memory Match">
+                <div class="game-panel" data-title="Memory Match">
           <div class="score-pill">
-            <span class="sc-you">WINS <b id="mem-wins">0</b></span>
-            <span>•</span>
+            <span class="sc-you">WINS <b id="mem-wins">0</b></span><span>•</span>
             <span class="sc-best">🔥 BEST <b id="mem-best">0</b></span>
           </div>
           <div id="mem-status" class="status-text">Moves left: 14</div>
@@ -577,20 +384,31 @@
 
         <div class="game-panel" data-title="Lucky 7 Dice">
           <div class="score-pill">
-            <span class="sc-you">STREAK <b id="dice-streak">0</b></span>
-            <span>•</span>
+            <span class="sc-you">STREAK <b id="dice-streak">0</b></span><span>•</span>
             <span class="sc-best">🔥 BEST <b id="dice-best">0</b></span>
           </div>
           <div id="dice-status" class="status-text">Predict Under 7 or Over 7</div>
           <div class="dice-box">
-            <div id="die-1" class="die"></div>
-            <div id="die-2" class="die"></div>
+            <div id="die-1" class="die"></div><div id="die-2" class="die"></div>
           </div>
           <div id="dice-sum" class="status-text">Total: 7</div>
           <div class="dice-btns">
             <button id="btn-under" class="action-btn dice-choice-btn">Under 7<small>2 – 6 (+2 🪙)</small></button>
             <button id="btn-over" class="action-btn dice-choice-btn">Over 7<small>8 – 12 (+2 🪙)</small></button>
           </div>
+        </div>
+
+        <div class="game-panel" data-title="Speed Tap">
+          <div class="score-pill">
+            <span class="sc-you">SCORE <b id="tap-score-val">0</b></span><span>•</span>
+            <span class="sc-best">🔥 BEST <b id="tap-best-val">0</b></span>
+          </div>
+          <div id="tap-status" class="status-text">Tap circle fast for 5s! (15+ taps = +3 🪙)</div>
+          <div id="tap-arena" class="tap-arena">
+            <div id="tap-count-big">0</div>
+            <div id="tap-timer-label">5.0s</div>
+          </div>
+          <button id="tap-start-btn" class="action-btn">Start Sprint</button>
         </div>
       </div>
     </div>
@@ -604,13 +422,13 @@
             <button class="dial-item" data-index="1">RPS</button>
             <button class="dial-item" data-index="2">MEMORY</button>
             <button class="dial-item" data-index="3">DICE</button>
+            <button class="dial-item" data-index="4">TAP</button>
           </div>
         </div>
       </div>
     </div>
   </div>
-
-  <div id="pin-modal">
+    <div id="pin-modal">
     <div class="pin-title">Enter Passcode</div>
     <div id="pin-dots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
@@ -623,13 +441,26 @@
     </div>
   </div>
 
+  <div id="pin-change-modal">
+    <div class="pin-changer-card glass">
+      <h3>🔑 Change Chat PIN</h3>
+      <input id="new-pin-input" class="pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div class="modal-btn-row">
+        <button id="save-new-pin-btn" class="action-btn" type="button">Save PIN</button>
+        <button id="close-pin-changer-btn" class="action-btn" type="button" style="background:rgba(255,255,255,0.14);">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <div id="chat-screen">
     <div class="chat-header glass">
       <div class="chat-title-wrap">
-        <div class="chat-title-row"><span id="conn-dot"></span> Private Room</div>
+        <div class="chat-title-row"><span id="conn-dot"></span> Private Room <span id="presence-sub">• Online</span></div>
         <div id="user-label">Online as: Me (tap to switch)</div>
       </div>
       <div class="chat-actions">
+        <button id="search-toggle-btn" class="hdr-btn" title="Search">🔍</button>
+        <button id="wp-toggle-btn" class="hdr-btn" title="Wallpaper & Blur">🖼️</button>
         <button id="sound-toggle-btn" class="hdr-btn" title="Sound & Haptics">
           <svg viewBox="0 0 24 24" fill="none">
             <path class="bell-body" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -637,15 +468,31 @@
           </svg>
         </button>
         <button id="clear-chat-btn" class="hdr-btn">🗑️</button>
-        <button id="lock-btn" class="hdr-btn">🔒 Lock</button>
+        <button id="lock-btn" class="hdr-btn">🔒</button>
+      </div>
+    </div>
+
+    <div id="search-bar-wrap" class="glass">
+      <span>🔍</span>
+      <input id="chat-search-input" type="text" placeholder="Search messages..." />
+      <button id="close-search-btn" class="hdr-btn" type="button">✕</button>
+    </div>
+
+    <div id="wallpaper-bar-wrap" class="glass">
+      <div class="wp-row">
+        <span>Blur: <b id="blur-val-label">20px</b></span>
+        <input id="blur-slider" type="range" min="4" max="36" value="20" />
+      </div>
+      <div class="wp-row">
+        <input id="wp-file-input" type="file" accept="image/*" style="display:none;" />
+        <button id="pick-wp-btn" class="mini-act-btn" type="button">Set Wallpaper</button>
+        <button id="reset-wp-btn" class="mini-act-btn del" type="button">Reset BG</button>
       </div>
     </div>
 
     <div class="messages-wrap">
       <div id="messages"></div>
-      <div id="typing-bubble">
-        <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-      </div>
+      <div id="typing-bubble"><span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span></div>
       <button id="scroll-bottom-btn" type="button" title="Scroll to bottom">↓</button>
     </div>
 
@@ -673,11 +520,11 @@
       <button id="lightbox-close" class="action-btn" type="button" style="background:rgba(255,255,255,0.14);">✕ Close</button>
     </div>
   </div>
-
   <div id="toast"></div>
+    <script>
+    const MASTER_PIN = "1919";
+    let activeChatPin = localStorage.getItem("custom_chat_pin") || "9981";
 
-  <script>
-    const SECRET_PIN = "9981";
     const firebaseConfig = {
       apiKey: "AIzaSyBhFCpOp-Y76UrqAl0o440wGFxfnVvm48w",
       databaseURL: "https://xo-game-de22d-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -702,10 +549,7 @@
 
     let soundEnabled = localStorage.getItem("ios_sound") !== "off";
     const soundToggleBtn = document.getElementById("sound-toggle-btn");
-    function syncBellUI() {
-      if (!soundToggleBtn) return;
-      soundToggleBtn.classList.toggle("muted", !soundEnabled);
-    }
+    const syncBellUI = () => soundToggleBtn && soundToggleBtn.classList.toggle("muted", !soundEnabled);
     syncBellUI();
 
     let audioCtx = null;
@@ -721,17 +565,11 @@
     function playPopSound() {
       if (!soundEnabled) return;
       if (navigator.vibrate) navigator.vibrate(10);
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(550, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-      gain.gain.setValueAtTime(0.11, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.11);
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(560, now); osc.frequency.exponentialRampToValueAtTime(920, now + 0.08);
+      gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.11);
     }
 
     function playIosClick(type = "key") {
@@ -741,125 +579,74 @@
         else if (type === "lose") navigator.vibrate([30]);
         else navigator.vibrate(type === "del" ? 12 : 7);
       }
-      const ctx = getAudioCtx();
-      if (!ctx) return;
+      const ctx = getAudioCtx(); if (!ctx) return;
       const now = ctx.currentTime;
-
       if (type === "win") {
         [523.25, 659.25, 783.99].forEach((freq, i) => {
           const o = ctx.createOscillator(), g = ctx.createGain();
           o.type = "sine"; o.frequency.setValueAtTime(freq, now + i * 0.06);
-          g.gain.setValueAtTime(0.08, now + i * 0.06);
-          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.24);
+          g.gain.setValueAtTime(0.08, now + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+          o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.24);
         });
         return;
       }
-
       if (type === "lose") {
         const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "triangle"; o.frequency.setValueAtTime(220, now);
-        o.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+        o.type = "triangle"; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(110, now + 0.18);
         g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(now); o.stop(now + 0.22);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.22);
         return;
       }
-
       if (type === "send") { playPopSound(); return; }
 
-      const bufSize = Math.floor(ctx.sampleRate * 0.014);
-      const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
+      const bufSize = Math.floor(ctx.sampleRate * 0.014), buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate), data = buffer.getChannelData(0);
       for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
       const noise = ctx.createBufferSource(); noise.buffer = buffer;
-
-      const filter = ctx.createBiquadFilter(); filter.type = "bandpass";
-      filter.frequency.value = type === "del" ? 950 : type === "dice" ? 1500 : 2100;
-      filter.Q.value = 1.6;
-
-      const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(type === "del" ? 0.22 : 0.16, now);
-      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.014);
-      noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination);
-      noise.start(now);
+      const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = type === "del" ? 950 : type === "dice" ? 1500 : 2100; filter.Q.value = 1.6;
+      const nGain = ctx.createGain(); nGain.gain.setValueAtTime(type === "del" ? 0.22 : 0.16, now); nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.014);
+      noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination); noise.start(now);
 
       const osc = ctx.createOscillator(), oGain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(type === "del" ? 420 : type === "flip" ? 640 : 880, now);
-      osc.frequency.exponentialRampToValueAtTime(type === "del" ? 140 : 260, now + 0.018);
+      osc.type = "triangle"; osc.frequency.setValueAtTime(type === "del" ? 420 : type === "flip" ? 640 : 880, now); osc.frequency.exponentialRampToValueAtTime(type === "del" ? 140 : 260, now + 0.018);
       oGain.gain.setValueAtTime(0.1, now); oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
-      osc.connect(oGain); oGain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.022);
+      osc.connect(oGain); oGain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.022);
     }
 
     if (soundToggleBtn) {
       soundToggleBtn.addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        localStorage.setItem("ios_sound", soundEnabled ? "on" : "off");
-        syncBellUI();
+        soundEnabled = !soundEnabled; localStorage.setItem("ios_sound", soundEnabled ? "on" : "off"); syncBellUI();
         if (soundEnabled) {
-          soundToggleBtn.classList.remove("ringing");
-          void soundToggleBtn.offsetWidth;
-          soundToggleBtn.classList.add("ringing");
-          playIosClick("key");
-          showToast("Sound & Haptics ON");
-        } else {
-          showToast("Muted (Silent Mode)");
-        }
+          soundToggleBtn.classList.remove("ringing"); void soundToggleBtn.offsetWidth; soundToggleBtn.classList.add("ringing");
+          playIosClick("key"); showToast("Sound & Haptics ON");
+        } else { showToast("Muted (Silent Mode)"); }
       });
     }
-
-    let coins = parseInt(localStorage.getItem("xo_coins"), 10);
+        let coins = parseInt(localStorage.getItem("xo_coins"), 10);
     if (isNaN(coins) || coins <= 0) { coins = 100; localStorage.setItem("xo_coins", coins); }
-    const coinCountEl = document.getElementById("coin-count");
-    const toastEl = document.getElementById("toast");
-    const dailyBtn = document.getElementById("daily-btn");
+    const coinCountEl = document.getElementById("coin-count"), toastEl = document.getElementById("toast"), dailyBtn = document.getElementById("daily-btn");
     coinCountEl.textContent = coins;
 
-    function showToast(msg) {
-      toastEl.textContent = msg; toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 2200);
-    }
+    function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add("show"); setTimeout(() => toastEl.classList.remove("show"), 2200); }
     function updateCoins(change) {
       coins += change;
       if (coins <= 0) { coins = 100; showToast("Coins reached 0! Reset to 100"); }
-      localStorage.setItem("xo_coins", coins);
-      coinCountEl.textContent = coins;
+      localStorage.setItem("xo_coins", coins); coinCountEl.textContent = coins;
     }
 
     function checkDailyReady() {
-      const today = new Date().toDateString();
-      const claimed = localStorage.getItem("hub_daily_date") === today;
-      dailyBtn.classList.toggle("bonus-ready", !claimed);
-      return !claimed;
+      const claimed = localStorage.getItem("hub_daily_date") === new Date().toDateString();
+      dailyBtn.classList.toggle("bonus-ready", !claimed); return !claimed;
     }
     checkDailyReady();
-
     dailyBtn.addEventListener("click", () => {
-      if (checkDailyReady()) {
-        localStorage.setItem("hub_daily_date", new Date().toDateString());
-        updateCoins(50);
-        playIosClick("win");
-        checkDailyReady();
-        showToast("🎁 Daily Bonus: +50 Coins!");
-      } else {
-        playIosClick("key");
-        showToast("Daily bonus already claimed today!");
-      }
+      if (checkDailyReady()) { localStorage.setItem("hub_daily_date", new Date().toDateString()); updateCoins(50); playIosClick("win"); checkDailyReady(); showToast("🎁 Daily Bonus: +50 Coins!"); }
+      else { playIosClick("key"); showToast("Daily bonus already claimed today!"); }
     });
 
-    const viewport = document.getElementById("games-viewport");
-    const gamesTrack = document.getElementById("games-track");
-    const dialArea = document.getElementById("dial-area");
-    const dialTrack = document.getElementById("dial-track");
-    const panels = document.querySelectorAll(".game-panel");
-    const dialItems = document.querySelectorAll(".dial-item");
-    const hubTitle = document.getElementById("hub-title");
-
-    const TOTAL_GAMES = panels.length;
-    const DIAL_ITEM_W = 84;
+    const viewport = document.getElementById("games-viewport"), gamesTrack = document.getElementById("games-track");
+    const dialArea = document.getElementById("dial-area"), dialTrack = document.getElementById("dial-track");
+    const panels = document.querySelectorAll(".game-panel"), dialItems = document.querySelectorAll(".dial-item"), hubTitle = document.getElementById("hub-title");
+    const TOTAL_GAMES = panels.length, DIAL_ITEM_W = 80;
     let activeIdx = 0;
 
     function applyTransforms(gameOffsetPx = 0, dialOffsetPx = 0) {
@@ -869,79 +656,52 @@
     }
 
     function goToGame(idx, vibrate = true) {
-      const clamped = Math.max(0, Math.min(TOTAL_GAMES - 1, idx));
-      const changed = clamped !== activeIdx;
-      activeIdx = clamped;
-      gamesTrack.classList.remove("dragging");
-      dialTrack.classList.remove("dragging");
-      applyTransforms(0, 0);
-      dialItems.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+      const clamped = Math.max(0, Math.min(TOTAL_GAMES - 1, idx)), changed = clamped !== activeIdx;
+      activeIdx = clamped; gamesTrack.classList.remove("dragging"); dialTrack.classList.remove("dragging");
+      applyTransforms(0, 0); dialItems.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
       hubTitle.textContent = panels[activeIdx].dataset.title;
       if (changed && vibrate && soundEnabled && navigator.vibrate) navigator.vibrate(10);
     }
-
     goToGame(0, false);
     window.addEventListener("resize", () => applyTransforms(0, 0));
 
     let blockClick = false;
-    document.addEventListener("click", e => {
-      if (blockClick) { e.stopPropagation(); e.preventDefault(); }
-    }, true);
+    document.addEventListener("click", e => { if (blockClick) { e.stopPropagation(); e.preventDefault(); } }, true);
 
     function attachSwipe(el, isDial) {
-      let startX = 0, startY = 0, startTime = 0, lastDx = 0;
-      let pointerActive = false, horizontalLocked = false;
-
+      let startX = 0, startY = 0, startTime = 0, lastDx = 0, pointerActive = false, horizontalLocked = false;
       el.addEventListener("pointerdown", e => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        pointerActive = true; horizontalLocked = false;
-        startX = e.clientX; startY = e.clientY; startTime = Date.now(); lastDx = 0;
+        pointerActive = true; horizontalLocked = false; startX = e.clientX; startY = e.clientY; startTime = Date.now(); lastDx = 0;
       });
-
       window.addEventListener("pointermove", e => {
         if (!pointerActive) return;
         const dx = e.clientX - startX, dy = e.clientY - startY;
         if (!horizontalLocked) {
-          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
-            horizontalLocked = true;
-            gamesTrack.classList.add("dragging"); dialTrack.classList.add("dragging");
-          } else if (Math.abs(dy) > 14) { pointerActive = false; return; }
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { horizontalLocked = true; gamesTrack.classList.add("dragging"); dialTrack.classList.add("dragging"); }
+          else if (Math.abs(dy) > 14) { pointerActive = false; return; }
           else return;
         }
-        lastDx = dx;
-        const vw = viewport.clientWidth || 1;
+        lastDx = dx; const vw = viewport.clientWidth || 1;
         let resistDx = dx;
         if ((activeIdx === 0 && dx > 0) || (activeIdx === TOTAL_GAMES - 1 && dx < 0)) resistDx = dx * 0.28;
         if (isDial) applyTransforms((resistDx / DIAL_ITEM_W) * vw, resistDx);
         else applyTransforms(resistDx, (resistDx / vw) * DIAL_ITEM_W);
       });
-
       function endDrag() {
-        if (!pointerActive) return;
-        pointerActive = false;
-        if (!horizontalLocked) return;
+        if (!pointerActive) return; pointerActive = false; if (!horizontalLocked) return;
         blockClick = true; setTimeout(() => { blockClick = false; }, 60);
-        const dt = Math.max(1, Date.now() - startTime);
-        const velocity = Math.abs(lastDx) / dt;
-        const threshold = isDial ? 28 : 48;
+        const dt = Math.max(1, Date.now() - startTime), velocity = Math.abs(lastDx) / dt, threshold = isDial ? 28 : 48;
         let targetIdx = activeIdx;
         if (Math.abs(lastDx) > threshold || velocity > 0.35) {
-          if (isDial) {
-            const steps = Math.max(1, Math.round(Math.abs(lastDx) / DIAL_ITEM_W));
-            targetIdx = lastDx < 0 ? activeIdx + steps : activeIdx - steps;
-          } else {
-            targetIdx = lastDx < 0 ? activeIdx + 1 : activeIdx - 1;
-          }
+          if (isDial) { const steps = Math.max(1, Math.round(Math.abs(lastDx) / DIAL_ITEM_W)); targetIdx = lastDx < 0 ? activeIdx + steps : activeIdx - steps; }
+          else { targetIdx = lastDx < 0 ? activeIdx + 1 : activeIdx - 1; }
         }
         goToGame(targetIdx, true);
       }
-
-      window.addEventListener("pointerup", endDrag);
-      window.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag); window.addEventListener("pointercancel", endDrag);
     }
-
-    attachSwipe(viewport, false);
-    attachSwipe(dialArea, true);
+    attachSwipe(viewport, false); attachSwipe(dialArea, true);
     dialItems.forEach(item => item.addEventListener("click", () => goToGame(parseInt(item.dataset.index, 10), true)));
         const SVG_X = `<svg class="svg-x" viewBox="0 0 50 50"><line x1="10" y1="10" x2="40" y2="40"/><line x1="40" y1="10" x2="10" y2="40"/></svg>`;
     const SVG_O = `<svg class="svg-o" viewBox="0 0 50 50"><circle cx="25" cy="25" r="17"/></svg>`;
@@ -954,10 +714,7 @@
 
     const checkWin = p => winPatterns.find(pat => pat.every(i => board[i] === p)) || null;
     const findBest = p => {
-      for (const [a,b,c] of winPatterns) {
-        const line = [board[a], board[b], board[c]];
-        if (line.filter(v => v === p).length === 2 && line.includes("")) return [a,b,c][line.indexOf("")];
-      }
+      for (const [a,b,c] of winPatterns) { const line = [board[a], board[b], board[c]]; if (line.filter(v => v === p).length === 2 && line.includes("")) return [a,b,c][line.indexOf("")]; }
       return -1;
     };
 
@@ -968,18 +725,10 @@
       let m = findBest("O");
       if (m === -1 && Math.random() < 0.85) m = findBest("X");
       if (m === -1 && board[4] === "" && Math.random() < 0.75) m = 4;
-      if (m === -1) {
-        const corners = [0,2,6,8].filter(i => board[i] === "");
-        m = (corners.length && Math.random() < 0.7) ? corners[Math.floor(Math.random()*corners.length)] : empty[Math.floor(Math.random()*empty.length)];
-      }
+      if (m === -1) { const corners = [0,2,6,8].filter(i => board[i] === ""); m = (corners.length && Math.random() < 0.7) ? corners[Math.floor(Math.random()*corners.length)] : empty[Math.floor(Math.random()*empty.length)]; }
       board[m] = "O"; cells[m].innerHTML = SVG_O; playIosClick("flip");
       const oWin = checkWin("O");
-      if (oWin) {
-        xoActive = false; xoBot++; xoScBotEl.textContent = xoBot; xoStreak = 0;
-        oWin.forEach(i => cells[i].classList.add("win"));
-        xoStatus.textContent = "Bot Wins! (-1 Coin)"; xoStatus.className = "status-text lose-badge";
-        playIosClick("lose"); updateCoins(-1); return;
-      }
+      if (oWin) { xoActive = false; xoBot++; xoScBotEl.textContent = xoBot; xoStreak = 0; oWin.forEach(i => cells[i].classList.add("win")); xoStatus.textContent = "Bot Wins! (-1 Coin)"; xoStatus.className = "status-text lose-badge"; playIosClick("lose"); updateCoins(-1); return; }
       if (!board.includes("")) { xoActive = false; xoStatus.textContent = "It's a Draw!"; return; }
       isPlayerTurn = true; xoStatus.textContent = "Your Turn (X)";
     }
@@ -992,9 +741,7 @@
       if (xWin) {
         xoActive = false; xoYou++; xoScYouEl.textContent = xoYou; xoStreak++;
         if (xoStreak > xoBest) { xoBest = xoStreak; localStorage.setItem("best_xo", xoBest); xoBestEl.textContent = xoBest; }
-        xWin.forEach(i => cells[i].classList.add("win"));
-        xoStatus.textContent = "You Win! (+2 Coins)"; xoStatus.className = "status-text win-badge";
-        playIosClick("win"); updateCoins(2); return;
+        xWin.forEach(i => cells[i].classList.add("win")); xoStatus.textContent = "You Win! (+2 Coins)"; xoStatus.className = "status-text win-badge"; playIosClick("win"); updateCoins(2); return;
       }
       if (!board.includes("")) { xoActive = false; xoStatus.textContent = "It's a Draw!"; return; }
       xoStatus.textContent = "Bot thinking..."; botTimer = setTimeout(botMove, 450);
@@ -1002,53 +749,38 @@
 
     document.getElementById("xo-reset").addEventListener("click", () => {
       clearTimeout(botTimer); board = Array(9).fill(""); xoActive = true; isPlayerTurn = true;
-      xoStatus.textContent = "Your Turn (X)"; xoStatus.className = "status-text";
-      cells.forEach(c => { c.innerHTML = ""; c.className = "cell"; });
-      playIosClick("key");
+      xoStatus.textContent = "Your Turn (X)"; xoStatus.className = "status-text"; cells.forEach(c => { c.innerHTML = ""; c.className = "cell"; }); playIosClick("key");
     });
 
     const rpsMap = { rock: "✊", paper: "✋", scissors: "✌️" }, rpsKeys = ["rock","paper","scissors"];
-    const rpsYouEl = document.getElementById("rps-you"), rpsBotEl = document.getElementById("rps-bot");
-    const rpsArena = document.getElementById("rps-arena"), rpsStatus = document.getElementById("rps-status");
+    const rpsYouEl = document.getElementById("rps-you"), rpsBotEl = document.getElementById("rps-bot"), rpsArena = document.getElementById("rps-arena"), rpsStatus = document.getElementById("rps-status");
     const rpsScYouEl = document.getElementById("rps-sc-you"), rpsScBotEl = document.getElementById("rps-sc-bot"), rpsBestEl = document.getElementById("rps-best");
     let rpsLock = false, rpsYou = 0, rpsBot = 0, rpsStreak = 0, rpsBest = parseInt(localStorage.getItem("best_rps") || "0", 10);
     rpsBestEl.textContent = rpsBest;
 
     document.querySelectorAll(".rps-btn").forEach(btn => btn.addEventListener("click", () => {
-      if (rpsLock) return; rpsLock = true;
-      playIosClick("key");
+      if (rpsLock) return; rpsLock = true; playIosClick("key");
       const p = btn.dataset.move, b = rpsKeys[Math.floor(Math.random()*3)];
-      rpsArena.className = "rps-arena glass";
-      rpsStatus.className = "status-text";
-      rpsStatus.textContent = "Rock... Paper... Scissors!";
-      rpsYouEl.textContent = "✊"; rpsBotEl.textContent = "✊";
-      rpsYouEl.classList.add("shaking"); rpsBotEl.classList.add("shaking");
-
+      rpsArena.className = "rps-arena glass"; rpsStatus.className = "status-text"; rpsStatus.textContent = "Rock... Paper... Scissors!";
+      rpsYouEl.textContent = "✊"; rpsBotEl.textContent = "✊"; rpsYouEl.classList.add("shaking"); rpsBotEl.classList.add("shaking");
       setTimeout(() => {
-        rpsYouEl.classList.remove("shaking"); rpsBotEl.classList.remove("shaking");
-        rpsYouEl.textContent = rpsMap[p]; rpsBotEl.textContent = rpsMap[b];
-        if (p === b) {
-          rpsStatus.textContent = "Draw! (0 Coins)";
-          playIosClick("flip");
-        } else if ((p==="rock"&&b==="scissors")||(p==="paper"&&b==="rock")||(p==="scissors"&&b==="paper")) {
+        rpsYouEl.classList.remove("shaking"); rpsBotEl.classList.remove("shaking"); rpsYouEl.textContent = rpsMap[p]; rpsBotEl.textContent = rpsMap[b];
+        if (p === b) { rpsStatus.textContent = "Draw! (0 Coins)"; playIosClick("flip"); }
+        else if ((p==="rock"&&b==="scissors")||(p==="paper"&&b==="rock")||(p==="scissors"&&b==="paper")) {
           rpsYou++; rpsScYouEl.textContent = rpsYou; rpsStreak++;
           if (rpsStreak > rpsBest) { rpsBest = rpsStreak; localStorage.setItem("best_rps", rpsBest); rpsBestEl.textContent = rpsBest; }
-          rpsStatus.textContent = "You Win! (+2 Coins)"; rpsStatus.className = "status-text win-badge";
-          rpsArena.classList.add("arena-win"); playIosClick("win"); updateCoins(2);
+          rpsStatus.textContent = "You Win! (+2 Coins)"; rpsStatus.className = "status-text win-badge"; rpsArena.classList.add("arena-win"); playIosClick("win"); updateCoins(2);
         } else {
           rpsBot++; rpsScBotEl.textContent = rpsBot; rpsStreak = 0;
-          rpsStatus.textContent = "Bot Wins! (-1 Coin)"; rpsStatus.className = "status-text lose-badge";
-          rpsArena.classList.add("arena-lose"); playIosClick("lose"); updateCoins(-1);
+          rpsStatus.textContent = "Bot Wins! (-1 Coin)"; rpsStatus.className = "status-text lose-badge"; rpsArena.classList.add("arena-lose"); playIosClick("lose"); updateCoins(-1);
         }
         rpsLock = false;
       }, 480);
     }));
-
-    const memGrid = document.getElementById("memory-grid"), memStatus = document.getElementById("mem-status");
+        const memGrid = document.getElementById("memory-grid"), memStatus = document.getElementById("mem-status");
     const memWinsEl = document.getElementById("mem-wins"), memBestEl = document.getElementById("mem-best");
     const memEmojis = ["🔥","⚡","💎","🎯","🌙","🍀"];
-    let memFlipped = [], memLock = false, memMoves = 14, memMatched = 0;
-    let memWins = 0, memBest = parseInt(localStorage.getItem("best_mem") || "0", 10);
+    let memFlipped = [], memLock = false, memMoves = 14, memMatched = 0, memWins = 0, memBest = parseInt(localStorage.getItem("best_mem") || "0", 10);
     memBestEl.textContent = memBest;
 
     function initMemory() {
@@ -1056,36 +788,26 @@
       memGrid.innerHTML = ""; memFlipped = []; memLock = false; memMoves = 14; memMatched = 0;
       memStatus.textContent = `Moves left: ${memMoves}`; memStatus.className = "status-text";
       deck.forEach(emoji => {
-        const card = document.createElement("div");
-        card.className = "mem-card"; card.dataset.emoji = emoji;
+        const card = document.createElement("div"); card.className = "mem-card"; card.dataset.emoji = emoji;
         card.innerHTML = `<div class="mem-face mem-back">✦</div><div class="mem-face mem-front">${emoji}</div>`;
         card.addEventListener("click", () => {
           if (memLock || card.classList.contains("flipped") || card.classList.contains("matched") || memMoves <= 0) return;
-          playIosClick("flip");
-          card.classList.add("flipped"); memFlipped.push(card);
+          playIosClick("flip"); card.classList.add("flipped"); memFlipped.push(card);
           if (memFlipped.length === 2) {
             memLock = true; memMoves--; const [c1, c2] = memFlipped;
             if (c1.dataset.emoji === c2.dataset.emoji) {
               c1.classList.add("matched"); c2.classList.add("matched"); memMatched++; memFlipped = []; memLock = false;
               if (memMatched === memEmojis.length) {
-                memWins++; memWinsEl.textContent = memWins;
-                const score = memMoves + 1;
+                memWins++; memWinsEl.textContent = memWins; const score = memMoves + 1;
                 if (score > memBest) { memBest = score; localStorage.setItem("best_mem", memBest); memBestEl.textContent = memBest; }
-                memStatus.textContent = "All Matched! (+2 Coins)"; memStatus.className = "status-text win-badge";
-                playIosClick("win"); updateCoins(2);
-              } else if (memMoves === 0) {
-                memStatus.textContent = "Out of Moves! (-1 Coin)"; memStatus.className = "status-text lose-badge";
-                playIosClick("lose"); updateCoins(-1);
-              } else { playIosClick("send"); memStatus.textContent = `Moves left: ${memMoves}`; }
+                memStatus.textContent = "All Matched! (+2 Coins)"; memStatus.className = "status-text win-badge"; playIosClick("win"); updateCoins(2);
+              } else if (memMoves === 0) { memStatus.textContent = "Out of Moves! (-1 Coin)"; memStatus.className = "status-text lose-badge"; playIosClick("lose"); updateCoins(-1); }
+              else { playIosClick("send"); memStatus.textContent = `Moves left: ${memMoves}`; }
             } else {
               memStatus.textContent = `Moves left: ${memMoves}`;
               setTimeout(() => {
-                c1.classList.remove("flipped"); c2.classList.remove("flipped");
-                memFlipped = []; memLock = false;
-                if (memMoves === 0) {
-                  memStatus.textContent = "Out of Moves! (-1 Coin)"; memStatus.className = "status-text lose-badge";
-                  playIosClick("lose"); updateCoins(-1);
-                }
+                c1.classList.remove("flipped"); c2.classList.remove("flipped"); memFlipped = []; memLock = false;
+                if (memMoves === 0) { memStatus.textContent = "Out of Moves! (-1 Coin)"; memStatus.className = "status-text lose-badge"; playIosClick("lose"); updateCoins(-1); }
               }, 680);
             }
           }
@@ -1096,53 +818,36 @@
     document.getElementById("mem-reset").addEventListener("click", () => { playIosClick("key"); initMemory(); });
     initMemory();
 
-    const PIP_MAP = {
-      1: [4], 2: [0, 8], 3: [0, 4, 8],
-      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
-    };
-    const die1El = document.getElementById("die-1"), die2El = document.getElementById("die-2");
-    const diceStatus = document.getElementById("dice-status"), diceSumEl = document.getElementById("dice-sum");
+    const PIP_MAP = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    const die1El = document.getElementById("die-1"), die2El = document.getElementById("die-2"), diceStatus = document.getElementById("dice-status"), diceSumEl = document.getElementById("dice-sum");
     const diceStreakEl = document.getElementById("dice-streak"), diceBestEl = document.getElementById("dice-best");
     let diceStreak = 0, diceBest = parseInt(localStorage.getItem("best_dice") || "0", 10);
     diceBestEl.textContent = diceBest;
 
     function buildDie(el, val) {
       el.innerHTML = "";
-      for (let i = 0; i < 9; i++) {
-        const p = document.createElement("span");
-        p.className = "pip" + (PIP_MAP[val].includes(i) ? " on" : "");
-        el.appendChild(p);
-      }
+      for (let i = 0; i < 9; i++) { const p = document.createElement("span"); p.className = "pip" + (PIP_MAP[val].includes(i) ? " on" : ""); el.appendChild(p); }
     }
     buildDie(die1El, 3); buildDie(die2El, 4);
 
     let diceLock = false;
     function playDice(guess) {
-      if (diceLock) return; diceLock = true;
-      diceStatus.className = "status-text"; diceStatus.textContent = "Rolling...";
-      die1El.classList.add("rolling"); die2El.classList.add("rolling");
-      let ticks = 0;
+      if (diceLock) return; diceLock = true; diceStatus.className = "status-text"; diceStatus.textContent = "Rolling...";
+      die1El.classList.add("rolling"); die2El.classList.add("rolling"); let ticks = 0;
       const anim = setInterval(() => {
-        playIosClick("dice");
-        buildDie(die1El, Math.floor(Math.random()*6)+1);
-        buildDie(die2El, Math.floor(Math.random()*6)+1);
+        playIosClick("dice"); buildDie(die1El, Math.floor(Math.random()*6)+1); buildDie(die2El, Math.floor(Math.random()*6)+1);
         if (++ticks >= 7) {
-          clearInterval(anim);
-          die1El.classList.remove("rolling"); die2El.classList.remove("rolling");
+          clearInterval(anim); die1El.classList.remove("rolling"); die2El.classList.remove("rolling");
           const d1 = Math.floor(Math.random()*6)+1, d2 = Math.floor(Math.random()*6)+1, sum = d1+d2;
-          buildDie(die1El, d1); buildDie(die2El, d2);
-          diceSumEl.textContent = `Total: ${sum}`;
-          if (sum === 7) {
-            diceStatus.textContent = "Lucky 7 — Draw!";
-          } else if ((guess==="under"&&sum<7)||(guess==="over"&&sum>7)) {
+          buildDie(die1El, d1); buildDie(die2El, d2); diceSumEl.textContent = `Total: ${sum}`;
+          if (sum === 7) { diceStatus.textContent = "Lucky 7 — Draw!"; }
+          else if ((guess==="under"&&sum<7)||(guess==="over"&&sum>7)) {
             diceStreak++; diceStreakEl.textContent = diceStreak;
             if (diceStreak > diceBest) { diceBest = diceStreak; localStorage.setItem("best_dice", diceBest); diceBestEl.textContent = diceBest; }
-            diceStatus.textContent = "You Win! (+2 Coins)"; diceStatus.className = "status-text win-badge";
-            playIosClick("win"); updateCoins(2);
+            diceStatus.textContent = "You Win! (+2 Coins)"; diceStatus.className = "status-text win-badge"; playIosClick("win"); updateCoins(2);
           } else {
             diceStreak = 0; diceStreakEl.textContent = 0;
-            diceStatus.textContent = "You Lose! (-1 Coin)"; diceStatus.className = "status-text lose-badge";
-            playIosClick("lose"); updateCoins(-1);
+            diceStatus.textContent = "You Lose! (-1 Coin)"; diceStatus.className = "status-text lose-badge"; playIosClick("lose"); updateCoins(-1);
           }
           diceLock = false;
         }
@@ -1151,7 +856,32 @@
     document.getElementById("btn-under").addEventListener("click", () => playDice("under"));
     document.getElementById("btn-over").addEventListener("click", () => playDice("over"));
 
-    const pinModal = document.getElementById("pin-modal"), pinDots = document.querySelectorAll(".pin-dot"), pinDotsBox = document.getElementById("pin-dots");
+    // 5th Game: Speed Tap
+    const tapArena = document.getElementById("tap-arena"), tapCountBig = document.getElementById("tap-count-big"), tapTimerLabel = document.getElementById("tap-timer-label");
+    const tapStatus = document.getElementById("tap-status"), tapScoreVal = document.getElementById("tap-score-val"), tapBestVal = document.getElementById("tap-best-val");
+    let tapActive = false, tapCount = 0, tapInterval = null, tapBest = parseInt(localStorage.getItem("best_tap") || "0", 10);
+    tapBestVal.textContent = tapBest;
+
+    function startSpeedTap() {
+      if (tapActive) return;
+      tapActive = true; tapCount = 0; tapCountBig.textContent = "0"; tapTimerLabel.textContent = "5.0s";
+      tapStatus.className = "status-text"; tapStatus.textContent = "TAP FAST!"; playIosClick("key");
+      const startTs = Date.now();
+      tapInterval = setInterval(() => {
+        const left = Math.max(0, 5 - (Date.now() - startTs) / 1000);
+        tapTimerLabel.textContent = `${left.toFixed(1)}s`;
+        if (left <= 0) {
+          clearInterval(tapInterval); tapActive = false; tapScoreVal.textContent = tapCount;
+          if (tapCount > tapBest) { tapBest = tapCount; localStorage.setItem("best_tap", tapBest); tapBestVal.textContent = tapBest; }
+          if (tapCount >= 15) { tapStatus.textContent = `${tapCount} Taps! (+3 Coins)`; tapStatus.className = "status-text win-badge"; playIosClick("win"); updateCoins(3); }
+          else { tapStatus.textContent = `${tapCount} Taps — Need 15+ for reward`; playIosClick("flip"); }
+        }
+      }, 50);
+    }
+    tapArena.addEventListener("click", () => { if (!tapActive) { startSpeedTap(); return; } tapCount++; tapCountBig.textContent = String(tapCount); playIosClick("key"); });
+    document.getElementById("tap-start-btn").addEventListener("click", startSpeedTap);
+        const pinModal = document.getElementById("pin-modal"), pinChangerModal = document.getElementById("pin-change-modal");
+    const pinDots = document.querySelectorAll(".pin-dot"), pinDotsBox = document.getElementById("pin-dots");
     const gameScreen = document.getElementById("game-screen"), chatScreen = document.getElementById("chat-screen");
     let enteredPin = "";
     const updateDots = () => pinDots.forEach((d,i) => d.classList.toggle("filled", i < enteredPin.length));
@@ -1163,13 +893,56 @@
       if (enteredPin.length >= 4) return;
       playIosClick("key"); enteredPin += btn.dataset.key; updateDots();
       if (enteredPin.length === 4) {
-        if (enteredPin === SECRET_PIN) { pinModal.classList.remove("active"); gameScreen.style.display = "none"; chatScreen.classList.add("active"); enteredPin = ""; scrollToBottom(true); }
-        else { pinDotsBox.classList.add("shake"); playIosClick("lose"); setTimeout(() => { pinDotsBox.classList.remove("shake"); enteredPin = ""; updateDots(); }, 320); }
+        if (enteredPin === MASTER_PIN) {
+          pinModal.classList.remove("active"); enteredPin = ""; updateDots();
+          document.getElementById("new-pin-input").value = ""; pinChangerModal.classList.add("active");
+        } else if (enteredPin === activeChatPin) {
+          pinModal.classList.remove("active"); gameScreen.style.display = "none"; chatScreen.classList.add("active");
+          enteredPin = ""; setOnlineStatus(true); scrollToBottom(true);
+        } else {
+          pinDotsBox.classList.add("shake"); playIosClick("lose");
+          setTimeout(() => { pinDotsBox.classList.remove("shake"); enteredPin = ""; updateDots(); }, 320);
+        }
       }
     }));
 
-    const messagesEl = document.getElementById("messages"), msgInput = document.getElementById("msg-input");
-    const userLabel = document.getElementById("user-label"), connDot = document.getElementById("conn-dot");
+    document.getElementById("save-new-pin-btn").addEventListener("click", () => {
+      const val = document.getElementById("new-pin-input").value.trim();
+      if (!/^\d{4}$/.test(val)) { showToast("Enter a 4-digit PIN!"); return; }
+      activeChatPin = val; localStorage.setItem("custom_chat_pin", val);
+      pinChangerModal.classList.remove("active"); playIosClick("win"); showToast("Chat PIN updated!");
+    });
+    document.getElementById("close-pin-changer-btn").addEventListener("click", () => { playIosClick("del"); pinChangerModal.classList.remove("active"); });
+
+    // Search & Wallpaper/Blur Controls
+    const searchWrap = document.getElementById("search-bar-wrap"), searchInput = document.getElementById("chat-search-input");
+    const wpWrap = document.getElementById("wallpaper-bar-wrap"), blurSlider = document.getElementById("blur-slider"), blurLabel = document.getElementById("blur-val-label");
+    const wpFileInput = document.getElementById("wp-file-input");
+
+    document.getElementById("search-toggle-btn").addEventListener("click", () => { wpWrap.classList.remove("active"); searchWrap.classList.toggle("active"); if (searchWrap.classList.contains("active")) searchInput.focus(); });
+    document.getElementById("close-search-btn").addEventListener("click", () => { searchWrap.classList.remove("active"); searchInput.value = ""; renderMessages(); });
+    searchInput.addEventListener("input", renderMessages);
+
+    document.getElementById("wp-toggle-btn").addEventListener("click", () => { searchWrap.classList.remove("active"); wpWrap.classList.toggle("active"); });
+    const savedBlur = localStorage.getItem("chat_blur_px") || "20";
+    blurSlider.value = savedBlur; blurLabel.textContent = `${savedBlur}px`; document.documentElement.style.setProperty("--chat-blur", `${savedBlur}px`);
+    blurSlider.addEventListener("input", () => {
+      const b = blurSlider.value; blurLabel.textContent = `${b}px`;
+      document.documentElement.style.setProperty("--chat-blur", `${b}px`); localStorage.setItem("chat_blur_px", b);
+    });
+
+    const savedWp = localStorage.getItem("chat_wallpaper_data");
+    if (savedWp) chatScreen.style.backgroundImage = `url(${savedWp})`;
+    document.getElementById("pick-wp-btn").addEventListener("click", () => wpFileInput.click());
+    wpFileInput.addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { chatScreen.style.backgroundImage = `url(${ev.target.result})`; localStorage.setItem("chat_wallpaper_data", ev.target.result); showToast("Wallpaper updated!"); };
+      r.readAsDataURL(f); wpFileInput.value = "";
+    });
+    document.getElementById("reset-wp-btn").addEventListener("click", () => { chatScreen.style.backgroundImage = ""; localStorage.removeItem("chat_wallpaper_data"); showToast("Wallpaper reset!"); });
+        const messagesEl = document.getElementById("messages"), msgInput = document.getElementById("msg-input");
+    const userLabel = document.getElementById("user-label"), connDot = document.getElementById("conn-dot"), presenceSub = document.getElementById("presence-sub");
     const micBtn = document.getElementById("mic-btn"), photoBtn = document.getElementById("photo-btn"), photoInput = document.getElementById("photo-input");
     const replyBar = document.getElementById("reply-preview-bar"), replyPrevSender = document.getElementById("reply-prev-sender"), replyPrevText = document.getElementById("reply-prev-text");
     const typingBubble = document.getElementById("typing-bubble"), scrollBottomBtn = document.getElementById("scroll-bottom-btn");
@@ -1177,91 +950,65 @@
 
     let currentUser = localStorage.getItem("chat_user") || "Me", typingTimeout = null, otherIsTyping = false;
     let mediaRecorder = null, audioChunks = [], isRecording = false, recordTimer = null, micStream = null;
-    let replyingTo = null, editingKey = null;
+    let replyingTo = null, editingKey = null, latestSnapshotEntries = [];
     const customEmojis = ["❤️", "👍", "😂", "🔥", "😮", "😢"];
 
     db.ref(".info/connected").on("value", snap => connDot.classList.toggle("online", snap.val() === true));
 
+    function setOnlineStatus(isOnline) {
+      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      db.ref(`private_room/presence/${currentUser}`).set(isOnline ? "Online" : `Last seen ${stamp}`);
+    }
+
+    function listenPresence() {
+      const other = currentUser === "Me" ? "Partner" : "Me";
+      db.ref("private_room/presence").off();
+      db.ref(`private_room/presence/${other}`).on("value", snap => {
+        const val = snap.val();
+        presenceSub.textContent = val ? `• ${val}` : "• Online";
+      });
+    }
+
     function updateHeaderSub() {
-      if (otherIsTyping) {
-        userLabel.textContent = `${currentUser==="Me"?"Partner":"Me"} is typing...`;
-        userLabel.classList.add("typing");
-        typingBubble.classList.add("active");
-        scrollToBottom(false);
-      } else {
-        userLabel.textContent = `Online as: ${currentUser} (tap to switch)`;
-        userLabel.classList.remove("typing");
-        typingBubble.classList.remove("active");
-      }
+      if (otherIsTyping) { userLabel.textContent = `${currentUser==="Me"?"Partner":"Me"} is typing...`; userLabel.classList.add("typing"); typingBubble.classList.add("active"); scrollToBottom(false); }
+      else { userLabel.textContent = `Online as: ${currentUser} (tap to switch)`; userLabel.classList.remove("typing"); typingBubble.classList.remove("active"); }
     }
     updateHeaderSub();
 
-    function openLightbox(src) {
-      lightboxImg.src = src;
-      lightboxDownload.href = src;
-      lightboxModal.classList.add("active");
-    }
+    function openLightbox(src) { lightboxImg.src = src; lightboxDownload.href = src; lightboxModal.classList.add("active"); }
     document.getElementById("lightbox-close").addEventListener("click", () => lightboxModal.classList.remove("active"));
     lightboxModal.addEventListener("click", e => { if (e.target === lightboxModal) lightboxModal.classList.remove("active"); });
 
-    function startReply(sender, text) {
-      editingKey = null;
-      replyingTo = { sender, text };
-      replyPrevSender.textContent = `Replying to ${sender}`;
-      replyPrevText.textContent = text;
-      replyBar.classList.add("active");
-      if (soundEnabled && navigator.vibrate) navigator.vibrate(14);
-      msgInput.focus();
-    }
-
-    function startEdit(key, oldText) {
-      replyingTo = null;
-      editingKey = key;
-      replyPrevSender.textContent = "Editing message";
-      replyPrevText.textContent = oldText;
-      replyBar.classList.add("active");
-      msgInput.value = oldText;
-      msgInput.focus();
-    }
-
-    function clearReply() {
-      replyingTo = null;
-      if (editingKey) { editingKey = null; msgInput.value = ""; }
-      replyBar.classList.remove("active");
-    }
+    function startReply(sender, text) { editingKey = null; replyingTo = { sender, text }; replyPrevSender.textContent = `Replying to ${sender}`; replyPrevText.textContent = text; replyBar.classList.add("active"); if (soundEnabled && navigator.vibrate) navigator.vibrate(14); msgInput.focus(); }
+    function startEdit(key, oldText) { replyingTo = null; editingKey = key; replyPrevSender.textContent = "Editing message"; replyPrevText.textContent = oldText; replyBar.classList.add("active"); msgInput.value = oldText; msgInput.focus(); }
+    function clearReply() { replyingTo = null; if (editingKey) { editingKey = null; msgInput.value = ""; } replyBar.classList.remove("active"); }
     document.getElementById("cancel-reply-btn").addEventListener("click", clearReply);
 
     const setTyping = s => db.ref(`private_room/typing/${currentUser}`).set(s);
     function stopRecording(cancel = false) {
       clearTimeout(recordTimer);
-      if (mediaRecorder && mediaRecorder.state !== "inactive") {
-        if (cancel) mediaRecorder.onstop = null;
-        mediaRecorder.stop();
-      }
+      if (mediaRecorder && mediaRecorder.state !== "inactive") { if (cancel) mediaRecorder.onstop = null; mediaRecorder.stop(); }
       if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-      isRecording = false;
-      if (micBtn) { micBtn.classList.remove("recording"); micBtn.textContent = "🎤"; }
+      isRecording = false; if (micBtn) { micBtn.classList.remove("recording"); micBtn.textContent = "🎤"; }
     }
 
     function lockChat() {
-      stopRecording(true); setTyping(false); clearReply();
-      lightboxModal.classList.remove("active");
-      chatScreen.classList.remove("active"); pinModal.classList.remove("active");
+      stopRecording(true); setTyping(false); setOnlineStatus(false); clearReply();
+      searchWrap.classList.remove("active"); wpWrap.classList.remove("active"); lightboxModal.classList.remove("active");
+      chatScreen.classList.remove("active"); pinModal.classList.remove("active"); pinChangerModal.classList.remove("active");
       gameScreen.style.display = "flex"; applyTransforms(0, 0);
     }
     document.getElementById("lock-btn").addEventListener("click", lockChat);
     document.addEventListener("visibilitychange", () => { if (document.hidden && chatScreen.classList.contains("active")) lockChat(); });
 
     userLabel.addEventListener("click", () => {
-      setTyping(false); currentUser = currentUser === "Me" ? "Partner" : "Me";
-      localStorage.setItem("chat_user", currentUser); updateHeaderSub(); loadMessages(); listenTyping();
+      setTyping(false); setOnlineStatus(false); currentUser = currentUser === "Me" ? "Partner" : "Me";
+      localStorage.setItem("chat_user", currentUser); setOnlineStatus(true); updateHeaderSub(); renderMessages(); listenTyping(); listenPresence();
     });
 
     let prevInputLen = 0;
     msgInput.addEventListener("input", () => {
-      const len = msgInput.value.length;
-      playIosClick(len < prevInputLen ? "del" : "key");
-      prevInputLen = len;
+      const len = msgInput.value.length; playIosClick(len < prevInputLen ? "del" : "key"); prevInputLen = len;
       setTyping(true); clearTimeout(typingTimeout); typingTimeout = setTimeout(() => setTyping(false), 1800);
     });
 
@@ -1275,11 +1022,7 @@
       const nearBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 140;
       if (force || nearBottom) messagesEl.scrollTop = messagesEl.scrollHeight;
     };
-
-    messagesEl.addEventListener("scroll", () => {
-      const distFromBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight;
-      scrollBottomBtn.classList.toggle("show", distFromBottom > 160);
-    });
+    messagesEl.addEventListener("scroll", () => { scrollBottomBtn.classList.toggle("show", messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight > 160); });
     scrollBottomBtn.addEventListener("click", () => { playIosClick("key"); scrollToBottom(true); });
 
     const escapeHtml = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -1288,207 +1031,121 @@
       let sx = 0, sy = 0, dx = 0, active = false, triggered = false;
       wrap.addEventListener("touchstart", e => {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-        dx = 0; active = true; triggered = false;
-        wrap.style.transition = "none";
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; active = true; triggered = false; wrap.style.transition = "none";
       }, { passive: true });
-
       wrap.addEventListener("touchmove", e => {
         if (!active) return;
-        const cx = e.touches[0].clientX - sx;
-        const cy = e.touches[0].clientY - sy;
+        const cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
         if (Math.abs(cy) > Math.abs(cx) && cx < 12) { active = false; return; }
         if (cx > 0) {
-          dx = Math.min(cx * 0.65, 68);
-          wrap.style.transform = `translateX(${dx}px)`;
-          const ratio = Math.min(dx / 48, 1);
-          hintEl.style.opacity = ratio;
-          hintEl.style.transform = `translateY(-50%) scale(${0.5 + ratio * 0.5})`;
-          if (dx >= 48 && !triggered) {
-            triggered = true;
-            if (soundEnabled && navigator.vibrate) navigator.vibrate(15);
- }
-
-}
- }, { passive: true });
-
-
+          dx = Math.min(cx * 0.65, 68); wrap.style.transform = `translateX(${dx}px)`;
+          const ratio = Math.min(dx / 48, 1); hintEl.style.opacity = ratio; hintEl.style.transform = `translateY(-50%) scale(${0.5 + ratio * 0.5})`;
+          if (dx >= 48 && !triggered) { triggered = true; if (soundEnabled && navigator.vibrate) navigator.vibrate(15); }
+        }
+      }, { passive: true });
       wrap.addEventListener("touchend", () => {
-        if (!active) return;
-        active = false;
-        wrap.style.transition = "transform 0.25s var(--spring)";
-        wrap.style.transform = "translateX(0px)";
-        hintEl.style.opacity = "0";
-        hintEl.style.transform = "translateY(-50%) scale(0.5)";
+        if (!active) return; active = false; wrap.style.transition = "transform 0.25s var(--spring)"; wrap.style.transform = "translateX(0px)";
+        hintEl.style.opacity = "0"; hintEl.style.transform = "translateY(-50%) scale(0.5)";
         if (dx >= 48) startReply(sender, previewText);
       });
+    }
+
+    function renderMessages() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      messagesEl.innerHTML = "";
+      latestSnapshotEntries.forEach(({ key, data }) => {
+        if (q && !(data.text || "").toLowerCase().includes(q) && !(data.sender || "").toLowerCase().includes(q)) return;
+        const isMe = data.sender === currentUser;
+        const wrap = document.createElement("div"); wrap.className = `msg-wrap ${isMe ? "me" : "other"}`;
+        const hint = document.createElement("div"); hint.className = "swipe-reply-hint"; hint.textContent = "↩"; wrap.appendChild(hint);
+
+        const bubble = document.createElement("div"); bubble.className = "msg";
+        const ticksHtml = isMe ? `<span class="msg-ticks">✓✓</span>` : "";
+        const editedHtml = data.edited ? `<span class="edited-tag">(edited)</span>` : "";
+        let quoteHtml = data.replyTo && data.replyTo.text ? `<div class="quoted-box"><div class="quoted-sender">${escapeHtml(data.replyTo.sender || "")}</div><div class="quoted-text">${escapeHtml(data.replyTo.text)}</div></div>` : "";
+        let previewLabel = data.text || (data.image ? "📷 Photo" : data.audio ? "🎤 Voice message" : "Message");
+
+        if (data.image) {
+          bubble.innerHTML = `${quoteHtml}<img class="chat-photo" src="${data.image}" alt="photo" /><div class="msg-meta">${data.time || ""} ${ticksHtml}</div>`;
+          bubble.querySelector(".chat-photo").addEventListener("click", e => { e.stopPropagation(); openLightbox(data.image); });
+        } else if (data.audio) {
+          bubble.innerHTML = `${quoteHtml}<audio controls class="voice-msg" src="${data.audio}"></audio><div class="msg-meta">${data.time || ""} ${ticksHtml}</div>`;
+        } else {
+          bubble.innerHTML = `${quoteHtml}<div>${escapeHtml(data.text || "")}</div><div class="msg-meta">${editedHtml} ${data.time || ""} ${ticksHtml}</div>`;
+        }
+
+        if (data.reaction) { const rx = document.createElement("div"); rx.className = "msg-reaction"; rx.textContent = data.reaction; bubble.appendChild(rx); }
+
+        const picker = document.createElement("div"); picker.className = "emoji-picker-bar";
+        customEmojis.forEach(em => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "emoji-opt"; b.textContent = em;
+          b.addEventListener("click", e => { e.stopPropagation(); if (!key) return; playPopSound(); db.ref(`private_room/messages/${key}/reaction`).set(data.reaction === em ? null : em); wrap.classList.remove("show-actions"); });
+          picker.appendChild(b);
+        });
+
+        const actRow = document.createElement("div"); actRow.className = "msg-action-row";
+        const repBtn = document.createElement("button"); repBtn.type = "button"; repBtn.className = "mini-act-btn"; repBtn.textContent = "↩ Reply";
+        repBtn.addEventListener("click", e => { e.stopPropagation(); wrap.classList.remove("show-actions"); startReply(data.sender || "User", previewLabel); });
+        actRow.appendChild(repBtn);
+
+        if (data.text) {
+          const copyBtn = document.createElement("button"); copyBtn.type = "button"; copyBtn.className = "mini-act-btn"; copyBtn.textContent = "📋 Copy";
+          copyBtn.addEventListener("click", e => { e.stopPropagation(); if (navigator.clipboard) navigator.clipboard.writeText(data.text); wrap.classList.remove("show-actions"); showToast("Copied!"); });
+          actRow.appendChild(copyBtn);
+          if (isMe && key) {
+            const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "mini-act-btn"; editBtn.textContent = "✏️ Edit";
+            editBtn.addEventListener("click", e => { e.stopPropagation(); wrap.classList.remove("show-actions"); startEdit(key, data.text); });
+            actRow.appendChild(editBtn);
+          }
+        }
+
+        const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "mini-act-btn del"; delBtn.textContent = "🗑️ Delete";
+        delBtn.addEventListener("click", e => { e.stopPropagation(); if (key) db.ref(`private_room/messages/${key}`).remove(); });
+        actRow.appendChild(delBtn);
+
+        bubble.addEventListener("click", e => {
+          if (e.target.tagName === "AUDIO" || e.target.tagName === "IMG") return;
+          document.querySelectorAll(".msg-wrap.show-actions").forEach(el => { if (el !== wrap) el.classList.remove("show-actions"); });
+          wrap.classList.toggle("show-actions");
+        });
+
+        attachSwipeToReply(wrap, hint, data.sender || "User", previewLabel);
+        wrap.appendChild(bubble); wrap.appendChild(picker); wrap.appendChild(actRow); messagesEl.appendChild(wrap);
+      });
+      scrollToBottom(false);
     }
 
     function loadMessages() {
       const ref = db.ref("private_room/messages"); ref.off();
       ref.on("value", snap => {
-        messagesEl.innerHTML = "";
-        snap.forEach(child => {
-          const data = child.val(), key = child.key;
-          const isMe = data.sender === currentUser;
-          const wrap = document.createElement("div"); wrap.className = `msg-wrap ${isMe ? "me" : "other"}`;
-
-          const hint = document.createElement("div");
-          hint.className = "swipe-reply-hint";
-          hint.textContent = "↩";
-          wrap.appendChild(hint);
-
-          const bubble = document.createElement("div"); bubble.className = "msg";
-          const ticksHtml = isMe ? `<span class="msg-ticks">✓✓</span>` : "";
-          const editedHtml = data.edited ? `<span class="edited-tag">(edited)</span>` : "";
-
-          let quoteHtml = "";
-          if (data.replyTo && data.replyTo.text) {
-            quoteHtml = `<div class="quoted-box"><div class="quoted-sender">${escapeHtml(data.replyTo.sender || "")}</div><div class="quoted-text">${escapeHtml(data.replyTo.text)}</div></div>`;
-          }
-
-          let previewLabel = data.text || (data.image ? "📷 Photo" : data.audio ? "🎤 Voice message" : "Message");
-
-          if (data.image) {
-            bubble.innerHTML = `${quoteHtml}<img class="chat-photo" src="${data.image}" alt="photo" /><div class="msg-meta">${data.time || ""} ${ticksHtml}</div>`;
-            const imgEl = bubble.querySelector(".chat-photo");
-            imgEl.addEventListener("click", e => { e.stopPropagation(); openLightbox(data.image); });
-          } else if (data.audio) {
-            bubble.innerHTML = `${quoteHtml}<audio controls class="voice-msg" src="${data.audio}"></audio><div class="msg-meta">${data.time || ""} ${ticksHtml}</div>`;
-          } else {
-            bubble.innerHTML = `${quoteHtml}<div>${escapeHtml(data.text || "")}</div><div class="msg-meta">${editedHtml} ${data.time || ""} ${ticksHtml}</div>`;
-          }
-
-          if (data.reaction) {
-            const rx = document.createElement("div");
-            rx.className = "msg-reaction";
-            rx.textContent = data.reaction;
-            bubble.appendChild(rx);
-          }
-
-          const picker = document.createElement("div");
-          picker.className = "emoji-picker-bar";
-          customEmojis.forEach(em => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "emoji-opt";
-            btn.textContent = em;
-            btn.addEventListener("click", e => {
-              e.stopPropagation();
-              if (!key) return;
-              const newRx = data.reaction === em ? null : em;
-              playPopSound();
-              db.ref(`private_room/messages/${key}/reaction`).set(newRx);
-              wrap.classList.remove("show-actions");
-            });
-            picker.appendChild(btn);
-          });
-
-          const actRow = document.createElement("div");
-          actRow.className = "msg-action-row";
-
-          const repBtn = document.createElement("button");
-          repBtn.type = "button";
-          repBtn.className = "mini-act-btn";
-          repBtn.textContent = "↩ Reply";
-          repBtn.addEventListener("click", e => {
-            e.stopPropagation();
-            wrap.classList.remove("show-actions");
-            startReply(data.sender || "User", previewLabel);
-          });
-          actRow.appendChild(repBtn);
-
-          if (data.text) {
-            const copyBtn = document.createElement("button");
-            copyBtn.type = "button";
-            copyBtn.className = "mini-act-btn";
-            copyBtn.textContent = "📋 Copy";
-            copyBtn.addEventListener("click", e => {
-              e.stopPropagation();
-              if (navigator.clipboard) navigator.clipboard.writeText(data.text);
-              wrap.classList.remove("show-actions");
-              showToast("Copied!");
-            });
-            actRow.appendChild(copyBtn);
-
-            if (isMe && key) {
-              const editBtn = document.createElement("button");
-              editBtn.type = "button";
-              editBtn.className = "mini-act-btn";
-              editBtn.textContent = "✏️ Edit";
-              editBtn.addEventListener("click", e => {
-                e.stopPropagation();
-                wrap.classList.remove("show-actions");
-                startEdit(key, data.text);
-              });
-              actRow.appendChild(editBtn);
-            }
-          }
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "mini-act-btn del";
-          delBtn.textContent = "🗑️ Delete";
-          delBtn.addEventListener("click", e => {
-            e.stopPropagation();
-            if (key) db.ref(`private_room/messages/${key}`).remove();
-          });
-          actRow.appendChild(delBtn);
-
-          bubble.addEventListener("click", e => {
-            if (e.target.tagName === "AUDIO" || e.target.tagName === "IMG") return;
-            document.querySelectorAll(".msg-wrap.show-actions").forEach(el => { if (el !== wrap) el.classList.remove("show-actions"); });
-            wrap.classList.toggle("show-actions");
-          });
-
-          attachSwipeToReply(wrap, hint, data.sender || "User", previewLabel);
-
-          wrap.appendChild(bubble);
-          wrap.appendChild(picker);
-          wrap.appendChild(actRow);
-          messagesEl.appendChild(wrap);
-        });
-        scrollToBottom(false);
+        latestSnapshotEntries = [];
+        snap.forEach(child => latestSnapshotEntries.push({ key: child.key, data: child.val() }));
+        renderMessages();
       });
     }
 
     function sendMessage() {
       const text = msgInput.value.trim(); if (!text) return;
-      playIosClick("send");
-      setTyping(false);
-
-      if (editingKey) {
-        db.ref(`private_room/messages/${editingKey}`).update({ text, edited: true });
-        editingKey = null;
-        msgInput.value = ""; prevInputLen = 0; clearReply();
-        return;
-      }
-
+      playIosClick("send"); setTyping(false);
+      if (editingKey) { db.ref(`private_room/messages/${editingKey}`).update({ text, edited: true }); editingKey = null; msgInput.value = ""; prevInputLen = 0; clearReply(); return; }
       const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       const payload = { text, sender: currentUser, time };
       if (replyingTo) payload.replyTo = replyingTo;
-      db.ref("private_room/messages").push(payload);
-      msgInput.value = ""; prevInputLen = 0; clearReply();
-      scrollToBottom(true);
+      db.ref("private_room/messages").push(payload); msgInput.value = ""; prevInputLen = 0; clearReply(); scrollToBottom(true);
     }
 
     if (photoBtn && photoInput) {
       photoBtn.addEventListener("click", () => photoInput.click());
       photoInput.addEventListener("change", e => {
-        const file = e.target.files[0];
-        if (!file) return;
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = event => {
-          playIosClick("send");
-          const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          playIosClick("send"); const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           const payload = { image: event.target.result, sender: currentUser, time };
           if (replyingTo) payload.replyTo = replyingTo;
-          db.ref("private_room/messages").push(payload);
-          clearReply();
-          scrollToBottom(true);
+          db.ref("private_room/messages").push(payload); clearReply(); scrollToBottom(true);
         };
-        reader.readAsDataURL(file);
-        photoInput.value = "";
+        reader.readAsDataURL(file); photoInput.value = "";
       });
     }
 
@@ -1497,9 +1154,7 @@
         if (isRecording) { stopRecording(false); return; }
         try {
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-            ? "audio/webm;codecs=opus"
-            : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
+          const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
           mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
           audioChunks = [];
           mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
@@ -1508,18 +1163,14 @@
             const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
             const reader = new FileReader();
             reader.onloadend = () => {
-              playIosClick("send");
-              const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              playIosClick("send"); const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
               const payload = { audio: reader.result, sender: currentUser, time };
               if (replyingTo) payload.replyTo = replyingTo;
-              db.ref("private_room/messages").push(payload);
-              clearReply();
-              scrollToBottom(true);
+              db.ref("private_room/messages").push(payload); clearReply(); scrollToBottom(true);
             };
             reader.readAsDataURL(blob);
           };
-          mediaRecorder.start(); isRecording = true;
-          micBtn.classList.add("recording"); micBtn.textContent = "⏹️";
+          mediaRecorder.start(); isRecording = true; micBtn.classList.add("recording"); micBtn.textContent = "⏹️";
           recordTimer = setTimeout(() => stopRecording(false), 30000);
         } catch (err) { showToast("Mic permission denied!"); }
       });
@@ -1529,7 +1180,7 @@
     msgInput.addEventListener("keypress", e => { if (e.key === "Enter") sendMessage(); });
     document.getElementById("clear-chat-btn").addEventListener("click", () => { if (confirm("Clear all messages?")) db.ref("private_room/messages").remove(); });
 
-    loadMessages(); listenTyping();
+    loadMessages(); listenTyping(); listenPresence();
   </script>
 </body>
 </html>
