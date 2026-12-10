@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,16 +8,19 @@
     :root {
       --bg: #0b0f19;
       --card: #131a2a;
-      --card-hover: #1b2438;
-      --accent: #00e5a8;
-      --accent-dark: #00b887;
-      --text: #f1f5f9;
+      --border: #1f2a44;
+      --text: #e2e8f0;
       --muted: #94a3b8;
-      --border: #232e47;
-      --danger: #ef4444;
+      --accent: #10b981;
+      --accent-hover: #059669;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -29,17 +32,17 @@
       top: 0;
       z-index: 10;
     }
-    .brand { font-size: 1.4rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    .brand { font-size: 1.3rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
     .wallet-badge {
-      background: rgba(0, 229, 168, 0.12);
-      border: 1px solid var(--accent);
-      color: var(--accent);
+      background: #0d1322;
+      border: 1px solid var(--border);
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 600;
+      color: var(--accent);
     }
-    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 500px; margin: 16px auto; padding: 0 16px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -47,7 +50,7 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--text); }
+    h2 { font-size: 1.05rem; margin: 0 0 12px 0; color: #fff; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
     input, select {
       width: 100%;
@@ -71,53 +74,50 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: 0.2s;
     }
-    button:hover { background: var(--accent-dark); }
+    button:hover { background: var(--accent-hover); }
     button.secondary {
       background: #1e293b;
       color: var(--text);
-      margin-bottom: 10px;
     }
-    .products-grid {
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .package-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 8px;
     }
-    .product-item {
+    .pkg-item {
       background: #0d1322;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.15s;
     }
-    .product-item.selected {
+    .pkg-item.active {
       border-color: var(--accent);
-      background: rgba(0, 229, 168, 0.08);
+      background: rgba(16, 185, 129, 0.1);
     }
-    .product-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
-    .product-price { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
+    .pkg-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .pkg-price { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
     .status-box {
       margin-top: 12px;
       padding: 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
       background: #0d1322;
       border: 1px solid var(--border);
+      font-size: 0.85rem;
       display: none;
       word-break: break-word;
     }
-    .row { display: flex; gap: 10px; }
-    .row > div { flex: 1; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">Kai</div>
-    <div class="wallet-badge" id="walletDisplay">Balance: -- MMK</div>
+    <div class="wallet-badge" id="walletBalance">Balance: -- MMK</div>
   </header>
 
   <div class="container">
@@ -127,12 +127,13 @@
       <select id="gameSelect" onchange="onGameChange()">
         <option value="">Loading games...</option>
       </select>
+      <div id="apiErrorBox" class="status-box" style="color: #f87171;"></div>
     </div>
 
-    <!-- 2. Player Details -->
+    <!-- 2. Player ID -->
     <div class="card">
       <h2>2. Enter Player ID</h2>
-      <div class="row" id="inputsContainer">
+      <div class="row">
         <div>
           <label>User ID</label>
           <input type="text" id="userId" placeholder="Enter User ID" />
@@ -146,11 +147,11 @@
       <div id="playerStatus" class="status-box"></div>
     </div>
 
-    <!-- 3. Select Package -->
+    <!-- 3. Package Selection -->
     <div class="card">
       <h2>3. Select Top-Up Package</h2>
-      <div id="productsList" class="products-grid">
-        <p style="color: var(--muted); font-size: 0.85rem;">Select a game first.</p>
+      <div id="packageList" class="package-grid">
+        <p style="color: var(--muted); font-size: 0.85rem; grid-column: span 2; margin: 0;">Select a game first.</p>
       </div>
     </div>
 
@@ -163,93 +164,127 @@
   </div>
 
   <script>
-    // यहाँ अपनी API Key डालें (सुरक्षा के लिए इसे बाद में Backend Proxy में रखें)
-    const API_KEY = "rsm_8cca5ebe6ed74ca1fff446394ca5bb1752bde0dec09228f1943d20f43e814487";
+    // यहाँ अपनी असली API Key डालें
+    const API_KEY = "YOUR_API_KEY_HERE";
     const BASE_URL = "https://romeosaveme.com/api/v1";
 
     let gamesData = [];
     let selectedProductCode = null;
 
-    const headers = {
+    const getHeaders = () => ({
       "Authorization": `Bearer ${API_KEY}`,
-      "Content-Type": "application/json"
-    };
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    });
 
-    // 1. Wallet Balance और Games लोड करें
     async function init() {
-      loadWallet();
-      loadGames();
+      await Promise.all([loadWallet(), loadGames()]);
     }
 
+    // 1. Wallet Balance लोड करें
     async function loadWallet() {
+      const badge = document.getElementById("walletBalance");
       try {
-        const res = await fetch(`${BASE_URL}/wallet`, { headers });
+        const res = await fetch(`${BASE_URL}/wallet`, {
+          method: "GET",
+          mode: "cors",
+          headers: getHeaders()
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data && data.balance !== undefined) {
-          document.getElementById("walletDisplay").innerText = `Balance: ${data.balance} ${data.currency || "MMK"}`;
-        }
+        const bal = data.balance ?? data.data?.balance ?? "--";
+        const cur = data.currency ?? data.data?.currency ?? "MMK";
+        badge.innerText = `Balance: ${bal} ${cur}`;
       } catch (err) {
-        console.error("Wallet Error:", err);
+        badge.innerText = "Balance: Error";
       }
     }
 
+    // 2. Games लिस्ट लोड करें
     async function loadGames() {
       const select = document.getElementById("gameSelect");
+      const errBox = document.getElementById("apiErrorBox");
       try {
-        const res = await fetch(`${BASE_URL}/games`, { headers });
+        const res = await fetch(`${BASE_URL}/games`, {
+          method: "GET",
+          mode: "cors",
+          headers: getHeaders()
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Status ${res.status}: ${errText}`);
+        }
+
         const data = await res.json();
         gamesData = Array.isArray(data) ? data : (data.games || data.data || []);
-        
-        select.innerHTML = `<option value="">-- Choose a Game --</option>`;
-        gamesData.forEach(game => {
-          const slug = game.slug || game.gameSlug;
-          const name = game.name || slug;
-          select.innerHTML += `<option value="${slug}">${name}</option>`;
+
+        select.innerHTML = '<option value="">-- Choose a Game --</option>';
+        gamesData.forEach(g => {
+          const slug = g.slug || g.code || g.id;
+          const name = g.name || g.title || slug;
+          const opt = document.createElement("option");
+          opt.value = slug;
+          opt.textContent = name;
+          select.appendChild(opt);
         });
+        errBox.style.display = "none";
       } catch (err) {
-        select.innerHTML = `<option value="">Failed to load games (Check API/IP)</option>`;
+        select.innerHTML = '<option value="">Failed to load games</option>';
+        errBox.style.display = "block";
+        errBox.innerText = `Error Details: ${err.message} (अगर 'Failed to fetch' लिखा है, तो सर्वर ब्राउज़र से सीधा कनेक्शन/CORS ब्लॉक कर रहा है)`;
       }
     }
 
-    // 2. Game बदलने पर उसके Products लोड करें
+    // 3. Game बदलने पर Packages लोड करें
     async function onGameChange() {
       const slug = document.getElementById("gameSelect").value;
-      const list = document.getElementById("productsList");
+      const list = document.getElementById("packageList");
       selectedProductCode = null;
 
       if (!slug) {
-        list.innerHTML = `<p style="color: var(--muted); font-size: 0.85rem;">Select a game first.</p>`;
+        list.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; grid-column: span 2; margin: 0;">Select a game first.</p>';
         return;
       }
 
-      list.innerHTML = `<p style="color: var(--muted); font-size: 0.85rem;">Loading packages...</p>`;
+      list.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; grid-column: span 2; margin: 0;">Loading packages...</p>';
+
       try {
-        const res = await fetch(`${BASE_URL}/games/${slug}/products`, { headers });
+        const res = await fetch(`${BASE_URL}/games/${slug}/products`, {
+          method: "GET",
+          mode: "cors",
+          headers: getHeaders()
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const products = Array.isArray(data) ? data : (data.products || data.data || []);
 
+        if (products.length === 0) {
+          list.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem; grid-column: span 2; margin: 0;">No packages found.</p>';
+          return;
+        }
+
         list.innerHTML = "";
         products.forEach(prod => {
-          const code = prod.productCode || prod.code;
+          const code = prod.code || prod.sku || prod.id;
+          const name = prod.name || prod.title;
+          const price = prod.price || prod.amount || "";
           const div = document.createElement("div");
-          div.className = "product-item";
-          div.innerHTML = `
-            <div class="product-name">${prod.name || code}</div>
-            <div class="product-price">${prod.price} MMK</div>
-          `;
+          div.className = "pkg-item";
+          div.innerHTML = `<div class="pkg-name">${name}</div><div class="pkg-price">${price} MMK</div>`;
           div.onclick = () => {
-            document.querySelectorAll(".product-item").forEach(el => el.classList.remove("selected"));
-            div.classList.add("selected");
+            document.querySelectorAll(".pkg-item").forEach(el => el.classList.remove("active"));
+            div.classList.add("active");
             selectedProductCode = code;
           };
           list.appendChild(div);
         });
       } catch (err) {
-        list.innerHTML = `<p style="color: var(--danger); font-size: 0.85rem;">Error loading products.</p>`;
+        list.innerHTML = `<p style="color: #f87171; font-size: 0.85rem; grid-column: span 2; margin: 0;">Failed to load packages: ${err.message}</p>`;
       }
     }
 
-    // 3. Player ID चेक करें
+    // 4. Player ID चेक करें
     async function checkPlayer() {
       const gameSlug = document.getElementById("gameSelect").value;
       const userId = document.getElementById("userId").value.trim();
@@ -257,60 +292,75 @@
       const statusBox = document.getElementById("playerStatus");
 
       if (!gameSlug || !userId) {
-        alert("Please select a game and enter User ID.");
+        alert("कृपया पहले गेम चुनें और User ID डालें।");
         return;
       }
 
       statusBox.style.display = "block";
+      statusBox.style.color = "var(--text)";
       statusBox.innerText = "Checking player...";
 
-      const inputs = zoneId ? [userId, zoneId] : [userId];
+      const inputs = zoneId ? { userId, zoneId } : { userId };
 
       try {
         const res = await fetch(`${BASE_URL}/check-player`, {
           method: "POST",
-          headers,
+          mode: "cors",
+          headers: getHeaders(),
           body: JSON.stringify({ gameSlug, inputs })
         });
         const data = await res.json();
-        statusBox.innerText = `Result: ${JSON.stringify(data)}`;
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        
+        const playerName = data.nickname || data.username || data.name || data.data?.nickname || JSON.stringify(data);
+        statusBox.style.color = "var(--accent)";
+        statusBox.innerText = `Player Name: ${playerName}`;
       } catch (err) {
-        statusBox.innerText = "Failed to verify player.";
+        statusBox.style.color = "#f87171";
+        statusBox.innerText = `Error: ${err.message}`;
       }
     }
 
-    // 4. Order भेजें
+    // 5. Order प्लेस करें
     async function placeOrder() {
+      const gameSlug = document.getElementById("gameSelect").value;
       const userId = document.getElementById("userId").value.trim();
       const zoneId = document.getElementById("zoneId").value.trim();
       const orderBox = document.getElementById("orderStatus");
 
-      if (!selectedProductCode || !userId) {
-        alert("Please select a package and enter User ID.");
+      if (!gameSlug || !userId || !selectedProductCode) {
+        alert("कृपया गेम, User ID और पैकेज तीनों चुनें।");
         return;
       }
 
       orderBox.style.display = "block";
+      orderBox.style.color = "var(--text)";
       orderBox.innerText = "Processing order...";
 
-      const inputs = zoneId ? [userId, zoneId] : [userId];
-      const clientRef = "kai_" + Date.now();
+      const inputs = zoneId ? { userId, zoneId } : { userId };
+      const clientRef = "KAI-" + Date.now();
 
       try {
         const res = await fetch(`${BASE_URL}/orders`, {
           method: "POST",
-          headers,
+          mode: "cors",
+          headers: getHeaders(),
           body: JSON.stringify({
+            gameSlug,
             productCode: selectedProductCode,
             inputs,
             clientRef
           })
         });
         const data = await res.json();
-        orderBox.innerText = `Order Response: ${JSON.stringify(data)}`;
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+
+        orderBox.style.color = "var(--accent)";
+        orderBox.innerText = `Order Success: ${JSON.stringify(data)}`;
         loadWallet();
       } catch (err) {
-        orderBox.innerText = "Order failed. Check console/IP whitelist.";
+        orderBox.style.color = "#f87171";
+        orderBox.innerText = `Order Failed: ${err.message}`;
       }
     }
 
