@@ -985,12 +985,41 @@
     document.getElementById("cancel-reply-btn").addEventListener("click", clearReply);
 
     const setTyping = s => db.ref(`private_room/typing/${currentUser}`).set(s);
-    function stopRecording(cancel = false) {
+ 
+       function stopRecording(cancel = false) {
       clearTimeout(recordTimer);
-      if (mediaRecorder && mediaRecorder.state !== "inactive") { if (cancel) mediaRecorder.onstop = null; mediaRecorder.stop(); }
-      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-      isRecording = false; if (micBtn) { micBtn.classList.remove("recording"); micBtn.textContent = "🎤"; }
+      recordTimer = null;
+
+      const rec = mediaRecorder;
+      mediaRecorder = null;
+
+      if (rec && rec.state !== "inactive") {
+        if (cancel) {
+          rec.onstop = null;
+          rec.onerror = null;
+          audioChunks = [];
+        }
+        try {
+          rec.stop();
+        } catch (_) {}
+      } else if (cancel) {
+        audioChunks = [];
+      }
+
+      if (micStream) {
+        micStream.getTracks().forEach(t => {
+          try { t.stop(); } catch (_) {}
+        });
+        micStream = null;
+      }
+
+      isRecording = false;
+      if (micBtn) {
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "🎤";
+      }
     }
+    
 
     function lockChat() {
       stopRecording(true); setTyping(false); setOnlineStatus(false); clearReply();
@@ -1135,46 +1164,111 @@
     }
 
     if (photoBtn && photoInput) {
-      photoBtn.addEventListener("click", () => photoInput.click());
+      photoBtn.addEventListener("click", () => {
+        if (isRecording) stopRecording(true);
+        photoInput.value = "";
+        photoInput.click();
+      });
+
       photoInput.addEventListener("change", e => {
-        const file = e.target.files[0]; if (!file) return;
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
         const reader = new FileReader();
         reader.onload = event => {
-          playIosClick("send"); const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          const payload = { image: event.target.result, sender: currentUser, time };
+          const imgSrc = event.target && event.target.result;
+          if (!imgSrc) return;
+
+          playIosClick("send");
+          const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const payload = { image: imgSrc, sender: currentUser, time };
           if (replyingTo) payload.replyTo = replyingTo;
-          db.ref("private_room/messages").push(payload); clearReply(); scrollToBottom(true);
+
+          db.ref("private_room/messages").push(payload)
+            .then(() => {
+              clearReply();
+              scrollToBottom(true);
+            })
+            .catch(() => showToast("Photo send failed!"));
         };
-        reader.readAsDataURL(file); photoInput.value = "";
+        reader.onerror = () => showToast("Could not read photo!");
+        reader.readAsDataURL(file);
+        photoInput.value = "";
       });
     }
 
     if (micBtn) {
       micBtn.addEventListener("click", async () => {
-        if (isRecording) { stopRecording(false); return; }
+        if (isRecording) {
+          stopRecording(false);
+          return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+          showToast("Voice recording not supported!");
+          return;
+        }
+
         try {
+          stopRecording(true);
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
-          mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
+
+          const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+          const mimeType = candidates.find(t => MediaRecorder.isTypeSupported(t)) || "";
+
           audioChunks = [];
-          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder = mimeType
+            ? new MediaRecorder(micStream, { mimeType })
+            : new MediaRecorder(micStream);
+
+          mediaRecorder.ondataavailable = e => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+
+          mediaRecorder.onerror = () => {
+            stopRecording(true);
+            showToast("Recording error!");
+          };
+
           mediaRecorder.onstop = () => {
-            if (!audioChunks.length) return;
-            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            const chunks = audioChunks.slice();
+            const recordedType = mediaRecorder?.mimeType || mimeType || "audio/webm";
+            audioChunks = [];
+
+            if (!chunks.length) return;
+
+            const blob = new Blob(chunks, { type: recordedType });
             const reader = new FileReader();
             reader.onloadend = () => {
-              playIosClick("send"); const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              if (!reader.result) return;
+              playIosClick("send");
+              const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
               const payload = { audio: reader.result, sender: currentUser, time };
               if (replyingTo) payload.replyTo = replyingTo;
-              db.ref("private_room/messages").push(payload); clearReply(); scrollToBottom(true);
+
+              db.ref("private_room/messages").push(payload)
+                .then(() => {
+                  clearReply();
+                  scrollToBottom(true);
+                })
+                .catch(() => showToast("Voice send failed!"));
             };
+            reader.onerror = () => showToast("Voice processing failed!");
             reader.readAsDataURL(blob);
           };
-          mediaRecorder.start(); isRecording = true; micBtn.classList.add("recording"); micBtn.textContent = "⏹️";
+
+          mediaRecorder.start();
+          isRecording = true;
+          micBtn.classList.add("recording");
+          micBtn.textContent = "⏹️";
           recordTimer = setTimeout(() => stopRecording(false), 30000);
-        } catch (err) { showToast("Mic permission denied!"); }
+        } catch (err) {
+          stopRecording(true);
+          showToast("Mic permission denied!");
+        }
       });
     }
+
 
     document.getElementById("send-btn").addEventListener("click", sendMessage);
     msgInput.addEventListener("keypress", e => { if (e.key === "Enter") sendMessage(); });
