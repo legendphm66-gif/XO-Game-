@@ -18,6 +18,7 @@
       --sq-selected: #facc15;
       --sq-hint: #22c55e;
       --sq-last: rgba(0, 255, 213, 0.35);
+      --sq-guide: #38bdf8;
     }
 
     * {
@@ -65,6 +66,11 @@
       justify-content: space-between;
     }
 
+    #secretTitle {
+      cursor: pointer;
+      user-select: none;
+    }
+
     .badge {
       font-size: 0.72rem;
       padding: 4px 10px;
@@ -82,7 +88,8 @@
       margin-top: 10px;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    input[type="password"] {
       flex: 1;
       min-width: 130px;
       padding: 10px 12px;
@@ -94,7 +101,8 @@
       outline: none;
     }
 
-    input[type="text"]:focus {
+    input[type="text"]:focus,
+    input[type="password"]:focus {
       border-color: var(--accent);
     }
 
@@ -189,6 +197,11 @@
       background: var(--sq-selected) !important;
     }
 
+    .square.guide-from,
+    .square.guide-to {
+      box-shadow: inset 0 0 0 4px var(--sq-guide);
+    }
+
     .square.hint::after {
       content: "";
       width: 28%;
@@ -220,7 +233,102 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
+    }
+
+    /* Secret Prank Panel */
+    .secret-panel {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    .secret-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .guide-text {
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      margin: 8px 0;
+      min-height: 18px;
+    }
+
+    .chat-box {
+      margin-top: 10px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px;
+      max-height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .chat-msg {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      word-break: break-word;
+    }
+
+    .chat-msg.me {
+      background: rgba(0, 255, 213, 0.18);
+      align-self: flex-end;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Password Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 320px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
   </style>
 </head>
@@ -228,7 +336,7 @@
   <div class="app">
     <div class="card">
       <h1>
-        <span>♔ Chess by Luki</span>
+        <span id="secretTitle">♔ Chess by Luki</span>
         <span class="badge" id="roleBadge">Not in Room</span>
       </h1>
 
@@ -251,9 +359,50 @@
 
     <div class="board-wrap" id="board"></div>
 
+    <!-- Secret Prank Menu (Hidden until 5 taps + password) -->
+    <div class="card secret-panel hidden" id="secretPanel">
+      <div class="secret-header">
+        <span>🕵️ Secret Menu</span>
+        <button class="btn-secondary" id="closeSecretBtn" style="padding:4px 10px;font-size:0.76rem;">Hide</button>
+      </div>
+
+      <div class="toggle-row">
+        <label for="guideToggle">Move Guide (Blue Hint)</label>
+        <input type="checkbox" id="guideToggle" />
+      </div>
+      <div class="toggle-row">
+        <label for="autoPlayToggle">Auto-Play (My Turn)</label>
+        <input type="checkbox" id="autoPlayToggle" />
+      </div>
+
+      <div class="guide-text" id="guideText"></div>
+
+      <div style="font-size:0.8rem;color:#94a3b8;font-weight:600;margin-top:6px;">Hidden Chat</div>
+      <div class="chat-box" id="chatBox">
+        <div style="color:#64748b;">No messages yet.</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Secret message..." maxlength="200" />
+        <button class="btn-primary" id="sendChatBtn" style="padding:8px 12px;">Send</button>
+      </div>
+    </div>
+
     <div class="card">
       <div style="font-size: 0.82rem; color: var(--accent); font-weight: 600;">Move History</div>
       <div class="moves" id="moveHistory">No moves yet.</div>
+    </div>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal-backdrop hidden" id="pwdModal">
+    <div class="modal-card">
+      <div style="font-weight:700;color:var(--accent);">Enter Access Code</div>
+      <input type="password" id="pwdInput" placeholder="Password..." />
+      <div id="pwdError" style="font-size:0.78rem;color:#f87171;min-height:14px;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn-secondary" id="pwdCancelBtn">Cancel</button>
+        <button class="btn-primary" id="pwdSubmitBtn">Unlock</button>
+      </div>
     </div>
   </div>
 
@@ -265,10 +414,14 @@
       ref,
       set,
       get,
+      push,
       update,
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.8/+esm";
+
+    // Change this password to anything you want
+    const SECRET_PASSWORD = "luki21";
 
     // Your web app's Firebase configuration
     const firebaseConfig = {
@@ -281,7 +434,6 @@
       measurementId: "G-RBS6QELS8Y"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     getAnalytics(app);
     const db = getDatabase(app);
@@ -292,6 +444,8 @@
       w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
       b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
     };
+
+    const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 
     const boardEl = document.getElementById("board");
     const roomInput = document.getElementById("roomInput");
@@ -305,12 +459,37 @@
     const turnText = document.getElementById("turnText");
     const moveHistoryEl = document.getElementById("moveHistory");
 
+    // Secret UI elements
+    const secretTitle = document.getElementById("secretTitle");
+    const secretPanel = document.getElementById("secretPanel");
+    const closeSecretBtn = document.getElementById("closeSecretBtn");
+    const guideToggle = document.getElementById("guideToggle");
+    const autoPlayToggle = document.getElementById("autoPlayToggle");
+    const guideText = document.getElementById("guideText");
+    const chatBox = document.getElementById("chatBox");
+    const chatInput = document.getElementById("chatInput");
+    const sendChatBtn = document.getElementById("sendChatBtn");
+
+    // Password Modal elements
+    const pwdModal = document.getElementById("pwdModal");
+    const pwdInput = document.getElementById("pwdInput");
+    const pwdError = document.getElementById("pwdError");
+    const pwdCancelBtn = document.getElementById("pwdCancelBtn");
+    const pwdSubmitBtn = document.getElementById("pwdSubmitBtn");
+
     let currentRoom = null;
     let playerColor = null; // 'w' | 'b' | 'spectator'
     let selectedSquare = null;
     let legalTargets = [];
     let lastMove = null;
     let unsubscribeRoom = null;
+    let unsubscribeChat = null;
+
+    let secretUnlocked = false;
+    let suggestedMove = null;
+    let tapCount = 0;
+    let tapTimer = null;
+    let autoPlayTimer = null;
 
     function getOrCreatePlayerId() {
       let id = localStorage.getItem("luki_chess_player_id");
@@ -325,6 +504,100 @@
 
     function normalizeRoom(code) {
       return code.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    }
+
+    // Simple smart move picker (prioritizes checks, captures, and center)
+    function pickBestMove() {
+      const moves = chess.moves({ verbose: true });
+      if (!moves.length) return null;
+
+      let bestScore = -9999;
+      let bestMoves = [];
+
+      for (const m of moves) {
+        let score = 0;
+        if (m.captured) {
+          score += (PIECE_VALUES[m.captured] || 1) * 10 - (PIECE_VALUES[m.piece] || 1);
+        }
+        if (m.san.includes("#")) score += 1000;
+        else if (m.san.includes("+")) score += 6;
+        if (["e4", "d4", "e5", "d5"].includes(m.to)) score += 2;
+        score += Math.random() * 1.5; // slight variety
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestMoves = [m];
+        } else if (Math.abs(score - bestScore) < 0.01) {
+          bestMoves.push(m);
+        }
+      }
+
+      return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    }
+
+    function updateGuideAndAutoPlay() {
+      suggestedMove = null;
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+
+      if (!secretUnlocked || !currentRoom || playerColor === "spectator" || chess.isGameOver()) {
+        guideText.textContent = "";
+        return;
+      }
+
+      if (chess.turn() !== playerColor) {
+        guideText.textContent = guideToggle.checked ? "Waiting for opponent's turn..." : "";
+        return;
+      }
+
+      if (guideToggle.checked || autoPlayToggle.checked) {
+        const best = pickBestMove();
+        if (best) {
+          if (guideToggle.checked) {
+            suggestedMove = best;
+            guideText.textContent = `Suggested: ${best.from} → ${best.to} (${best.san})`;
+          } else {
+            guideText.textContent = "";
+          }
+
+          if (autoPlayToggle.checked) {
+            autoPlayTimer = setTimeout(() => {
+              executeMove(best.from, best.to);
+            }, 650);
+          }
+        }
+      } else {
+        guideText.textContent = "";
+      }
+    }
+
+    async function executeMove(from, to) {
+      if (!currentRoom || playerColor === "spectator" || chess.isGameOver()) return;
+      if (chess.turn() !== playerColor) return;
+
+      const result = chess.move({ from, to, promotion: "q" });
+      selectedSquare = null;
+      legalTargets = [];
+
+      if (result) {
+        lastMove = { from: result.from, to: result.to };
+        suggestedMove = null;
+        renderBoard();
+
+        try {
+          await update(ref(db, `rooms/${currentRoom}`), {
+            fen: chess.fen(),
+            lastMove: lastMove,
+            history: chess.history(),
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error("Move sync error:", err);
+          statusText.textContent = "Move sync failed. Please check permissions.";
+        }
+      }
     }
 
     function renderBoard() {
@@ -349,6 +622,12 @@
           }
           if (selectedSquare === sq) {
             div.classList.add("selected");
+          }
+          if (suggestedMove && suggestedMove.from === sq) {
+            div.classList.add("guide-from");
+          }
+          if (suggestedMove && suggestedMove.to === sq) {
+            div.classList.add("guide-to");
           }
           if (legalTargets.includes(sq)) {
             div.classList.add("hint");
@@ -404,27 +683,7 @@
       if (chess.turn() !== playerColor) return;
 
       if (selectedSquare && legalTargets.includes(sq)) {
-        const moveObj = { from: selectedSquare, to: sq, promotion: "q" };
-        const result = chess.move(moveObj);
-        selectedSquare = null;
-        legalTargets = [];
-
-        if (result) {
-          lastMove = { from: result.from, to: result.to };
-          renderBoard();
-
-          try {
-            await update(ref(db, `rooms/${currentRoom}`), {
-              fen: chess.fen(),
-              lastMove: lastMove,
-              history: chess.history(),
-              updatedAt: Date.now()
-            });
-          } catch (err) {
-            console.error("Move sync error:", err);
-            statusText.textContent = "Move sync failed. Please check permissions.";
-          }
-        }
+        await executeMove(selectedSquare, sq);
         return;
       }
 
@@ -442,6 +701,7 @@
 
     function attachRoomListener(roomCode) {
       if (unsubscribeRoom) unsubscribeRoom();
+      if (unsubscribeChat) unsubscribeChat();
 
       const roomRef = ref(db, `rooms/${roomCode}`);
       unsubscribeRoom = onValue(roomRef, (snapshot) => {
@@ -456,9 +716,102 @@
         moveHistoryEl.textContent = hist.length ? hist.join("  •  ") : "No moves yet.";
         selectedSquare = null;
         legalTargets = [];
+        updateGuideAndAutoPlay();
         renderBoard();
       });
+
+      const chatRef = ref(db, `rooms/${roomCode}/secretChat`);
+      unsubscribeChat = onValue(chatRef, (snapshot) => {
+        const val = snapshot.val();
+        chatBox.innerHTML = "";
+        if (!val) {
+          chatBox.innerHTML = '<div style="color:#64748b;">No messages yet.</div>';
+          return;
+        }
+        const entries = Object.values(val);
+        entries.forEach((msg) => {
+          const div = document.createElement("div");
+          div.className = "chat-msg" + (msg.sender === playerId ? " me" : "");
+          div.textContent = msg.text;
+          chatBox.appendChild(div);
+        });
+        chatBox.scrollTop = chatBox.scrollHeight;
+      });
     }
+
+    // 5-tap secret trigger on "Chess by Luki"
+    secretTitle.addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => (tapCount = 0), 1500);
+
+      if (tapCount >= 5) {
+        tapCount = 0;
+        if (secretUnlocked) {
+          secretPanel.classList.remove("hidden");
+        } else {
+          pwdInput.value = "";
+          pwdError.textContent = "";
+          pwdModal.classList.remove("hidden");
+          setTimeout(() => pwdInput.focus(), 50);
+        }
+      }
+    });
+
+    pwdCancelBtn.addEventListener("click", () => {
+      pwdModal.classList.add("hidden");
+    });
+
+    function checkPassword() {
+      if (pwdInput.value === SECRET_PASSWORD) {
+        secretUnlocked = true;
+        pwdModal.classList.add("hidden");
+        secretPanel.classList.remove("hidden");
+        updateGuideAndAutoPlay();
+        renderBoard();
+      } else {
+        pwdError.textContent = "Wrong password.";
+      }
+    }
+
+    pwdSubmitBtn.addEventListener("click", checkPassword);
+    pwdInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    closeSecretBtn.addEventListener("click", () => {
+      secretPanel.classList.add("hidden");
+    });
+
+    guideToggle.addEventListener("change", () => {
+      updateGuideAndAutoPlay();
+      renderBoard();
+    });
+
+    autoPlayToggle.addEventListener("change", () => {
+      updateGuideAndAutoPlay();
+      renderBoard();
+    });
+
+    async function sendSecretMessage() {
+      const text = chatInput.value.trim();
+      if (!text || !currentRoom) return;
+      chatInput.value = "";
+      try {
+        await push(ref(db, `rooms/${currentRoom}/secretChat`), {
+          sender: playerId,
+          text,
+          ts: Date.now()
+        });
+      } catch (err) {
+        console.error("Chat error:", err);
+      }
+    }
+
+    sendChatBtn.addEventListener("click", sendSecretMessage);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendSecretMessage();
+    });
 
     createBtn.addEventListener("click", async () => {
       const roomCode = normalizeRoom(roomInput.value) || ("LUKI" + Math.floor(100 + Math.random() * 900));
