@@ -413,12 +413,17 @@
           lastMove = { from: result.from, to: result.to };
           renderBoard();
 
-          await update(ref(db, `rooms/${currentRoom}`), {
-            fen: chess.fen(),
-            lastMove: lastMove,
-            history: chess.history(),
-            updatedAt: Date.now()
-          });
+          try {
+            await update(ref(db, `rooms/${currentRoom}`), {
+              fen: chess.fen(),
+              lastMove: lastMove,
+              history: chess.history(),
+              updatedAt: Date.now()
+            });
+          } catch (err) {
+            console.error("Move sync error:", err);
+            statusText.textContent = "Move sync failed. Please check permissions.";
+          }
         }
         return;
       }
@@ -463,19 +468,26 @@
       currentRoom = roomCode;
       playerColor = "w";
 
-      await set(ref(db, `rooms/${roomCode}`), {
-        fen: chess.fen(),
-        white: playerId,
-        black: null,
-        lastMove: null,
-        history: [],
-        updatedAt: Date.now()
-      });
+      try {
+        statusText.textContent = "Room बन रहा है...";
+        await set(ref(db, `rooms/${roomCode}`), {
+          fen: chess.fen(),
+          white: playerId,
+          black: null,
+          lastMove: null,
+          history: [],
+          updatedAt: Date.now()
+        });
 
-      roleBadge.textContent = `Room ${roomCode} • White`;
-      inRoomControls.classList.remove("hidden");
-      attachRoomListener(roomCode);
-      renderBoard();
+        roleBadge.textContent = `Room ${roomCode} • White`;
+        inRoomControls.classList.remove("hidden");
+        attachRoomListener(roomCode);
+        renderBoard();
+        statusText.textContent = "Room बन गया! कोड शेयर करें।";
+      } catch (err) {
+        console.error("Create Room error:", err);
+        statusText.textContent = "Error creating room: " + (err.message || "Check DB rules.");
+      }
     });
 
     joinBtn.addEventListener("click", async () => {
@@ -485,30 +497,37 @@
         return;
       }
 
-      const snap = await get(ref(db, `rooms/${roomCode}`));
-      if (!snap.exists()) {
-        statusText.textContent = "यह Room नहीं मिला! पहले Create Room करें।";
-        return;
+      try {
+        statusText.textContent = "Room चेक हो रहा है...";
+        const snap = await get(ref(db, `rooms/${roomCode}`));
+        if (!snap.exists()) {
+          statusText.textContent = "यह Room नहीं मिला! पहले Create Room करें।";
+          return;
+        }
+
+        const data = snap.val();
+        currentRoom = roomCode;
+
+        if (data.white === playerId) {
+          playerColor = "w";
+        } else if (!data.black || data.black === playerId) {
+          playerColor = "b";
+          await update(ref(db, `rooms/${roomCode}`), { black: playerId });
+        } else {
+          playerColor = "spectator";
+        }
+
+        const roleName =
+          playerColor === "w" ? "White" : playerColor === "b" ? "Black" : "Spectator";
+        roleBadge.textContent = `Room ${roomCode} • ${roleName}`;
+        inRoomControls.classList.remove("hidden");
+        attachRoomListener(roomCode);
+        renderBoard();
+        statusText.textContent = "Room से जुड़ गए!";
+      } catch (err) {
+        console.error("Join Room error:", err);
+        statusText.textContent = "Error joining room: " + (err.message || "Check DB rules.");
       }
-
-      const data = snap.val();
-      currentRoom = roomCode;
-
-      if (data.white === playerId) {
-        playerColor = "w";
-      } else if (!data.black || data.black === playerId) {
-        playerColor = "b";
-        await update(ref(db, `rooms/${roomCode}`), { black: playerId });
-      } else {
-        playerColor = "spectator";
-      }
-
-      const roleName =
-        playerColor === "w" ? "White" : playerColor === "b" ? "Black" : "Spectator";
-      roleBadge.textContent = `Room ${roomCode} • ${roleName}`;
-      inRoomControls.classList.remove("hidden");
-      attachRoomListener(roomCode);
-      renderBoard();
     });
 
     copyLinkBtn.addEventListener("click", async () => {
@@ -525,12 +544,16 @@
     resetBtn.addEventListener("click", async () => {
       if (!currentRoom) return;
       chess.reset();
-      await update(ref(db, `rooms/${currentRoom}`), {
-        fen: chess.fen(),
-        lastMove: null,
-        history: [],
-        updatedAt: Date.now()
-      });
+      try {
+        await update(ref(db, `rooms/${currentRoom}`), {
+          fen: chess.fen(),
+          lastMove: null,
+          history: [],
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        console.error("Reset error:", err);
+      }
     });
 
     renderBoard();
