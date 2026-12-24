@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chess by Luki - Online Multiplayer</title>
+  <title>Chess by Luki - Premium Multiplayer</title>
   <style>
     :root {
-      --bg: #07090f;
-      --surface: rgba(16, 21, 34, 0.78);
-      --surface-strong: rgba(12, 16, 28, 0.94);
-      --border: rgba(125, 249, 255, 0.18);
-      --border-glow: rgba(0, 255, 213, 0.42);
+      --bg: #05070c;
+      --surface: rgba(14, 18, 29, 0.78);
+      --surface-strong: rgba(10, 14, 24, 0.94);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.32);
       --accent: #00ffd5;
       --accent-2: #8b5cf6;
-      --aura: rgba(0, 255, 213, 0.16);
-      --text: #f1f5f9;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-cyan: rgba(0, 255, 213, 0.3);
+      --text: #f8fafc;
       --muted: #94a3b8;
 
-      /* Realistic wood / ivory palette */
-      --wood-light: linear-gradient(145deg, #f3e5cb, #dfc59c);
-      --wood-dark: linear-gradient(145deg, #6b4c35, #473020);
-      --wood-light-flat: #e8d3b0;
-      --wood-dark-flat: #583d29;
+      /* Luxury ivory & walnut squares */
+      --wood-light: linear-gradient(145deg, #f5e9d4 0%, #e1c79d 100%);
+      --wood-dark: linear-gradient(145deg, #5e412c 0%, #3d281a 100%);
+      --wood-light-flat: #e6cfa8;
+      --wood-dark-flat: #4d3423;
       --sq-selected: rgba(250, 204, 21, 0.72);
-      --sq-last: rgba(0, 255, 213, 0.28);
+      --sq-last: rgba(0, 255, 213, 0.26);
       --sq-guide: #38bdf8;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -39,14 +40,15 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(ellipse 75% 55% at 15% 10%, rgba(139, 92, 246, 0.22), transparent 60%),
-        radial-gradient(ellipse 65% 50% at 88% 85%, rgba(0, 255, 213, 0.16), transparent 60%),
-        radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.45), var(--bg) 75%);
+        radial-gradient(ellipse 80% 50% at 15% 8%, rgba(139, 92, 246, 0.18), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 88% 92%, rgba(0, 255, 213, 0.13), transparent 60%),
+        radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.08), transparent 55%),
+        var(--bg);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 40px;
+      padding: 18px 14px 40px;
       overflow-x: hidden;
     }
 
@@ -55,8 +57,7 @@
       max-width: 530px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      position: relative;
+      gap: 14px;
     }
 
     .card {
@@ -64,13 +65,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px 18px;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      padding: 15px 17px;
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
       box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
 
     .card::before {
@@ -78,59 +78,81 @@
       position: absolute;
       inset: -1px;
       border-radius: 21px;
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0.22), transparent 45%, rgba(139, 92, 246, 0.22));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.35), transparent 45%, rgba(0, 255, 213, 0.28));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       padding: 1px;
       pointer-events: none;
-      opacity: 0.65;
+      opacity: 0.7;
     }
 
-    h1 {
-      font-size: 1.38rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     #secretTitle {
       cursor: pointer;
       user-select: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, #ffffff, #a7f3d0 55%, #c4b5fd);
+      background: linear-gradient(90deg, #fffdf5 0%, #f3d77c 50%, #a7f3d0 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      transition: filter 0.25s var(--ease-smooth);
+      transition: filter 0.25s var(--ease);
     }
 
     #secretTitle:active {
-      filter: drop-shadow(0 0 10px rgba(0, 255, 213, 0.55));
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.65));
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(0, 255, 213, 0.1);
-      border: 1px solid rgba(0, 255, 213, 0.3);
-      color: var(--accent);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-soft);
+      color: #f3d77c;
       font-weight: 600;
       letter-spacing: 0.2px;
-      box-shadow: 0 0 18px rgba(0, 255, 213, 0.14);
       white-space: nowrap;
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
       margin-top: 12px;
     }
 
@@ -141,50 +163,41 @@
       padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(6, 10, 19, 0.78);
+      background: rgba(5, 8, 16, 0.8);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       outline: none;
-      transition: border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
 
     input[type="text"]:focus,
     input[type="password"]:focus {
-      border-color: rgba(0, 255, 213, 0.65);
-      box-shadow: 0 0 0 3px rgba(0, 255, 213, 0.14);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
     button {
-      padding: 11px 15px;
+      padding: 10px 15px;
       border: none;
       border-radius: 12px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       letter-spacing: 0.2px;
-      transition:
-        transform 0.22s var(--ease-smooth),
-        box-shadow 0.25s var(--ease-smooth),
-        background 0.25s var(--ease-smooth),
-        opacity 0.2s ease;
+      transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
     }
 
-    button:hover {
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: scale(0.96);
-    }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: scale(0.96); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent) 0%, #38bdf8 48%, var(--accent-2) 100%);
-      color: #050b12;
-      box-shadow: 0 8px 24px rgba(0, 255, 213, 0.22);
+      background: linear-gradient(135deg, #f3d77c 0%, #d4af37 45%, #00ffd5 100%);
+      color: #090d16;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.24);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 10px 28px rgba(0, 255, 213, 0.36);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.36);
     }
 
     .btn-secondary {
@@ -193,21 +206,17 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      border: 1px solid rgba(239, 68, 68, 0.34);
     }
 
     .status-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       margin-top: 12px;
       color: var(--muted);
       gap: 10px;
@@ -217,100 +226,108 @@
     .status-highlight {
       color: var(--accent);
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: rgba(0, 255, 213, 0.09);
-      border: 1px solid rgba(0, 255, 213, 0.22);
+      border: 1px solid rgba(0, 255, 213, 0.24);
     }
 
-    /* Realistic Board Frame */
+    .captured-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(12, 16, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      min-height: 30px;
+      gap: 10px;
+    }
+
+    .captured-pieces {
+      letter-spacing: 1px;
+      font-size: 1rem;
+      line-height: 1;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Luxury Walnut & Brass Frame */
     .board-frame {
-      padding: 10px;
-      border-radius: 22px;
+      position: relative;
+      padding: 12px;
+      border-radius: 24px;
       background:
-        linear-gradient(155deg, rgba(64, 44, 30, 0.92), rgba(24, 18, 15, 0.96));
-      border: 1px solid rgba(243, 229, 203, 0.22);
+        linear-gradient(160deg, #4b3322 0%, #241710 55%, #160f0b 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
       box-shadow:
-        0 26px 65px rgba(0, 0, 0, 0.68),
-        0 0 42px rgba(0, 255, 213, 0.08),
-        inset 0 1px 1px rgba(255, 248, 231, 0.25);
+        0 30px 70px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 240, 200, 0.28);
+      transition: box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+
+    .board-frame.my-turn-aura {
+      border-color: rgba(0, 255, 213, 0.65);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.72),
+        0 0 38px rgba(0, 255, 213, 0.22),
+        inset 0 1px 1px rgba(255, 240, 200, 0.3);
     }
 
     .board-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 13px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(0, 0, 0, 0.65);
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       grid-template-rows: repeat(8, 1fr);
       user-select: none;
       touch-action: manipulation;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.42);
     }
 
     .square {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(27px, 8.3vw, 46px);
+      font-size: clamp(27px, 8.4vw, 47px);
       cursor: pointer;
       position: relative;
-      transition: filter 0.2s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+      transition: filter 0.2s var(--ease), box-shadow 0.25s var(--ease);
     }
 
-    .square.light {
-      background: var(--wood-light);
-      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
-    }
-
-    .square.dark {
-      background: var(--wood-dark);
-      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-    }
-
-    .square:hover {
-      filter: brightness(1.06);
-    }
+    .square.light { background: var(--wood-light); }
+    .square.dark { background: var(--wood-dark); }
+    .square:hover { filter: brightness(1.05); }
 
     .square .coord-file,
     .square .coord-rank {
       position: absolute;
       font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
       pointer-events: none;
       opacity: 0.62;
     }
 
     .square.light .coord-file,
-    .square.light .coord-rank {
-      color: var(--wood-dark-flat);
-    }
-
+    .square.light .coord-rank { color: var(--wood-dark-flat); }
     .square.dark .coord-file,
-    .square.dark .coord-rank {
-      color: var(--wood-light-flat);
-    }
-
-    .square .coord-file {
-      right: 3px;
-      bottom: 1.5px;
-    }
-
-    .square .coord-rank {
-      left: 3.5px;
-      top: 2px;
-    }
+    .square.dark .coord-rank { color: var(--wood-light-flat); }
+    .square .coord-file { right: 3px; bottom: 1.5px; }
+    .square .coord-rank { left: 3.5px; top: 2px; }
 
     .square.last-move::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(0, 255, 213, 0.24), var(--sq-last));
+      background: radial-gradient(circle, rgba(0, 255, 213, 0.22), var(--sq-last));
       pointer-events: none;
-      animation: auraFade 0.45s var(--ease-smooth);
+      animation: auraFade 0.4s var(--ease);
     }
 
     @keyframes auraFade {
@@ -319,8 +336,12 @@
     }
 
     .square.selected {
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.92), var(--sq-selected)) !important;
-      box-shadow: inset 0 0 0 3px rgba(234, 179, 8, 0.9);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.94), var(--sq-selected)) !important;
+      box-shadow: inset 0 0 0 3px rgba(212, 175, 55, 0.95);
+    }
+
+    .square.in-check {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.78), rgba(127, 29, 29, 0.6)) !important;
     }
 
     .square.guide-from,
@@ -332,26 +353,24 @@
 
     .square.hint::after {
       content: "";
-      width: 28%;
-      height: 28%;
+      width: 27%;
+      height: 27%;
       border-radius: 50%;
       background: radial-gradient(circle, #4ade80, #16a34a);
       box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
       position: absolute;
       pointer-events: none;
-      transition: transform 0.2s var(--ease-smooth);
     }
 
     .piece {
       display: inline-flex;
       line-height: 1;
-      transform: translateY(0) scale(1);
-      transition: transform 0.22s var(--ease-smooth), filter 0.22s var(--ease-smooth);
-      animation: pieceLand 0.28s var(--ease-smooth);
+      transition: transform 0.22s var(--ease);
+      animation: pieceLand 0.26s var(--ease);
     }
 
     @keyframes pieceLand {
-      0% { transform: scale(1.18) translateY(-4px); }
+      0% { transform: scale(1.16) translateY(-4px); }
       100% { transform: scale(1) translateY(0); }
     }
 
@@ -360,14 +379,14 @@
     }
 
     .piece-white {
-      color: #fffdf8;
+      color: #fffdf6;
       filter:
-        drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 3px 3px rgba(0, 0, 0, 0.58))
         drop-shadow(0 0 1px rgba(15, 23, 42, 0.95));
     }
 
     .piece-black {
-      color: #131824;
+      color: #111622;
       filter:
         drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.55))
         drop-shadow(0 0 1px rgba(255, 248, 231, 0.35));
@@ -376,26 +395,23 @@
     .moves {
       font-size: 0.83rem;
       color: var(--muted);
-      max-height: 78px;
+      max-height: 76px;
       overflow-y: auto;
-      line-height: 1.6;
+      line-height: 1.65;
       margin-top: 8px;
       word-break: break-word;
-      scrollbar-width: thin;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* Secret Prank Panel */
     .secret-panel {
       border-color: rgba(56, 189, 248, 0.45);
       background: var(--surface-strong);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 20px 50px rgba(0, 0, 0, 0.65),
         0 0 32px rgba(56, 189, 248, 0.14);
-      animation: panelReveal 0.32s var(--ease-smooth);
+      animation: panelReveal 0.3s var(--ease);
     }
 
     @keyframes panelReveal {
@@ -438,7 +454,7 @@
 
     .chat-box {
       margin-top: 8px;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 10px;
@@ -458,8 +474,8 @@
     }
 
     .chat-msg.me {
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0.2), rgba(56, 189, 248, 0.18));
-      border: 1px solid rgba(0, 255, 213, 0.25);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(0, 255, 213, 0.18));
+      border: 1px solid rgba(212, 175, 55, 0.3);
       align-self: flex-end;
     }
 
@@ -473,7 +489,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.76);
+      background: rgba(2, 5, 12, 0.78);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
@@ -485,25 +501,28 @@
     .modal-card {
       width: 100%;
       max-width: 330px;
-      background: rgba(13, 19, 33, 0.96);
-      border: 1px solid var(--border-glow);
+      background: rgba(12, 17, 30, 0.96);
+      border: 1px solid var(--gold-soft);
       border-radius: 18px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 11px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      animation: panelReveal 0.25s var(--ease-smooth);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      animation: panelReveal 0.25s var(--ease);
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="card">
-      <h1>
-        <span id="secretTitle">♔ Chess by Luki</span>
-        <span class="badge" id="roleBadge">Not in Room</span>
-      </h1>
+      <div class="top-bar">
+        <h1><span id="secretTitle">♔ Chess by Luki</span></h1>
+        <div class="top-actions">
+          <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound">🔊</button>
+          <span class="badge" id="roleBadge">Not in Room</span>
+        </div>
+      </div>
 
       <div class="controls">
         <input type="text" id="roomInput" placeholder="Room code (e.g. LUKI21)" maxlength="20" />
@@ -522,11 +541,16 @@
       </div>
     </div>
 
-    <div class="board-frame">
+    <div class="captured-bar">
+      <span style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.6px;">Captured</span>
+      <span class="captured-pieces" id="capturedDisplay">—</span>
+    </div>
+
+    <div class="board-frame" id="boardFrame">
       <div class="board-wrap" id="board"></div>
     </div>
 
-    <!-- Secret Prank Menu (Hidden until 5 taps + password) -->
+    <!-- Secret Prank Menu (5 taps + password) -->
     <div class="card secret-panel hidden" id="secretPanel">
       <div class="secret-header">
         <span>🕵️ Secret Menu</span>
@@ -555,7 +579,7 @@
     </div>
 
     <div class="card">
-      <div style="font-size: 0.82rem; color: var(--accent); font-weight: 600; letter-spacing: 0.3px;">Move History</div>
+      <div style="font-size: 0.8rem; color: #f3d77c; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;">Move History</div>
       <div class="moves" id="moveHistory">No moves yet.</div>
     </div>
   </div>
@@ -563,7 +587,7 @@
   <!-- Password Modal -->
   <div class="modal-backdrop hidden" id="pwdModal">
     <div class="modal-card">
-      <div style="font-weight:700;color:var(--accent);">Enter Access Code</div>
+      <div style="font-weight:700;color:#f3d77c;">Enter Access Code</div>
       <input type="password" id="pwdInput" placeholder="Password..." />
       <div id="pwdError" style="font-size:0.78rem;color:#f87171;min-height:14px;"></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
@@ -587,10 +611,8 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.8/+esm";
 
-    // Change this password to anything you want
     const SECRET_PASSWORD = "luki21";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCTcSIlj8_rJIL8_osjpPG3kIKtC55EuIE",
       authDomain: "chess-by-luki.firebaseapp.com",
@@ -611,10 +633,10 @@
       w: { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
       b: { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
     };
-
     const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
 
     const boardEl = document.getElementById("board");
+    const boardFrame = document.getElementById("boardFrame");
     const roomInput = document.getElementById("roomInput");
     const createBtn = document.getElementById("createBtn");
     const joinBtn = document.getElementById("joinBtn");
@@ -625,6 +647,8 @@
     const statusText = document.getElementById("statusText");
     const turnText = document.getElementById("turnText");
     const moveHistoryEl = document.getElementById("moveHistory");
+    const capturedDisplay = document.getElementById("capturedDisplay");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
 
     const secretTitle = document.getElementById("secretTitle");
     const secretPanel = document.getElementById("secretPanel");
@@ -655,6 +679,53 @@
     let tapCount = 0;
     let tapTimer = null;
     let autoPlayTimer = null;
+    let soundEnabled = true;
+    let lastFenSeen = chess.fen();
+
+    // Subtle Web Audio API wood-click sound engine
+    let audioCtx = null;
+    function playSound(type = "move") {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "capture") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "check") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.06);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch {}
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
+    });
 
     function getOrCreatePlayerId() {
       let id = localStorage.getItem("luki_chess_player_id");
@@ -671,18 +742,44 @@
       return code.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
     }
 
+    function updateCapturedPieces() {
+      const startCounts = { p: 8, r: 2, n: 2, b: 2, q: 1 };
+      const board = chess.board();
+      const cur = { w: { p: 0, r: 0, n: 0, b: 0, q: 0 }, b: { p: 0, r: 0, n: 0, b: 0, q: 0 } };
+      for (const row of board) {
+        for (const cell of row) {
+          if (cell && cell.type !== "k") cur[cell.color][cell.type]++;
+        }
+      }
+      let out = "";
+      for (const t of ["q", "r", "b", "n", "p"]) {
+        const wLost = Math.max(0, startCounts[t] - cur.w[t]);
+        const bLost = Math.max(0, startCounts[t] - cur.b[t]);
+        out += UNICODE.w[t].repeat(wLost) + UNICODE.b[t].repeat(bLost);
+      }
+      capturedDisplay.textContent = out || "—";
+    }
+
+    function findKingSquare(color) {
+      const board = chess.board();
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = board[r][c];
+          if (p && p.type === "k" && p.color === color) return p.square;
+        }
+      }
+      return null;
+    }
+
     function pickBestMove() {
       const moves = chess.moves({ verbose: true });
       if (!moves.length) return null;
 
       let bestScore = -9999;
       let bestMoves = [];
-
       for (const m of moves) {
         let score = 0;
-        if (m.captured) {
-          score += (PIECE_VALUES[m.captured] || 1) * 10 - (PIECE_VALUES[m.piece] || 1);
-        }
+        if (m.captured) score += (PIECE_VALUES[m.captured] || 1) * 10 - (PIECE_VALUES[m.piece] || 1);
         if (m.san.includes("#")) score += 1000;
         else if (m.san.includes("+")) score += 6;
         if (["e4", "d4", "e5", "d5"].includes(m.to)) score += 2;
@@ -695,7 +792,6 @@
           bestMoves.push(m);
         }
       }
-
       return bestMoves[Math.floor(Math.random() * bestMoves.length)];
     }
 
@@ -725,11 +821,8 @@
           } else {
             guideText.textContent = "";
           }
-
           if (autoPlayToggle.checked) {
-            autoPlayTimer = setTimeout(() => {
-              executeMove(best.from, best.to);
-            }, 650);
+            autoPlayTimer = setTimeout(() => executeMove(best.from, best.to), 650);
           }
         }
       } else {
@@ -748,6 +841,8 @@
       if (result) {
         lastMove = { from: result.from, to: result.to };
         suggestedMove = null;
+        lastFenSeen = chess.fen();
+        playSound(chess.isCheck() ? "check" : result.captured ? "capture" : "move");
         renderBoard();
 
         try {
@@ -774,6 +869,8 @@
         ? [1, 2, 3, 4, 5, 6, 7, 8]
         : [8, 7, 6, 5, 4, 3, 2, 1];
 
+      const checkSq = chess.isCheck() ? findKingSquare(chess.turn()) : null;
+
       for (let rIdx = 0; rIdx < 8; rIdx++) {
         for (let fIdx = 0; fIdx < 8; fIdx++) {
           const sq = files[fIdx] + ranks[rIdx];
@@ -781,21 +878,12 @@
           const div = document.createElement("div");
           div.className = "square " + (isLight ? "light" : "dark");
 
-          if (lastMove && (lastMove.from === sq || lastMove.to === sq)) {
-            div.classList.add("last-move");
-          }
-          if (selectedSquare === sq) {
-            div.classList.add("selected");
-          }
-          if (suggestedMove && suggestedMove.from === sq) {
-            div.classList.add("guide-from");
-          }
-          if (suggestedMove && suggestedMove.to === sq) {
-            div.classList.add("guide-to");
-          }
-          if (legalTargets.includes(sq)) {
-            div.classList.add("hint");
-          }
+          if (lastMove && (lastMove.from === sq || lastMove.to === sq)) div.classList.add("last-move");
+          if (selectedSquare === sq) div.classList.add("selected");
+          if (checkSq === sq) div.classList.add("in-check");
+          if (suggestedMove && suggestedMove.from === sq) div.classList.add("guide-from");
+          if (suggestedMove && suggestedMove.to === sq) div.classList.add("guide-to");
+          if (legalTargets.includes(sq)) div.classList.add("hint");
 
           if (rIdx === 7) {
             const fileLabel = document.createElement("span");
@@ -822,6 +910,12 @@
           boardEl.appendChild(div);
         }
       }
+
+      boardFrame.classList.toggle(
+        "my-turn-aura",
+        Boolean(currentRoom && playerColor !== "spectator" && !chess.isGameOver() && chess.turn() === playerColor)
+      );
+      updateCapturedPieces();
       updateStatus();
     }
 
@@ -867,8 +961,7 @@
       const piece = chess.get(sq);
       if (piece && piece.color === playerColor) {
         selectedSquare = sq;
-        const moves = chess.moves({ square: sq, verbose: true });
-        legalTargets = moves.map((m) => m.to);
+        legalTargets = chess.moves({ square: sq, verbose: true }).map((m) => m.to);
       } else {
         selectedSquare = null;
         legalTargets = [];
@@ -880,13 +973,14 @@
       if (unsubscribeRoom) unsubscribeRoom();
       if (unsubscribeChat) unsubscribeChat();
 
-      const roomRef = ref(db, `rooms/${roomCode}`);
-      unsubscribeRoom = onValue(roomRef, (snapshot) => {
+      unsubscribeRoom = onValue(ref(db, `rooms/${roomCode}`), (snapshot) => {
         const data = snapshot.val();
         if (!data) return;
 
-        if (data.fen && data.fen !== chess.fen()) {
+        if (data.fen && data.fen !== lastFenSeen) {
           chess.load(data.fen);
+          lastFenSeen = data.fen;
+          playSound(chess.isCheck() ? "check" : "move");
         }
         lastMove = data.lastMove || null;
         const hist = Array.isArray(data.history) ? data.history : [];
@@ -897,16 +991,14 @@
         renderBoard();
       });
 
-      const chatRef = ref(db, `rooms/${roomCode}/secretChat`);
-      unsubscribeChat = onValue(chatRef, (snapshot) => {
+      unsubscribeChat = onValue(ref(db, `rooms/${roomCode}/secretChat`), (snapshot) => {
         const val = snapshot.val();
         chatBox.innerHTML = "";
         if (!val) {
           chatBox.innerHTML = '<div style="color:#64748b;">No messages yet.</div>';
           return;
         }
-        const entries = Object.values(val);
-        entries.forEach((msg) => {
+        Object.values(val).forEach((msg) => {
           const div = document.createElement("div");
           div.className = "chat-msg" + (msg.sender === playerId ? " me" : "");
           div.textContent = msg.text;
@@ -934,9 +1026,7 @@
       }
     });
 
-    pwdCancelBtn.addEventListener("click", () => {
-      pwdModal.classList.add("hidden");
-    });
+    pwdCancelBtn.addEventListener("click", () => pwdModal.classList.add("hidden"));
 
     function checkPassword() {
       if (pwdInput.value === SECRET_PASSWORD) {
@@ -951,23 +1041,10 @@
     }
 
     pwdSubmitBtn.addEventListener("click", checkPassword);
-    pwdInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") checkPassword();
-    });
-
-    closeSecretBtn.addEventListener("click", () => {
-      secretPanel.classList.add("hidden");
-    });
-
-    guideToggle.addEventListener("change", () => {
-      updateGuideAndAutoPlay();
-      renderBoard();
-    });
-
-    autoPlayToggle.addEventListener("change", () => {
-      updateGuideAndAutoPlay();
-      renderBoard();
-    });
+    pwdInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkPassword(); });
+    closeSecretBtn.addEventListener("click", () => secretPanel.classList.add("hidden"));
+    guideToggle.addEventListener("change", () => { updateGuideAndAutoPlay(); renderBoard(); });
+    autoPlayToggle.addEventListener("change", () => { updateGuideAndAutoPlay(); renderBoard(); });
 
     async function sendSecretMessage() {
       const text = chatInput.value.trim();
@@ -985,15 +1062,14 @@
     }
 
     sendChatBtn.addEventListener("click", sendSecretMessage);
-    chatInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendSecretMessage();
-    });
+    chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendSecretMessage(); });
 
     createBtn.addEventListener("click", async () => {
       const roomCode = normalizeRoom(roomInput.value) || ("LUKI" + Math.floor(100 + Math.random() * 900));
       roomInput.value = roomCode;
 
       chess.reset();
+      lastFenSeen = chess.fen();
       currentRoom = roomCode;
       playerColor = "w";
 
@@ -1046,9 +1122,7 @@
           playerColor = "spectator";
         }
 
-        const roleName =
-          playerColor === "w" ? "White" : playerColor === "b" ? "Black" : "Spectator";
-        roleBadge.textContent = `Room ${roomCode} • ${roleName}`;
+        roleBadge.textContent = `Room ${roomCode} • ${playerColor === "w" ? "White" : playerColor === "b" ? "Black" : "Spectator"}`;
         inRoomControls.classList.remove("hidden");
         attachRoomListener(roomCode);
         renderBoard();
@@ -1073,6 +1147,7 @@
     resetBtn.addEventListener("click", async () => {
       if (!currentRoom) return;
       chess.reset();
+      lastFenSeen = chess.fen();
       try {
         await update(ref(db, `rooms/${currentRoom}`), {
           fen: chess.fen(),
