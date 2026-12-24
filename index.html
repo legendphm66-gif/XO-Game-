@@ -6,200 +6,328 @@
   <title>Chess by Luki - Online Multiplayer</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: rgba(20, 26, 38, 0.85);
-      --border: rgba(0, 255, 213, 0.25);
+      --bg: #07090f;
+      --surface: rgba(16, 21, 34, 0.78);
+      --surface-strong: rgba(12, 16, 28, 0.94);
+      --border: rgba(125, 249, 255, 0.18);
+      --border-glow: rgba(0, 255, 213, 0.42);
       --accent: #00ffd5;
-      --accent-2: #7b61ff;
-      --text: #eef2f7;
+      --accent-2: #8b5cf6;
+      --aura: rgba(0, 255, 213, 0.16);
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --sq-light: #e2e8f0;
-      --sq-dark: #475569;
-      --sq-selected: #facc15;
-      --sq-hint: #22c55e;
-      --sq-last: rgba(0, 255, 213, 0.35);
+
+      /* Realistic wood / ivory palette */
+      --wood-light: linear-gradient(145deg, #f3e5cb, #dfc59c);
+      --wood-dark: linear-gradient(145deg, #6b4c35, #473020);
+      --wood-light-flat: #e8d3b0;
+      --wood-dark-flat: #583d29;
+      --sq-selected: rgba(250, 204, 21, 0.72);
+      --sq-last: rgba(0, 255, 213, 0.28);
       --sq-guide: #38bdf8;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 20%, rgba(123, 97, 255, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(0, 255, 213, 0.14), transparent 40%),
-        var(--bg);
+        radial-gradient(ellipse 75% 55% at 15% 10%, rgba(139, 92, 246, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 88% 85%, rgba(0, 255, 213, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.45), var(--bg) 75%);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 12px 32px;
+      padding: 20px 14px 40px;
+      overflow-x: hidden;
     }
 
     .app {
       width: 100%;
-      max-width: 520px;
+      max-width: 530px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      position: relative;
     }
 
     .card {
-      background: var(--card);
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 20px;
+      padding: 16px 18px;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 21px;
+      background: linear-gradient(135deg, rgba(0, 255, 213, 0.22), transparent 45%, rgba(139, 92, 246, 0.22));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+      pointer-events: none;
+      opacity: 0.65;
     }
 
     h1 {
-      font-size: 1.35rem;
-      letter-spacing: 0.4px;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     #secretTitle {
       cursor: pointer;
       user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #ffffff, #a7f3d0 55%, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: filter 0.25s var(--ease-smooth);
+    }
+
+    #secretTitle:active {
+      filter: drop-shadow(0 0 10px rgba(0, 255, 213, 0.55));
     }
 
     .badge {
       font-size: 0.72rem;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(0, 255, 213, 0.12);
-      border: 1px solid var(--border);
+      background: rgba(0, 255, 213, 0.1);
+      border: 1px solid rgba(0, 255, 213, 0.3);
       color: var(--accent);
       font-weight: 600;
+      letter-spacing: 0.2px;
+      box-shadow: 0 0 18px rgba(0, 255, 213, 0.14);
+      white-space: nowrap;
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 9px;
+      margin-top: 12px;
     }
 
     input[type="text"],
     input[type="password"] {
       flex: 1;
-      min-width: 130px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(15, 23, 42, 0.9);
+      min-width: 135px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 10, 19, 0.78);
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
     }
 
     input[type="text"]:focus,
     input[type="password"]:focus {
-      border-color: var(--accent);
+      border-color: rgba(0, 255, 213, 0.65);
+      box-shadow: 0 0 0 3px rgba(0, 255, 213, 0.14);
     }
 
     button {
-      padding: 10px 14px;
+      padding: 11px 15px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.88rem;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      letter-spacing: 0.2px;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        box-shadow 0.25s var(--ease-smooth),
+        background 0.25s var(--ease-smooth),
+        opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #071018;
+      background: linear-gradient(135deg, var(--accent) 0%, #38bdf8 48%, var(--accent-2) 100%);
+      color: #050b12;
+      box-shadow: 0 8px 24px rgba(0, 255, 213, 0.22);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(0, 255, 213, 0.36);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.2);
+      background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     .status-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
-      margin-top: 10px;
+      font-size: 0.89rem;
+      margin-top: 12px;
       color: var(--muted);
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .status-highlight {
       color: var(--accent);
       font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 255, 213, 0.09);
+      border: 1px solid rgba(0, 255, 213, 0.22);
+    }
+
+    /* Realistic Board Frame */
+    .board-frame {
+      padding: 10px;
+      border-radius: 22px;
+      background:
+        linear-gradient(155deg, rgba(64, 44, 30, 0.92), rgba(24, 18, 15, 0.96));
+      border: 1px solid rgba(243, 229, 203, 0.22);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.68),
+        0 0 42px rgba(0, 255, 213, 0.08),
+        inset 0 1px 1px rgba(255, 248, 231, 0.25);
     }
 
     .board-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 13px;
       overflow: hidden;
-      border: 2px solid var(--border);
+      border: 1px solid rgba(0, 0, 0, 0.55);
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       grid-template-rows: repeat(8, 1fr);
       user-select: none;
       touch-action: manipulation;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
     }
 
     .square {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(26px, 8.2vw, 44px);
+      font-size: clamp(27px, 8.3vw, 46px);
       cursor: pointer;
       position: relative;
+      transition: filter 0.2s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
     }
 
     .square.light {
-      background: var(--sq-light);
-      color: #0f172a;
+      background: var(--wood-light);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
     }
 
     .square.dark {
-      background: var(--sq-dark);
-      color: #0f172a;
+      background: var(--wood-dark);
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+    }
+
+    .square:hover {
+      filter: brightness(1.06);
+    }
+
+    .square .coord-file,
+    .square .coord-rank {
+      position: absolute;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+      opacity: 0.62;
+    }
+
+    .square.light .coord-file,
+    .square.light .coord-rank {
+      color: var(--wood-dark-flat);
+    }
+
+    .square.dark .coord-file,
+    .square.dark .coord-rank {
+      color: var(--wood-light-flat);
+    }
+
+    .square .coord-file {
+      right: 3px;
+      bottom: 1.5px;
+    }
+
+    .square .coord-rank {
+      left: 3.5px;
+      top: 2px;
     }
 
     .square.last-move::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: var(--sq-last);
+      background: radial-gradient(circle, rgba(0, 255, 213, 0.24), var(--sq-last));
       pointer-events: none;
+      animation: auraFade 0.45s var(--ease-smooth);
+    }
+
+    @keyframes auraFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .square.selected {
-      background: var(--sq-selected) !important;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.92), var(--sq-selected)) !important;
+      box-shadow: inset 0 0 0 3px rgba(234, 179, 8, 0.9);
     }
 
     .square.guide-from,
     .square.guide-to {
-      box-shadow: inset 0 0 0 4px var(--sq-guide);
+      box-shadow:
+        inset 0 0 0 3.5px var(--sq-guide),
+        inset 0 0 14px rgba(56, 189, 248, 0.55);
     }
 
     .square.hint::after {
@@ -207,29 +335,53 @@
       width: 28%;
       height: 28%;
       border-radius: 50%;
-      background: rgba(34, 197, 94, 0.72);
+      background: radial-gradient(circle, #4ade80, #16a34a);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
       position: absolute;
       pointer-events: none;
+      transition: transform 0.2s var(--ease-smooth);
+    }
+
+    .piece {
+      display: inline-flex;
+      line-height: 1;
+      transform: translateY(0) scale(1);
+      transition: transform 0.22s var(--ease-smooth), filter 0.22s var(--ease-smooth);
+      animation: pieceLand 0.28s var(--ease-smooth);
+    }
+
+    @keyframes pieceLand {
+      0% { transform: scale(1.18) translateY(-4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .square:hover .piece {
+      transform: translateY(-2px) scale(1.06);
     }
 
     .piece-white {
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 1px #000;
+      color: #fffdf8;
+      filter:
+        drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 1px rgba(15, 23, 42, 0.95));
     }
 
     .piece-black {
-      color: #0b0f19;
-      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+      color: #131824;
+      filter:
+        drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 1px rgba(255, 248, 231, 0.35));
     }
 
     .moves {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--muted);
-      max-height: 74px;
+      max-height: 78px;
       overflow-y: auto;
-      line-height: 1.5;
+      line-height: 1.6;
       margin-top: 8px;
       word-break: break-word;
+      scrollbar-width: thin;
     }
 
     .hidden {
@@ -238,8 +390,17 @@
 
     /* Secret Prank Panel */
     .secret-panel {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(15, 23, 42, 0.96);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--surface-strong);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 32px rgba(56, 189, 248, 0.14);
+      animation: panelReveal 0.32s var(--ease-smooth);
+    }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .secret-header {
@@ -247,8 +408,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      font-size: 0.92rem;
-      color: #38bdf8;
+      font-size: 0.93rem;
+      color: #7dd3fc;
       font-weight: 700;
     }
 
@@ -256,14 +417,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 0;
+      padding: 10px 2px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.88rem;
+      font-size: 0.89rem;
     }
 
     .toggle-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       accent-color: #38bdf8;
       cursor: pointer;
     }
@@ -271,47 +432,49 @@
     .guide-text {
       font-size: 0.82rem;
       color: #7dd3fc;
-      margin: 8px 0;
+      margin: 9px 0 4px;
       min-height: 18px;
     }
 
     .chat-box {
-      margin-top: 10px;
-      background: rgba(2, 6, 23, 0.75);
+      margin-top: 8px;
+      background: rgba(2, 6, 23, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 8px;
-      max-height: 140px;
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 145px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
+      gap: 7px;
+      font-size: 0.83rem;
     }
 
     .chat-msg {
-      padding: 6px 8px;
-      border-radius: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.08);
       word-break: break-word;
     }
 
     .chat-msg.me {
-      background: rgba(0, 255, 213, 0.18);
+      background: linear-gradient(135deg, rgba(0, 255, 213, 0.2), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(0, 255, 213, 0.25);
       align-self: flex-end;
     }
 
     .chat-input-row {
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 9px;
     }
 
     /* Password Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(2, 6, 15, 0.76);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -321,14 +484,16 @@
 
     .modal-card {
       width: 100%;
-      max-width: 320px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      max-width: 330px;
+      background: rgba(13, 19, 33, 0.96);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      animation: panelReveal 0.25s var(--ease-smooth);
     }
   </style>
 </head>
@@ -357,13 +522,15 @@
       </div>
     </div>
 
-    <div class="board-wrap" id="board"></div>
+    <div class="board-frame">
+      <div class="board-wrap" id="board"></div>
+    </div>
 
     <!-- Secret Prank Menu (Hidden until 5 taps + password) -->
     <div class="card secret-panel hidden" id="secretPanel">
       <div class="secret-header">
         <span>🕵️ Secret Menu</span>
-        <button class="btn-secondary" id="closeSecretBtn" style="padding:4px 10px;font-size:0.76rem;">Hide</button>
+        <button class="btn-secondary" id="closeSecretBtn" style="padding:5px 11px;font-size:0.76rem;">Hide</button>
       </div>
 
       <div class="toggle-row">
@@ -383,12 +550,12 @@
       </div>
       <div class="chat-input-row">
         <input type="text" id="chatInput" placeholder="Secret message..." maxlength="200" />
-        <button class="btn-primary" id="sendChatBtn" style="padding:8px 12px;">Send</button>
+        <button class="btn-primary" id="sendChatBtn" style="padding:9px 13px;">Send</button>
       </div>
     </div>
 
     <div class="card">
-      <div style="font-size: 0.82rem; color: var(--accent); font-weight: 600;">Move History</div>
+      <div style="font-size: 0.82rem; color: var(--accent); font-weight: 600; letter-spacing: 0.3px;">Move History</div>
       <div class="moves" id="moveHistory">No moves yet.</div>
     </div>
   </div>
@@ -459,7 +626,6 @@
     const turnText = document.getElementById("turnText");
     const moveHistoryEl = document.getElementById("moveHistory");
 
-    // Secret UI elements
     const secretTitle = document.getElementById("secretTitle");
     const secretPanel = document.getElementById("secretPanel");
     const closeSecretBtn = document.getElementById("closeSecretBtn");
@@ -470,7 +636,6 @@
     const chatInput = document.getElementById("chatInput");
     const sendChatBtn = document.getElementById("sendChatBtn");
 
-    // Password Modal elements
     const pwdModal = document.getElementById("pwdModal");
     const pwdInput = document.getElementById("pwdInput");
     const pwdError = document.getElementById("pwdError");
@@ -478,7 +643,7 @@
     const pwdSubmitBtn = document.getElementById("pwdSubmitBtn");
 
     let currentRoom = null;
-    let playerColor = null; // 'w' | 'b' | 'spectator'
+    let playerColor = null;
     let selectedSquare = null;
     let legalTargets = [];
     let lastMove = null;
@@ -506,7 +671,6 @@
       return code.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
     }
 
-    // Simple smart move picker (prioritizes checks, captures, and center)
     function pickBestMove() {
       const moves = chess.moves({ verbose: true });
       if (!moves.length) return null;
@@ -522,7 +686,7 @@
         if (m.san.includes("#")) score += 1000;
         else if (m.san.includes("+")) score += 6;
         if (["e4", "d4", "e5", "d5"].includes(m.to)) score += 2;
-        score += Math.random() * 1.5; // slight variety
+        score += Math.random() * 1.5;
 
         if (score > bestScore) {
           bestScore = score;
@@ -633,11 +797,24 @@
             div.classList.add("hint");
           }
 
+          if (rIdx === 7) {
+            const fileLabel = document.createElement("span");
+            fileLabel.className = "coord-file";
+            fileLabel.textContent = files[fIdx];
+            div.appendChild(fileLabel);
+          }
+          if (fIdx === 0) {
+            const rankLabel = document.createElement("span");
+            rankLabel.className = "coord-rank";
+            rankLabel.textContent = ranks[rIdx];
+            div.appendChild(rankLabel);
+          }
+
           const piece = chess.get(sq);
           if (piece) {
             const span = document.createElement("span");
             span.textContent = UNICODE[piece.color][piece.type];
-            span.className = piece.color === "w" ? "piece-white" : "piece-black";
+            span.className = "piece " + (piece.color === "w" ? "piece-white" : "piece-black");
             div.appendChild(span);
           }
 
@@ -739,7 +916,6 @@
       });
     }
 
-    // 5-tap secret trigger on "Chess by Luki"
     secretTitle.addEventListener("click", () => {
       tapCount++;
       clearTimeout(tapTimer);
