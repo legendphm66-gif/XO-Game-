@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chess by Luki - Online & Offline Pro</title>
+  <title>Chess by Luki - Pro All-in-One</title>
   <style>
     :root {
       --bg: #05070c;
-      --surface: rgba(14, 18, 29, 0.88);
+      --surface: rgba(14, 18, 29, 0.9);
       --surface-strong: rgba(10, 14, 24, 0.98);
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.32);
@@ -24,13 +24,12 @@
       --sq-last: rgba(186, 202, 68, 0.55);
       --sq-guide: #38bdf8;
       --aura-color: rgba(0, 255, 213, 0.32);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.naruto-mode {
       --bg: #09060a;
-      --surface: rgba(22, 12, 18, 0.9);
-      --surface-strong: rgba(16, 8, 14, 0.98);
+      --surface: rgba(22, 12, 18, 0.92);
+      --surface-strong: rgba(16, 8, 14, 0.99);
       --gold: #ff7b00;
       --gold-soft: rgba(255, 123, 0, 0.4);
       --accent: #ff9d00;
@@ -46,13 +45,7 @@
       --aura-color: rgba(255, 123, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       min-height: 100vh;
@@ -64,7 +57,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 12px 36px;
+      padding: 12px 10px 36px;
       overflow-x: hidden;
     }
 
@@ -75,249 +68,132 @@
         var(--bg);
     }
 
-    .app {
-      width: 100%;
-      max-width: 540px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .app { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 10px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 15px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    h1 { font-size: 1.2rem; font-weight: 700; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 1.15rem; font-weight: 700; }
 
     #secretTitle {
-      cursor: pointer;
-      user-select: none;
+      cursor: pointer; user-select: none;
       background: linear-gradient(90deg, #fffdf5 0%, #f3d77c 55%, #a7f3d0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
     body.naruto-mode #secretTitle {
       background: linear-gradient(90deg, #fff7ed 0%, #ff9d00 55%, #fb7185 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     .icon-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      height: 30px; padding: 0 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text); font-size: 0.74rem; font-weight: 600; cursor: pointer;
     }
 
     .badge {
-      font-size: 0.7rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--gold-soft);
-      color: #f3d77c;
-      font-weight: 600;
+      font-size: 0.68rem; padding: 4px 9px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold-soft);
+      color: #f3d77c; font-weight: 600;
     }
 
     .conn-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-top: 10px;
-      padding: 4px;
-      border-radius: 13px;
-      background: rgba(5, 8, 16, 0.78);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px;
+      padding: 4px; border-radius: 12px; background: rgba(5, 8, 16, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .conn-btn {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 8px; border-radius: 9px; background: transparent; color: var(--muted);
+      border: none; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
+    .conn-btn.active { background: linear-gradient(135deg, #f3d77c 0%, #d4af37 50%, #00ffd5 100%); color: #090d16; }
+    body.naruto-mode .conn-btn.active { background: linear-gradient(135deg, #ffb703 0%, #ff6b00 55%, #e11d48 100%); color: #fff; }
 
-    .conn-btn.active {
-      background: linear-gradient(135deg, #f3d77c 0%, #d4af37 50%, #00ffd5 100%);
-      color: #090d16;
-    }
-
-    body.naruto-mode .conn-btn.active {
-      background: linear-gradient(135deg, #ffb703 0%, #ff6b00 55%, #e11d48 100%);
-      color: #fff;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 9px;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
     input[type="text"], input[type="password"], select {
-      padding: 9px 11px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(5, 8, 16, 0.88);
-      color: var(--text);
-      font-size: 0.84rem;
-      outline: none;
+      padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 8, 16, 0.9); color: var(--text); font-size: 0.82rem; outline: none;
     }
+    input[type="text"], input[type="password"] { flex: 1; min-width: 110px; }
 
-    input[type="text"], input[type="password"] { flex: 1; min-width: 120px; }
-
-    button {
-      padding: 9px 12px;
-      border: none;
-      border-radius: 11px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.83rem;
-    }
-
+    button { padding: 8px 11px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
     button:active { transform: scale(0.96); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #f3d77c 0%, #d4af37 45%, #00ffd5 100%);
-      color: #090d16;
-    }
+    .btn-primary { background: linear-gradient(135deg, #f3d77c 0%, #d4af37 45%, #00ffd5 100%); color: #090d16; }
+    body.naruto-mode .btn-primary { background: linear-gradient(135deg, #ffb703 0%, #ff6b00 52%, #e11d48 100%); color: #fff; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
 
-    body.naruto-mode .btn-primary {
-      background: linear-gradient(135deg, #ffb703 0%, #ff6b00 52%, #e11d48 100%);
-      color: #fff;
+    .clock-bar {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center;
+      font-size: 0.82rem;
     }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .clock-box {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 11px; border-radius: 11px;
+      background: rgba(8, 12, 22, 0.85); border: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 700;
     }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
+    .clock-box.active-clock { border-color: var(--accent); box-shadow: 0 0 12px var(--aura-color); color: var(--accent); }
 
     .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      margin-top: 10px;
-      color: var(--muted);
-      gap: 8px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; margin-top: 8px; color: var(--muted); gap: 8px; flex-wrap: wrap;
     }
-
     .status-highlight {
-      color: var(--accent);
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(0, 255, 213, 0.1);
-      border: 1px solid rgba(0, 255, 213, 0.25);
+      color: var(--accent); font-weight: 600; padding: 2px 9px; border-radius: 999px;
+      background: rgba(0, 255, 213, 0.1); border: 1px solid rgba(0, 255, 213, 0.25);
     }
 
     .captured-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: rgba(12, 16, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      min-height: 32px;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted); padding: 5px 11px; border-radius: 11px;
+      background: rgba(12, 16, 26, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 30px; gap: 8px;
     }
-
-    .captured-pieces {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .captured-pieces svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .captured-pieces { display: inline-flex; align-items: center; gap: 2px; overflow-x: auto; white-space: nowrap; }
+    .captured-pieces svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     .board-frame {
-      padding: 10px;
-      border-radius: 20px;
+      position: relative; padding: 9px; border-radius: 18px;
       background: linear-gradient(160deg, #4b3322 0%, #241710 55%, #160f0b 100%);
       border: 1px solid rgba(212, 175, 55, 0.42);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
-
     body.naruto-mode .board-frame {
       background: linear-gradient(160deg, #2b141d 0%, #140910 55%, #0c060c 100%);
       border-color: rgba(255, 123, 0, 0.48);
     }
+    .board-frame.my-turn-aura { border-color: var(--accent); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 22px var(--aura-color); }
 
-    .board-frame.my-turn-aura {
-      border-color: var(--accent);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72), 0 0 24px var(--aura-color);
-    }
+    .board-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; }
 
     .board-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-      user-select: none;
-      touch-action: manipulation;
+      width: 100%; height: 100%; border-radius: 10px; overflow: hidden;
+      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+      user-select: none; touch-action: manipulation;
     }
 
-    .square {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
+    .arrow-overlay {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 6;
     }
 
+    .square { display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
     .square.light { background: var(--wood-light); }
     .square.dark { background: var(--wood-dark); }
 
-    .coord-file, .coord-rank {
-      position: absolute;
-      font-size: 9px;
-      font-weight: 700;
-      pointer-events: none;
-      opacity: 0.72;
-      z-index: 2;
-    }
+    .coord-file, .coord-rank { position: absolute; font-size: 9px; font-weight: 700; pointer-events: none; opacity: 0.72; z-index: 2; }
     .square.light .coord-file, .square.light .coord-rank { color: var(--wood-light-flat); }
     .square.dark .coord-file, .square.dark .coord-rank { color: var(--wood-dark-flat); }
     .coord-file { right: 3px; bottom: 1px; }
@@ -326,109 +202,45 @@
     .square.last-move { box-shadow: inset 0 0 0 999px var(--sq-last); }
     .square.selected { box-shadow: inset 0 0 0 999px var(--sq-selected), inset 0 0 0 3px var(--gold); }
     .square.in-check { box-shadow: inset 0 0 0 999px rgba(239, 68, 68, 0.72); }
-    .square.guide-from, .square.guide-to {
-      box-shadow: inset 0 0 0 3.5px var(--sq-guide), inset 0 0 14px rgba(56, 189, 248, 0.55);
-    }
-
+    .square.guide-from, .square.guide-to { box-shadow: inset 0 0 0 3px var(--sq-guide); }
     .square.hint::after {
-      content: "";
-      width: 28%;
-      height: 28%;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.35);
-      position: absolute;
-      pointer-events: none;
-      z-index: 3;
+      content: ""; width: 28%; height: 28%; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.35); position: absolute; pointer-events: none; z-index: 3;
     }
 
-    .piece-svg {
-      width: 86%;
-      height: 86%;
-      pointer-events: none;
-      z-index: 2;
-      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
-    }
+    .piece-svg { width: 86%; height: 86%; pointer-events: none; z-index: 2; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35)); }
+    body.naruto-mode .piece-svg.w { filter: drop-shadow(0 0 5px rgba(255,157,0,0.65)); }
+    body.naruto-mode .piece-svg.b { filter: drop-shadow(0 0 5px rgba(225,29,72,0.75)); }
 
-    body.naruto-mode .piece-svg.w { filter: drop-shadow(0 0 5px rgba(255, 157, 0, 0.65)); }
-    body.naruto-mode .piece-svg.b { filter: drop-shadow(0 0 5px rgba(225, 29, 72, 0.75)); }
-
-    .moves {
-      font-size: 0.82rem;
-      color: var(--muted);
-      max-height: 76px;
-      overflow-y: auto;
-      line-height: 1.65;
-      margin-top: 7px;
-      word-break: break-word;
-    }
-
+    .moves { font-size: 0.8rem; color: var(--muted); max-height: 70px; overflow-y: auto; line-height: 1.6; margin-top: 6px; word-break: break-word; }
     .hidden { display: none !important; }
 
     .secret-panel { border-color: rgba(56, 189, 248, 0.5); background: var(--surface-strong); }
-    .secret-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.92rem;
-      color: #7dd3fc;
-      font-weight: 700;
-    }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 2px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.88rem;
-      gap: 10px;
-    }
-    .toggle-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: #38bdf8; cursor: pointer; }
-    .guide-text { font-size: 0.82rem; color: #7dd3fc; margin: 8px 0 4px; min-height: 18px; }
+    .secret-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.9rem; color: #7dd3fc; font-weight: 700; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.86rem; gap: 10px; }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #38bdf8; cursor: pointer; }
+    .guide-text { font-size: 0.8rem; color: #7dd3fc; margin: 7px 0 4px; min-height: 18px; }
     .chat-box {
-      margin-top: 7px;
-      background: rgba(2, 6, 23, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 11px;
-      padding: 9px;
-      max-height: 125px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
+      margin-top: 6px; background: rgba(2,6,23,0.82); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 8px; max-height: 115px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem;
     }
-    .chat-msg {
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: rgba(212, 175, 55, 0.2);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      align-self: flex-end;
-      word-break: break-word;
-    }
-    .chat-input-row { display: flex; gap: 7px; margin-top: 8px; }
+    .chat-msg { padding: 5px 8px; border-radius: 8px; background: rgba(212,175,55,0.2); border: 1px solid rgba(212,175,55,0.3); align-self: flex-end; word-break: break-word; }
+    .chat-input-row { display: flex; gap: 6px; margin-top: 7px; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 12, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(2,5,12,0.78);
+      display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px;
     }
     .modal-card {
-      width: 100%;
-      max-width: 320px;
-      background: rgba(12, 17, 30, 0.98);
-      border: 1px solid var(--gold-soft);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      width: 100%; max-width: 330px; background: rgba(12,17,30,0.98);
+      border: 1px solid var(--gold-soft); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
+    .promo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .promo-btn {
+      height: 58px; display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.08); border: 1px solid var(--gold-soft); border-radius: 12px;
+    }
+    .promo-btn svg { width: 42px; height: 42px; }
   </style>
 </head>
 <body>
@@ -437,8 +249,10 @@
       <div class="top-bar">
         <h1><span id="secretTitle">♔ Chess by Luki</span></h1>
         <div class="top-actions">
+          <button class="icon-btn" id="flipBtn">↻ Flip</button>
           <button class="icon-btn" id="modeToggleBtn">🌀 Naruto</button>
           <button class="icon-btn" id="soundToggleBtn">🔊</button>
+          <button class="icon-btn" id="vibToggleBtn">📳</button>
           <span class="badge" id="roleBadge">Online • Ready</span>
         </div>
       </div>
@@ -456,7 +270,7 @@
           <button class="btn-secondary" id="joinBtn">Join Room</button>
         </div>
         <div class="controls hidden" id="inRoomControls">
-          <button class="btn-secondary" id="copyLinkBtn">Copy Room Code</button>
+          <button class="btn-secondary" id="copyLinkBtn">Copy Code</button>
           <button class="btn-danger" id="onlineResetBtn">New Game</button>
         </div>
       </div>
@@ -470,13 +284,26 @@
             <option value="pvp">Player vs Player (Pass & Play)</option>
             <option value="bot_vs_bot">Bot vs Bot (Auto)</option>
           </select>
-          <select id="firstTurnSelect" title="First Turn">
-            <option value="w">1st Turn: White</option>
-            <option value="b">1st Turn: Black</option>
+          <select id="firstTurnSelect">
+            <option value="w">1st: White</option>
+            <option value="b">1st: Black</option>
           </select>
+          <button class="btn-secondary" id="skipTurnBtn">Skip Turn</button>
           <button class="btn-secondary" id="offlineUndoBtn">Undo</button>
-          <button class="btn-danger" id="offlineResetBtn">New Game</button>
+          <button class="btn-danger" id="offlineResetBtn">New</button>
         </div>
+      </div>
+
+      <!-- Clock & FEN Sync Controls -->
+      <div class="controls">
+        <select id="clockSelect">
+          <option value="0">Clock: Off</option>
+          <option value="180">3 Min Blitz</option>
+          <option value="300">5 Min Rapid</option>
+          <option value="600">10 Min</option>
+        </select>
+        <button class="btn-secondary" id="copyFenBtn">Copy FEN</button>
+        <button class="btn-secondary" id="loadFenBtn">Load FEN</button>
       </div>
 
       <div class="status-row">
@@ -485,20 +312,31 @@
       </div>
     </div>
 
-    <div class="captured-bar">
-      <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.6px;">Captured</span>
-      <span class="captured-pieces" id="capturedDisplay">—</span>
+    <div class="clock-bar">
+      <div class="clock-box" id="clockWBox"><span>♔ White</span><span id="clockW">--:--</span></div>
+      <div class="captured-bar" style="padding:5px 8px;min-height:auto;"><span class="captured-pieces" id="capturedDisplay">—</span></div>
+      <div class="clock-box" id="clockBBox"><span>♚ Black</span><span id="clockB">--:--</span></div>
     </div>
 
     <div class="board-frame my-turn-aura" id="boardFrame">
-      <div class="board-wrap" id="board"></div>
+      <div class="board-stage">
+        <div class="board-wrap" id="board"></div>
+        <svg class="arrow-overlay" id="arrowOverlay" viewBox="0 0 800 800">
+          <defs>
+            <marker id="arrowHead" markerWidth="6" markerHeight="6" refX="4.2" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8" />
+            </marker>
+          </defs>
+          <line id="guideArrowLine" x1="-100" y1="-100" x2="-100" y2="-100" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" opacity="0.82" marker-end="url(#arrowHead)" />
+        </svg>
+      </div>
     </div>
 
     <!-- Secret Menu (5 taps + password: luki21) -->
     <div class="card secret-panel hidden" id="secretPanel">
       <div class="secret-header">
-        <span>🕵️ Secret Menu • Fast Guide</span>
-        <button class="btn-secondary" id="closeSecretBtn" style="padding:4px 10px;font-size:0.75rem;">Hide</button>
+        <span>🕵️ Secret Menu • Arrow + Engine</span>
+        <button class="btn-secondary" id="closeSecretBtn" style="padding:4px 10px;font-size:0.74rem;">Hide</button>
       </div>
       <div class="toggle-row">
         <label for="engineLevel">Engine Speed</label>
@@ -509,7 +347,7 @@
         </select>
       </div>
       <div class="toggle-row">
-        <label for="guideToggle">Move Guide (Blue Hint)</label>
+        <label for="guideToggle">Move Guide (Arrow + Hint)</label>
         <input type="checkbox" id="guideToggle" />
       </div>
       <div class="toggle-row">
@@ -526,7 +364,7 @@
     </div>
 
     <div class="card">
-      <div style="font-size: 0.78rem; color: var(--gold); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;">Move History</div>
+      <div style="font-size:0.76rem;color:var(--gold);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Move History</div>
       <div class="moves" id="moveHistory">No moves yet.</div>
     </div>
   </div>
@@ -540,6 +378,26 @@
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="btn-secondary" id="pwdCancelBtn">Cancel</button>
         <button class="btn-primary" id="pwdSubmitBtn">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pawn Promotion Modal -->
+  <div class="modal-backdrop hidden" id="promoModal">
+    <div class="modal-card">
+      <div style="font-weight:700;color:var(--gold);">Choose Promotion Piece</div>
+      <div class="promo-grid" id="promoGrid"></div>
+    </div>
+  </div>
+
+  <!-- Load FEN Modal -->
+  <div class="modal-backdrop hidden" id="fenModal">
+    <div class="modal-card">
+      <div style="font-weight:700;color:var(--gold);">Paste FEN Position</div>
+      <input type="text" id="fenInput" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn-secondary" id="fenCancelBtn">Cancel</button>
+        <button class="btn-primary" id="fenApplyBtn">Apply</button>
       </div>
     </div>
   </div>
@@ -563,7 +421,6 @@
     let db = null;
     try { db = getDatabase(initializeApp(firebaseConfig)); } catch {}
 
-    // Real Chess.com-style SVG piece templates
     function pieceSVG(color, type) {
       const fill = color === "w" ? "#ffffff" : "#262421";
       const stroke = color === "w" ? "#1f2937" : "#f8fafc";
@@ -584,6 +441,24 @@
 
     const boardEl = document.getElementById("board");
     const boardFrame = document.getElementById("boardFrame");
+    const guideArrowLine = document.getElementById("guideArrowLine");
+    const flipBtn = document.getElementById("flipBtn");
+    const vibToggleBtn = document.getElementById("vibToggleBtn");
+    const skipTurnBtn = document.getElementById("skipTurnBtn");
+    const clockSelect = document.getElementById("clockSelect");
+    const clockWEl = document.getElementById("clockW");
+    const clockBEl = document.getElementById("clockB");
+    const clockWBox = document.getElementById("clockWBox");
+    const clockBBox = document.getElementById("clockBBox");
+    const copyFenBtn = document.getElementById("copyFenBtn");
+    const loadFenBtn = document.getElementById("loadFenBtn");
+    const fenModal = document.getElementById("fenModal");
+    const fenInput = document.getElementById("fenInput");
+    const fenCancelBtn = document.getElementById("fenCancelBtn");
+    const fenApplyBtn = document.getElementById("fenApplyBtn");
+    const promoModal = document.getElementById("promoModal");
+    const promoGrid = document.getElementById("promoGrid");
+
     const onlineModeBtn = document.getElementById("onlineModeBtn");
     const offlineModeBtn = document.getElementById("offlineModeBtn");
     const onlineSection = document.getElementById("onlineSection");
@@ -624,26 +499,14 @@
     const pwdCancelBtn = document.getElementById("pwdCancelBtn");
     const pwdSubmitBtn = document.getElementById("pwdSubmitBtn");
 
-    let mode = "online";
-    let currentRoom = null;
-    let playerColor = "w";
-    let selectedSquare = null;
-    let legalTargets = [];
-    let lastMove = null;
-    let unsubscribeRoom = null;
-    let unsubscribeChat = null;
+    let mode = "online", currentRoom = null, playerColor = "w";
+    let manualFlip = false, selectedSquare = null, legalTargets = [], lastMove = null;
+    let unsubscribeRoom = null, unsubscribeChat = null;
+    let secretUnlocked = false, suggestedMove = null, tapCount = 0, tapTimer = null;
+    let aiTimer = null, guideTimer = null, clockInterval = null;
+    let clockTime = { w: 0, b: 0 }, timeOver = null;
+    let soundEnabled = true, vibEnabled = true, pendingPromo = null, lastFenSeen = chess.fen();
 
-    let secretUnlocked = false;
-    let suggestedMove = null;
-    let tapCount = 0;
-    let tapTimer = null;
-    let aiTimer = null;
-    let guideTimer = null;
-    let soundEnabled = true;
-    let lastFenSeen = chess.fen();
-
-    // Build 64 persistent square DOM nodes once (zero-lag!)
-    const sqNodes = new Map();
     for (let i = 0; i < 64; i++) {
       const div = document.createElement("div");
       div.className = "square";
@@ -660,26 +523,58 @@
     modeToggleBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("naruto-mode")));
 
     let audioCtx = null;
-    function playSound(type = "move") {
+    function feedback(type = "move") {
+      if (vibEnabled && navigator.vibrate) {
+        try { navigator.vibrate(type === "capture" ? 35 : type === "check" ? [20, 30, 20] : 15); } catch {}
+      }
       if (!soundEnabled) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.type = type === "capture" ? "triangle" : "sine";
         osc.frequency.setValueAtTime(type === "check" ? 540 : type === "capture" ? 240 : 320, now);
         osc.frequency.exponentialRampToValueAtTime(type === "check" ? 760 : 120, now + 0.08);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
         osc.start(now); osc.stop(now + 0.11);
       } catch {}
     }
-    soundToggleBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇";
-    });
+    soundToggleBtn.addEventListener("click", () => { soundEnabled = !soundEnabled; soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇"; });
+    vibToggleBtn.addEventListener("click", () => { vibEnabled = !vibEnabled; vibToggleBtn.textContent = vibEnabled ? "📳" : "📴"; });
+    flipBtn.addEventListener("click", () => { manualFlip = !manualFlip; renderBoard(); });
+
+    // Clock
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    function resetClock() {
+      const secs = Number(clockSelect.value);
+      clockTime = { w: secs, b: secs };
+      timeOver = null;
+      renderClock();
+    }
+    function renderClock() {
+      const secs = Number(clockSelect.value);
+      clockWEl.textContent = secs ? fmtTime(clockTime.w) : "--:--";
+      clockBEl.textContent = secs ? fmtTime(clockTime.b) : "--:--";
+      clockWBox.classList.toggle("active-clock", secs > 0 && !chess.isGameOver() && !timeOver && chess.turn() === "w");
+      clockBBox.classList.toggle("active-clock", secs > 0 && !chess.isGameOver() && !timeOver && chess.turn() === "b");
+    }
+    clearInterval(clockInterval);
+    clockInterval = setInterval(() => {
+      const secs = Number(clockSelect.value);
+      if (!secs || chess.isGameOver() || timeOver) return;
+      if (mode === "online" && !currentRoom) return;
+      const t = chess.turn();
+      if (clockTime[t] > 0) {
+        clockTime[t]--;
+        if (clockTime[t] === 0) timeOver = t;
+        renderClock();
+      }
+    }, 1000);
+    clockSelect.addEventListener("change", resetClock);
 
     function getPlayerId() {
       let id = localStorage.getItem("luki_chess_player_id");
@@ -691,32 +586,24 @@
 
     function resetWithFirstTurn() {
       chess.reset();
-      const first = firstTurnSelect.value;
-      if (first === "b") {
-        // Set turn to Black on initial FEN for custom first-turn testing
-        const parts = chess.fen().split(" ");
-        parts[1] = "b";
-        chess.load(parts.join(" "));
+      if (firstTurnSelect.value === "b") {
+        const parts = chess.fen().split(" "); parts[1] = "b"; chess.load(parts.join(" "));
       }
-      lastFenSeen = chess.fen();
-      lastMove = null;
-      selectedSquare = null;
-      legalTargets = [];
-      suggestedMove = null;
+      lastFenSeen = chess.fen(); lastMove = null; selectedSquare = null; legalTargets = []; suggestedMove = null;
+      resetClock();
     }
 
     function canActInCurrentTurn() {
-      if (chess.isGameOver()) return false;
+      if (chess.isGameOver() || timeOver) return false;
       if (mode === "online") return Boolean(currentRoom && playerColor !== "spectator" && chess.turn() === playerColor);
       const t = offlinePlayType.value;
       if (t === "pvp") return true;
       if (t === "bot_vs_bot") return false;
-      if (t === "bot_black") return chess.turn() === "w";
-      return chess.turn() === "b";
+      return t === "bot_black" ? chess.turn() === "w" : chess.turn() === "b";
     }
 
     function isBotTurn() {
-      if (mode !== "offline" || chess.isGameOver()) return false;
+      if (mode !== "offline" || chess.isGameOver() || timeOver) return false;
       const t = offlinePlayType.value;
       if (t === "bot_vs_bot") return true;
       if (t === "bot_black") return chess.turn() === "b";
@@ -725,88 +612,77 @@
     }
 
     function getPerspective() {
-      if (mode === "online") return playerColor === "b" ? "b" : "w";
-      return offlinePlayType.value === "bot_white" ? "b" : "w";
+      const base = mode === "online" ? (playerColor === "b" ? "b" : "w") : (offlinePlayType.value === "bot_white" ? "b" : "w");
+      return manualFlip ? (base === "w" ? "b" : "w") : base;
     }
 
     function setConnectionMode(nextMode) {
-      mode = nextMode;
-      clearTimeout(aiTimer); clearTimeout(guideTimer);
+      mode = nextMode; clearTimeout(aiTimer); clearTimeout(guideTimer);
       onlineModeBtn.classList.toggle("active", mode === "online");
       offlineModeBtn.classList.toggle("active", mode === "offline");
       onlineSection.classList.toggle("hidden", mode !== "online");
       offlineSection.classList.toggle("hidden", mode !== "offline");
-
       if (mode === "offline") {
-        if (unsubscribeRoom) unsubscribeRoom();
-        if (unsubscribeChat) unsubscribeChat();
-        currentRoom = null;
-        inRoomControls.classList.add("hidden");
-        resetWithFirstTurn();
-        roleBadge.textContent = "Offline • Ready";
-        chatLabel.textContent = "Hidden Notes (Local)";
-        renderOfflineNotes();
-        renderBoard();
-        scheduleTurnActions();
+        if (unsubscribeRoom) unsubscribeRoom(); if (unsubscribeChat) unsubscribeChat();
+        currentRoom = null; inRoomControls.classList.add("hidden");
+        resetWithFirstTurn(); roleBadge.textContent = "Offline • Ready";
+        chatLabel.textContent = "Hidden Notes (Local)"; renderOfflineNotes(); renderBoard(); scheduleTurnActions();
       } else {
-        chess.reset(); lastFenSeen = chess.fen(); lastMove = null;
-        roleBadge.textContent = "Online • Ready";
-        chatLabel.textContent = "Hidden Chat";
-        statusText.textContent = "Room बनाएँ या दोस्त का Room Code डालकर Join करें।";
-        renderBoard();
+        chess.reset(); lastFenSeen = chess.fen(); lastMove = null; resetClock();
+        roleBadge.textContent = "Online • Ready"; chatLabel.textContent = "Hidden Chat";
+        statusText.textContent = "Room बनाएँ या दोस्त का Room Code डालकर Join करें।"; renderBoard();
       }
     }
     onlineModeBtn.addEventListener("click", () => setConnectionMode("online"));
     offlineModeBtn.addEventListener("click", () => setConnectionMode("offline"));
 
-    // Fast 1-ply + capture/check heuristic engine (smooth on mobile)
     function pickFastBestMove() {
       const moves = chess.moves({ verbose: true });
       if (!moves.length) return null;
-      const turn = chess.turn();
       const level = engineLevel.value;
       if (level === "casual") {
         moves.sort((a, z) => (MAT[z.captured] || 0) - (MAT[a.captured] || 0));
         return moves[Math.floor(Math.random() * Math.min(3, moves.length))];
       }
-      let best = moves[0];
-      let bestScore = -Infinity;
+      let best = moves[0], bestScore = -Infinity;
       for (let i = 0; i < moves.length; i++) {
         const m = moves[i];
-        let s = (MAT[m.captured] || 0) * 2;
-        if (m.san.includes("+")) s += 45;
-        if (m.san.includes("#")) s += 9999;
-        if (["e4","d4","e5","d5"].includes(m.to)) s += 20;
+        let s = (MAT[m.captured] || 0) * 2 + (m.san.includes("+") ? 45 : 0) + (m.san.includes("#") ? 9999 : 0) + (["e4","d4","e5","d5"].includes(m.to) ? 20 : 0);
         chess.move(m);
-        // Check opponent's best recapture
-        const replies = chess.moves({ verbose: true });
         let maxReply = 0;
-        for (let j = 0; j < replies.length; j++) {
-          const r = replies[j];
-          if (r.to === m.to && (MAT[r.captured] || 0) > maxReply) maxReply = MAT[r.captured] || 0;
-        }
+        for (const r of chess.moves({ verbose: true })) if (r.to === m.to && (MAT[r.captured] || 0) > maxReply) maxReply = MAT[r.captured] || 0;
         chess.undo();
-        s -= maxReply * 1.15;
-        if (level === "pro_max") s += Math.random() * 8;
+        s -= maxReply * 1.15 + (level === "pro_max" ? Math.random() * 8 : 0);
         if (s > bestScore) { bestScore = s; best = m; }
       }
       return best;
     }
 
+    function updateGuideArrow() {
+      if (!suggestedMove) { guideArrowLine.setAttribute("x1", "-100"); guideArrowLine.setAttribute("y1", "-100"); guideArrowLine.setAttribute("x2", "-100"); guideArrowLine.setAttribute("y2", "-100"); return; }
+      const isFlipped = getPerspective() === "b";
+      const files = isFlipped ? ["h","g","f","e","d","c","b","a"] : ["a","b","c","d","e","f","g","h"];
+      const ranks = isFlipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+      const pt = (sq) => {
+        const c = files.indexOf(sq[0]), r = ranks.indexOf(Number(sq[1]));
+        return [c * 100 + 50, r * 100 + 50];
+      };
+      const [x1, y1] = pt(suggestedMove.from), [x2, y2] = pt(suggestedMove.to);
+      guideArrowLine.setAttribute("x1", x1); guideArrowLine.setAttribute("y1", y1); guideArrowLine.setAttribute("x2", x2); guideArrowLine.setAttribute("y2", y2);
+    }
+
     function scheduleTurnActions() {
       clearTimeout(aiTimer); clearTimeout(guideTimer);
-      suggestedMove = null;
-      guideText.textContent = "";
-      if (chess.isGameOver()) return;
+      suggestedMove = null; guideText.textContent = ""; updateGuideArrow();
+      if (chess.isGameOver() || timeOver) return;
 
-      // Secret Guide / Auto-Play on user's turn (or any turn in PvP mirror)
       if (secretUnlocked && (guideToggle.checked || autoPlayToggle.checked) && (canActInCurrentTurn() || (mode === "offline" && offlinePlayType.value === "pvp"))) {
         guideTimer = setTimeout(() => {
           const best = pickFastBestMove();
           if (!best) return;
           if (guideToggle.checked) {
             suggestedMove = best;
-            guideText.textContent = `Suggested: ${best.from} → ${best.to} (${best.san})`;
+            guideText.textContent = `Arrow: ${best.from} → ${best.to} (${best.san})`;
             renderBoard();
           }
           if (autoPlayToggle.checked && canActInCurrentTurn()) {
@@ -816,12 +692,29 @@
       }
 
       if (isBotTurn()) {
-        const delay = offlinePlayType.value === "bot_vs_bot" ? 420 : 240;
         aiTimer = setTimeout(() => {
           const botMove = pickFastBestMove();
           if (botMove) executeMove(botMove.from, botMove.to, botMove.promotion || "q");
-        }, delay);
+        }, offlinePlayType.value === "bot_vs_bot" ? 420 : 240);
       }
+    }
+
+    function openPromotionPicker(from, to) {
+      pendingPromo = { from, to };
+      const color = chess.turn();
+      promoGrid.innerHTML = "";
+      ["q", "r", "b", "n"].forEach(t => {
+        const btn = document.createElement("button");
+        btn.className = "promo-btn";
+        btn.innerHTML = pieceSVG(color, t);
+        btn.addEventListener("click", () => {
+          promoModal.classList.add("hidden");
+          const p = pendingPromo; pendingPromo = null;
+          if (p) executeMove(p.from, p.to, t);
+        });
+        promoGrid.appendChild(btn);
+      });
+      promoModal.classList.remove("hidden");
     }
 
     async function executeMove(from, to, promotion = "q") {
@@ -829,18 +722,12 @@
       if (!result) return;
       selectedSquare = null; legalTargets = [];
       lastMove = { from: result.from, to: result.to };
-      suggestedMove = null;
-      lastFenSeen = chess.fen();
-      playSound(chess.isCheck() ? "check" : result.captured ? "capture" : "move");
-      renderBoard();
-      scheduleTurnActions();
+      suggestedMove = null; lastFenSeen = chess.fen();
+      feedback(chess.isCheck() ? "check" : result.captured ? "capture" : "move");
+      renderBoard(); renderClock(); scheduleTurnActions();
 
       if (mode === "online" && db && currentRoom) {
-        try {
-          await update(ref(db, `rooms/${currentRoom}`), {
-            fen: chess.fen(), lastMove, history: chess.history(), updatedAt: Date.now()
-          });
-        } catch {}
+        try { await update(ref(db, `rooms/${currentRoom}`), { fen: chess.fen(), lastMove, history: chess.history(), updatedAt: Date.now() }); } catch {}
       }
     }
 
@@ -874,7 +761,6 @@
           const sq = files[fIdx] + ranks[rIdx];
           const div = children[idx++];
           div.dataset.sq = sq;
-
           let cls = "square " + ((fIdx + rIdx) % 2 === 0 ? "light" : "dark");
           if (lastMove && (lastMove.from === sq || lastMove.to === sq)) cls += " last-move";
           if (selectedSquare === sq) cls += " selected";
@@ -885,83 +771,85 @@
           div.className = cls;
 
           const piece = chess.get(sq);
-          const coordFile = rIdx === 7 ? `<span class="coord-file">${files[fIdx]}</span>` : "";
-          const coordRank = fIdx === 0 ? `<span class="coord-rank">${ranks[rIdx]}</span>` : "";
-          const pHtml = piece ? pieceSVG(piece.color, piece.type) : "";
-          div.innerHTML = coordFile + coordRank + pHtml;
+          div.innerHTML = (rIdx === 7 ? `<span class="coord-file">${files[fIdx]}</span>` : "") +
+            (fIdx === 0 ? `<span class="coord-rank">${ranks[rIdx]}</span>` : "") +
+            (piece ? pieceSVG(piece.color, piece.type) : "");
         }
       }
 
+      updateGuideArrow();
       boardFrame.classList.toggle("my-turn-aura", canActInCurrentTurn());
       const hist = chess.history();
       moveHistoryEl.textContent = hist.length ? hist.join("  •  ") : "No moves yet.";
       updateCapturedPieces();
 
       const tName = chess.turn() === "w" ? "White" : "Black";
-      if (chess.isCheckmate()) {
-        statusText.textContent = `Checkmate! ${chess.turn() === "w" ? "Black" : "White"} wins!`;
-        turnText.textContent = "Game Over";
-      } else if (chess.isDraw()) {
-        statusText.textContent = "Match Draw!";
-        turnText.textContent = "Game Over";
-      } else if (chess.isCheck()) {
-        statusText.textContent = `${tName} is in CHECK!`;
-        turnText.textContent = `Turn: ${tName}`;
-      } else if (mode === "online" && !currentRoom) {
-        statusText.textContent = "Room बनाएँ या दोस्त का Room Code डालकर Join करें।";
-        turnText.textContent = "";
-      } else {
-        statusText.textContent = offlinePlayType.value === "bot_vs_bot" ? "Bot vs Bot चल रहा है..." : (canActInCurrentTurn() ? "आपकी चाल है!" : "Bot की चाल...");
-        turnText.textContent = `Turn: ${tName}`;
-      }
+      if (timeOver) { statusText.textContent = `Time up! ${timeOver === "w" ? "Black" : "White"} wins!`; turnText.textContent = "Time Over"; }
+      else if (chess.isCheckmate()) { statusText.textContent = `Checkmate! ${chess.turn() === "w" ? "Black" : "White"} wins!`; turnText.textContent = "Game Over"; }
+      else if (chess.isDraw()) { statusText.textContent = "Match Draw!"; turnText.textContent = "Game Over"; }
+      else if (chess.isCheck()) { statusText.textContent = `${tName} is in CHECK!`; turnText.textContent = `Turn: ${tName}`; }
+      else if (mode === "online" && !currentRoom) { statusText.textContent = "Room बनाएँ या दोस्त का Room Code डालकर Join करें।"; turnText.textContent = ""; }
+      else { statusText.textContent = offlinePlayType.value === "bot_vs_bot" ? "Bot vs Bot चल रहा है..." : (canActInCurrentTurn() ? "आपकी चाल है!" : "Bot की चाल..."); turnText.textContent = `Turn: ${tName}`; }
     }
 
-    // Single delegated pointerdown handler (instant tap on mobile, zero multi-tap lag)
     boardEl.addEventListener("pointerdown", (e) => {
       const sqEl = e.target.closest(".square");
       if (!sqEl) return;
       const sq = sqEl.dataset.sq;
-      if (!sq) return;
-
-      // In offline PvP/Mirror, allow moving either color smoothly; in bot modes, respect human turn
-      const allowMove = mode === "offline" && offlinePlayType.value === "pvp" ? !chess.isGameOver() : canActInCurrentTurn();
+      const allowMove = mode === "offline" && offlinePlayType.value === "pvp" ? (!chess.isGameOver() && !timeOver) : canActInCurrentTurn();
       if (!allowMove) return;
 
       if (selectedSquare && legalTargets.includes(sq)) {
-        executeMove(selectedSquare, sq);
-        return;
+        const piece = chess.get(selectedSquare);
+        const isPromo = piece && piece.type === "p" && ((piece.color === "w" && sq[1] === "8") || (piece.color === "b" && sq[1] === "1"));
+        if (isPromo) { openPromotionPicker(selectedSquare, sq); return; }
+        executeMove(selectedSquare, sq); return;
       }
 
       const piece = chess.get(sq);
       if (piece && piece.color === chess.turn()) {
         selectedSquare = sq;
         legalTargets = chess.moves({ square: sq, verbose: true }).map(m => m.to);
-      } else {
-        selectedSquare = null;
-        legalTargets = [];
-      }
+      } else { selectedSquare = null; legalTargets = []; }
       renderBoard();
+    });
+
+    // Skip Turn (Mirror sync fix)
+    skipTurnBtn.addEventListener("click", () => {
+      if (chess.isGameOver()) return;
+      const parts = chess.fen().split(" ");
+      parts[1] = parts[1] === "w" ? "b" : "w";
+      chess.load(parts.join(" "));
+      lastFenSeen = chess.fen(); selectedSquare = null; legalTargets = [];
+      renderBoard(); renderClock(); scheduleTurnActions();
+    });
+
+    // FEN Copy / Load
+    copyFenBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(chess.fen()); copyFenBtn.textContent = "FEN Copied!"; setTimeout(() => (copyFenBtn.textContent = "Copy FEN"), 1300); } catch {}
+    });
+    loadFenBtn.addEventListener("click", () => { fenInput.value = chess.fen(); fenModal.classList.remove("hidden"); });
+    fenCancelBtn.addEventListener("click", () => fenModal.classList.add("hidden"));
+    fenApplyBtn.addEventListener("click", () => {
+      try {
+        chess.load(fenInput.value.trim());
+        lastFenSeen = chess.fen(); lastMove = null; selectedSquare = null; legalTargets = [];
+        fenModal.classList.add("hidden"); renderBoard(); scheduleTurnActions();
+      } catch { alert("Invalid FEN"); }
     });
 
     // Online Firebase
     function attachRoomListener(roomCode) {
       if (!db) return;
-      if (unsubscribeRoom) unsubscribeRoom();
-      if (unsubscribeChat) unsubscribeChat();
+      if (unsubscribeRoom) unsubscribeRoom(); if (unsubscribeChat) unsubscribeChat();
       unsubscribeRoom = onValue(ref(db, `rooms/${roomCode}`), (snap) => {
-        const data = snap.val();
-        if (!data) return;
-        if (data.fen && data.fen !== lastFenSeen) {
-          chess.load(data.fen); lastFenSeen = data.fen;
-          playSound(chess.isCheck() ? "check" : "move");
-        }
-        lastMove = data.lastMove || null;
-        selectedSquare = null; legalTargets = [];
+        const data = snap.val(); if (!data) return;
+        if (data.fen && data.fen !== lastFenSeen) { chess.load(data.fen); lastFenSeen = data.fen; feedback("move"); }
+        lastMove = data.lastMove || null; selectedSquare = null; legalTargets = [];
         renderBoard(); scheduleTurnActions();
       });
       unsubscribeChat = onValue(ref(db, `rooms/${roomCode}/secretChat`), (snap) => {
-        const val = snap.val();
-        chatBox.innerHTML = "";
+        const val = snap.val(); chatBox.innerHTML = "";
         if (!val) { chatBox.innerHTML = '<div style="color:#64748b;">No messages yet.</div>'; return; }
         Object.values(val).forEach(m => { const d = document.createElement("div"); d.className = "chat-msg"; d.textContent = m.text; chatBox.appendChild(d); });
         chatBox.scrollTop = chatBox.scrollHeight;
@@ -971,37 +859,30 @@
     createBtn.addEventListener("click", async () => {
       if (!db) { statusText.textContent = "Offline — switch to Offline Play."; return; }
       const roomCode = normalizeRoom(roomInput.value) || ("LUKI" + Math.floor(100 + Math.random() * 900));
-      roomInput.value = roomCode;
-      chess.reset(); lastFenSeen = chess.fen(); currentRoom = roomCode; playerColor = "w";
+      roomInput.value = roomCode; chess.reset(); lastFenSeen = chess.fen(); currentRoom = roomCode; playerColor = "w"; resetClock();
       await set(ref(db, `rooms/${roomCode}`), { fen: chess.fen(), white: playerId, black: null, lastMove: null, history: [], updatedAt: Date.now() });
-      roleBadge.textContent = `Room ${roomCode} • White`;
-      inRoomControls.classList.remove("hidden");
-      attachRoomListener(roomCode); renderBoard();
+      roleBadge.textContent = `Room ${roomCode} • White`; inRoomControls.classList.remove("hidden"); attachRoomListener(roomCode); renderBoard();
     });
 
     joinBtn.addEventListener("click", async () => {
       if (!db) { statusText.textContent = "Offline — switch to Offline Play."; return; }
-      const roomCode = normalizeRoom(roomInput.value);
-      if (!roomCode) return;
-      const snap = await get(ref(db, `rooms/${roomCode}`));
-      if (!snap.exists()) { statusText.textContent = "Room नहीं मिला!"; return; }
+      const roomCode = normalizeRoom(roomInput.value); if (!roomCode) return;
+      const snap = await get(ref(db, `rooms/${roomCode}`)); if (!snap.exists()) { statusText.textContent = "Room नहीं मिला!"; return; }
       const data = snap.val(); currentRoom = roomCode;
       if (data.white === playerId) playerColor = "w";
       else if (!data.black || data.black === playerId) { playerColor = "b"; await update(ref(db, `rooms/${roomCode}`), { black: playerId }); }
       else playerColor = "spectator";
-      roleBadge.textContent = `Room ${roomCode} • ${playerColor.toUpperCase()}`;
-      inRoomControls.classList.remove("hidden");
-      attachRoomListener(roomCode); renderBoard();
+      roleBadge.textContent = `Room ${roomCode} • ${playerColor.toUpperCase()}`; inRoomControls.classList.remove("hidden"); attachRoomListener(roomCode); renderBoard();
     });
 
     copyLinkBtn.addEventListener("click", async () => {
       if (!currentRoom) return;
-      try { await navigator.clipboard.writeText(currentRoom); copyLinkBtn.textContent = "Copied!"; setTimeout(() => (copyLinkBtn.textContent = "Copy Room Code"), 1500); } catch {}
+      try { await navigator.clipboard.writeText(currentRoom); copyLinkBtn.textContent = "Copied!"; setTimeout(() => (copyLinkBtn.textContent = "Copy Code"), 1400); } catch {}
     });
 
     onlineResetBtn.addEventListener("click", async () => {
       if (!db || !currentRoom) return;
-      chess.reset(); lastFenSeen = chess.fen(); lastMove = null;
+      chess.reset(); lastFenSeen = chess.fen(); lastMove = null; resetClock();
       await update(ref(db, `rooms/${currentRoom}`), { fen: chess.fen(), lastMove: null, history: [], updatedAt: Date.now() });
     });
 
@@ -1017,8 +898,7 @@
 
     // Secret Menu
     secretTitle.addEventListener("click", () => {
-      tapCount++; clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => (tapCount = 0), 1500);
+      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => (tapCount = 0), 1500);
       if (tapCount >= 5) {
         tapCount = 0;
         if (secretUnlocked) secretPanel.classList.remove("hidden");
@@ -1027,9 +907,8 @@
     });
     pwdCancelBtn.addEventListener("click", () => pwdModal.classList.add("hidden"));
     function checkPwd() {
-      if (pwdInput.value === SECRET_PASSWORD) {
-        secretUnlocked = true; pwdModal.classList.add("hidden"); secretPanel.classList.remove("hidden"); scheduleTurnActions();
-      } else pwdError.textContent = "Wrong password.";
+      if (pwdInput.value === SECRET_PASSWORD) { secretUnlocked = true; pwdModal.classList.add("hidden"); secretPanel.classList.remove("hidden"); scheduleTurnActions(); }
+      else pwdError.textContent = "Wrong password.";
     }
     pwdSubmitBtn.addEventListener("click", checkPwd);
     pwdInput.addEventListener("keydown", e => { if (e.key === "Enter") checkPwd(); });
@@ -1046,14 +925,10 @@
     }
 
     async function sendSecretMessage() {
-      const text = chatInput.value.trim();
-      if (!text) return;
-      chatInput.value = "";
+      const text = chatInput.value.trim(); if (!text) return; chatInput.value = "";
       if (mode === "offline") {
         const notes = JSON.parse(localStorage.getItem("luki_offline_notes") || "[]");
-        notes.push(text);
-        localStorage.setItem("luki_offline_notes", JSON.stringify(notes));
-        renderOfflineNotes();
+        notes.push(text); localStorage.setItem("luki_offline_notes", JSON.stringify(notes)); renderOfflineNotes();
       } else if (db && currentRoom) {
         await push(ref(db, `rooms/${currentRoom}/secretChat`), { sender: playerId, text, ts: Date.now() });
       }
@@ -1061,6 +936,7 @@
     sendChatBtn.addEventListener("click", sendSecretMessage);
     chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendSecretMessage(); });
 
+    renderClock();
     renderBoard();
   </script>
 </body>
